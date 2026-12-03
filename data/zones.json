@@ -4,7 +4,7 @@
   "compiled_in": "America/Chicago",
   "title": "Tesla Robotaxi service zones",
   "summary": "Every Tesla Robotaxi zone with a public status as of Dec 2, 2026. Car counts are Robotaxi Tracker's in-service figures (cars riders have spotted, plus some Texas cars known only from official records), not Tesla-published city fleets. Tesla does not publish official per-city fleet sizes. These counts are not the Texas DMV statewide roster on the rest of this site, and registered is not the same as giving rides.",
-  "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0). Fleet counts: Robotaxi Tracker community tracking. Live cities also confirmed on Tesla's Robotaxi page.",
+  "attribution": "Service-area outlines: Hess Cone's Cybercab Tracker, traced from Tesla's official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline. Fleet counts: Robotaxi Tracker community tracking. Live cities also confirmed on Tesla's Robotaxi page.",
   "sources": [
     {
       "label": "Robotaxi Tracker home (Tesla city fleet tabs)",
@@ -34,7 +34,7 @@
   "notes": [
     "City counts may not add up to the Texas DMV statewide total (1,841 Teslas) or to Tesla's own vehicle lookup. Some cars are known only from the statewide roster, some are assigned to a city after a sighting, and Tesla's Dallas–Fort Worth lookup is a combined figure.",
     "Public Cybercab rides are confirmed in Austin (since Sep 4, 2026) and Dallas (since Nov 19, 2026). Other cities have no published Cybercab vs Model Y split.",
-    "Public geofence outlines for Dallas and Miami predate later expansions. Fort Worth and San Antonio have no public outline in the dataset we used, so the map shows a marker only.",
+    "Austin, Dallas, Miami, Fort Worth, San Antonio, Tampa, and Orlando outlines are our traces of Tesla's official maps. The Bay Area outline is from Robotaxi Tracker (CC BY 4.0). Houston's outline is an earlier trace and is marked older.",
     "Phoenix, Las Vegas and Jacksonville were named as coming soon on Oct 21, 2026. Tesla's site still does not list them among cities where you can hail a car. Car counts for those cities are not reported."
   ],
   "zones": [
@@ -268,14 +268,14 @@
       "zoom": 10,
       "geofence": {
         "file": "data/geofences/dallas.geojson",
-        "as_of": "2026-09-10",
-        "outline_sq_mi": 81.0,
-        "stale": true,
-        "note": "Public outline is from Sep 10, 2026 (~81 sq mi) and predates the Nov 25 expansion to 150 sq mi.",
-        "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
+        "as_of": "2026-11-25",
+        "outline_sq_mi": 148.7,
+        "stale": false,
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Dallas map posted Nov 25, 2026. The published service area stays 150 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Dallas map",
         "source": {
-          "label": "whereisrobotaxi / Robotaxi Tracker",
-          "url": "https://whereisrobotaxi.com/areas/tesla-dallas.geojson"
+          "label": "Tesla Robotaxi — official Dallas map, Nov 25, 2026",
+          "url": "https://x.com/robotaxi/status/2125657961242726732"
         }
       },
       "page": "https://robotaxitracker.com/cities/dallas"
@@ -423,8 +423,18 @@
         -98.4936
       ],
       "zoom": 10,
-      "geofence": null,
-      "geofence_note": "No public Tesla outline was in the service-area dataset we used (checked Dec 2, 2026). The map shows a marker only.",
+      "geofence": {
+        "file": "data/geofences/san-antonio.geojson",
+        "as_of": "2026-11-09",
+        "outline_sq_mi": 270.3,
+        "stale": false,
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official San Antonio launch map posted Nov 9, 2026. The published service area stays 274 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official San Antonio map",
+        "source": {
+          "label": "Tesla Robotaxi — official San Antonio map, Nov 9, 2026",
+          "url": "https://x.com/robotaxi/status/2119678179963187564"
+        }
+      },
       "page": "https://robotaxitracker.com/cities/san-antonio",
       "launch_source": {
         "label": "KSAT — Tesla launches self-driving Robotaxi service in San Antonio (Nov 9, 2026)",
@@ -499,8 +509,18 @@
         -97.3308
       ],
       "zoom": 10,
-      "geofence": null,
-      "geofence_note": "No public Tesla outline was in the service-area dataset we used (checked Dec 2, 2026). The map shows a marker only.",
+      "geofence": {
+        "file": "data/geofences/fort-worth.geojson",
+        "as_of": "2026-11-02",
+        "outline_sq_mi": 143.6,
+        "stale": false,
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Fort Worth launch map posted Nov 2, 2026. The published service area stays 144 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Fort Worth map",
+        "source": {
+          "label": "Tesla Robotaxi — official Fort Worth map, Nov 2, 2026",
+          "url": "https://x.com/robotaxi/status/2117128711761985656"
+        }
+      },
       "page": "https://robotaxitracker.com/cities/fort-worth"
     },
     {
@@ -561,14 +581,14 @@
       "zoom": 11,
       "geofence": {
         "file": "data/geofences/tampa.geojson",
-        "as_of": "2026-08-31",
-        "outline_sq_mi": 23.5,
+        "as_of": "2026-07-21",
+        "outline_sq_mi": 23.0,
         "stale": false,
-        "note": "Public outline (~24 sq mi as of Aug 31, 2026) matches the current reported area.",
-        "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Tampa map posted Jul 21, 2026. The published service area stays 24 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Tampa map",
         "source": {
-          "label": "whereisrobotaxi / Robotaxi Tracker",
-          "url": "https://whereisrobotaxi.com/areas/tesla-tampa.geojson"
+          "label": "Tesla Robotaxi — official Tampa map, Jul 21, 2026",
+          "url": "https://x.com/robotaxi/status/2079551968725303500"
         }
       },
       "page": "https://robotaxitracker.com/cities/tampa"
@@ -585,7 +605,7 @@
       "hours_since": "2026-11-11",
       "area_sq_mi": 59,
       "area_as_of": "2026-12-02",
-      "area_note": "Expanded around Nov 16, 2026 to about 59 sq mi. The public outline we have is the older ~31 sq mi zone.",
+      "area_note": "Expanded around Nov 16, 2026 to about 59 sq mi.",
       "area_source": {
         "label": "Robotaxi Tracker — Miami city page",
         "url": "https://robotaxitracker.com/cities/miami"
@@ -622,14 +642,14 @@
       "zoom": 11,
       "geofence": {
         "file": "data/geofences/miami.geojson",
-        "as_of": "2026-08-31",
-        "outline_sq_mi": 30.7,
-        "stale": true,
-        "note": "Public outline is from Aug 31, 2026 (~31 sq mi) and predates the mid-November expansion to about 59 sq mi.",
-        "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
+        "as_of": "2026-11-16",
+        "outline_sq_mi": 58.6,
+        "stale": false,
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Miami map posted Nov 16, 2026. The published service area stays 59 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Miami map",
         "source": {
-          "label": "whereisrobotaxi / Robotaxi Tracker",
-          "url": "https://whereisrobotaxi.com/areas/tesla-miami.geojson"
+          "label": "Tesla Robotaxi — official Miami map, Nov 16, 2026",
+          "url": "https://x.com/robotaxi/status/2122234442328740005"
         }
       },
       "page": "https://robotaxitracker.com/cities/miami"
@@ -683,14 +703,14 @@
       "zoom": 11,
       "geofence": {
         "file": "data/geofences/orlando.geojson",
-        "as_of": "2026-08-31",
-        "outline_sq_mi": 26.1,
+        "as_of": "2026-07-21",
+        "outline_sq_mi": 26.0,
         "stale": false,
-        "note": "Public outline (~26 sq mi as of Aug 31, 2026) matches the current reported area.",
-        "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Orlando map posted Jul 21, 2026. The published service area stays 26 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Orlando map",
         "source": {
-          "label": "whereisrobotaxi / Robotaxi Tracker",
-          "url": "https://whereisrobotaxi.com/areas/tesla-orlando.geojson"
+          "label": "Tesla Robotaxi — official Orlando map, Jul 21, 2026",
+          "url": "https://x.com/robotaxi/status/2079551968725303500"
         }
       },
       "page": "https://robotaxitracker.com/cities/orlando"

@@ -410,7 +410,7 @@
     if (zoneTiles) return;
     // Standard OSM raster tiles — free, no API key. Dark mode inverts only the tile pane (see CSS).
     zoneTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Austin outline traced by Hess Cone\'s Cybercab Tracker from <a href="https://x.com/robotaxi/status/2128238271448973561" target="_blank" rel="noopener">Tesla\'s official map</a> · Other service areas: Robotaxi Tracker (CC BY 4.0)',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Outlines traced by Hess Cone\'s Cybercab Tracker from Tesla\'s official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline.',
       maxZoom: 19,
     }).addTo(zoneMap);
   }
