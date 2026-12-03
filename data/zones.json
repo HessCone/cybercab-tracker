@@ -34,7 +34,7 @@
   "notes": [
     "City counts may not add up to the Texas DMV statewide total (1,841 Teslas) or to Tesla's own vehicle lookup. Some cars are known only from the statewide roster, some are assigned to a city after a sighting, and Tesla's Dallas–Fort Worth lookup is a combined figure.",
     "Public Cybercab rides are confirmed in Austin (since Sep 4, 2026) and Dallas (since Nov 19, 2026). Other cities have no published Cybercab vs Model Y split.",
-    "Public geofence outlines for Austin, Dallas and Miami predate later expansions. Fort Worth and San Antonio have no public outline in the dataset we used, so the map shows a marker only.",
+    "Public geofence outlines for Dallas and Miami predate later expansions. Fort Worth and San Antonio have no public outline in the dataset we used, so the map shows a marker only.",
     "Phoenix, Las Vegas and Jacksonville were named as coming soon on Oct 21, 2026. Tesla's site still does not list them among cities where you can hail a car. Car counts for those cities are not reported."
   ],
   "zones": [
@@ -111,14 +111,14 @@
       "zoom": 9,
       "geofence": {
         "file": "data/geofences/austin.geojson",
-        "as_of": "2026-10-23",
-        "outline_sq_mi": 271.5,
-        "stale": true,
-        "note": "Public outline is from Oct 23, 2026 (~272 sq mi) and predates the Nov 9 and Dec 2 expansions. Current measured area is 690 sq mi.",
+        "as_of": "2026-12-02",
+        "outline_sq_mi": 690.1,
+        "stale": false,
+        "note": "Public outline (690.1 sq mi as of Dec 2, 2026) matches the current reported area, including Round Rock, Cedar Park, Pflugerville and Leander.",
         "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
         "source": {
-          "label": "whereisrobotaxi / Robotaxi Tracker PR #13 trace",
-          "url": "https://whereisrobotaxi.com/areas/tesla-austin.geojson"
+          "label": "Robotaxi Tracker — service-area history (Austin, Dec 2, 2026)",
+          "url": "https://robotaxitracker.com/data/service-area-history.json"
         }
       },
       "page": "https://robotaxitracker.com/cities/austin"
