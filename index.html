@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=v2-zones">
+<link rel="stylesheet" href="style.css?v=v2-map">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><rect x='6' y='13' width='20' height='8' rx='4' fill='%233080ff'/></svg>">
 </head>
 <body>
@@ -245,7 +245,7 @@
       </div>
       <div>
         <h3>Robotaxi zones</h3>
-        <p>The zones section is a separate dataset, saved in <a id="json-zones" href="data/zones.json" target="_blank" rel="noopener">zones.json</a>. City car counts and service-area sizes come from <a href="https://robotaxitracker.com/" target="_blank" rel="noopener">Robotaxi Tracker</a> (sightings, plus Tesla's vehicle lookup where it publishes one). Live cities are the ones Tesla lists on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>, plus the supervised Bay Area service. Every figure has a source link and an as-of date. If a city's car count or vehicle mix is not published, it is shown as “not reported” — we do not invent numbers. Map outlines, where we have them, are public traces from Robotaxi Tracker (CC BY 4.0); older traces are marked, and Fort Worth and San Antonio have a marker only.</p>
+        <p>The zones section is a separate dataset, saved in <a id="json-zones" href="data/zones.json" target="_blank" rel="noopener">zones.json</a>. City car counts and service-area sizes come from <a href="https://robotaxitracker.com/" target="_blank" rel="noopener">Robotaxi Tracker</a> (sightings, plus Tesla's vehicle lookup where it publishes one). Live cities are the ones Tesla lists on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>, plus the supervised Bay Area service. Every figure has a source link and an as-of date. If a city's car count or vehicle mix is not published, it is shown as “not reported” — we do not invent numbers. The Austin outline is our trace of Tesla's official map posted Dec 2, 2026. The other map outlines are public traces from Robotaxi Tracker (CC BY 4.0); older traces are marked, and Fort Worth and San Antonio have a marker only.</p>
       </div>
       <div>
         <h3>What this can't tell you</h3>
@@ -256,13 +256,13 @@
 </main>
 
 <footer>
-  <div><b>Hess Cone's Cybercab Tracker</b> · built by Hess Cone, 13, Houston</div>
+  <div><b>Hess Cone's Cybercab Tracker</b> · <span class="ver">Version 2</span> · built by Hess Cone, 13, Houston</div>
   <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. Data: Texas DMV public records.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=v2-zones"></script>
+<script src="app.js?v=v2-map"></script>
 </body>
 </html>

@@ -112,13 +112,13 @@
       "geofence": {
         "file": "data/geofences/austin.geojson",
         "as_of": "2026-12-02",
-        "outline_sq_mi": 690.1,
+        "outline_sq_mi": 675.7,
         "stale": false,
-        "note": "Public outline (690.1 sq mi as of Dec 2, 2026) matches the current reported area, including Round Rock, Cedar Park, Pflugerville and Leander.",
-        "attribution": "Service areas: Robotaxi Tracker (CC BY 4.0)",
+        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Austin map posted Dec 2, 2026. The published service area stays 690 sq mi.",
+        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Austin map",
         "source": {
-          "label": "Robotaxi Tracker — service-area history (Austin, Dec 2, 2026)",
-          "url": "https://robotaxitracker.com/data/service-area-history.json"
+          "label": "Tesla Robotaxi — official Austin map, Dec 2, 2026",
+          "url": "https://x.com/robotaxi/status/2128238271448973561"
         }
       },
       "page": "https://robotaxitracker.com/cities/austin"
