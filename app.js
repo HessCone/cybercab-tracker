@@ -56,11 +56,29 @@
     return rows;
   }
 
+  // On GitHub Pages the JSON sits next to the page (data/...). When this mockup runs from anywhere else it
+  // falls back to the live site's copy. Same files, never invented numbers.
+  const LIVE = "https://hesscone.github.io/cybercab-tracker/data/";
+  let dataBase = "data/";
+  async function getJSON(name) {
+    for (const base of [dataBase, LIVE]) {
+      try {
+        const r = await fetch(base + name + bust);
+        if (r.ok) { dataBase = base; return await r.json(); }
+      } catch (e) {}
+    }
+    throw new Error("Could not load " + name);
+  }
+
+  const ago = iso => {
+    const m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
+    if (m < 1) return "just now"; if (m < 60) return m + " min ago";
+    const h = Math.round(m / 60); if (h < 48) return h + " h ago";
+    return Math.round(h / 24) + " days ago";
+  };
+
   async function load() {
-    const [latest, history] = await Promise.all([
-      fetch("data/latest.json" + bust).then(r => r.json()),
-      fetch("data/history.json" + bust).then(r => r.json()).catch(() => []),
-    ]);
+    const [latest, history] = await Promise.all([getJSON("latest.json"), getJSON("history.json").catch(() => [])]);
     const c = latest.counts, now = Date.parse(latest.checked_at);
     const hist = history.slice().sort((a, b) => a.t.localeCompare(b.t));
     const rows = buildRows(hist);
@@ -101,6 +119,22 @@
     else if (d30 && d30.d > 0) chip.textContent = "▲ " + fmt(d30.d) + " in the last 30 days";
     else { chip.textContent = "No new Cybercabs in the last 24 h"; chip.classList.add("flat"); }
 
+    // delta chips: 24 h / 7 d / 30 d for each counter
+    const chips = (key, cur) => [["24h", 24], ["7d", 24 * 7], ["30d", 24 * 30]].map(([lab, h]) => {
+      const d = deltaSince(hist, now, cur, h, key);
+      if (!d) return `<span class="dchip flat">${lab} —</span>`;
+      const cls = d.d > 0 ? "up" : d.d < 0 ? "down" : "flat";
+      return `<span class="dchip ${cls}">${d.d > 0 ? "▲" : d.d < 0 ? "▼" : "•"} ${fmt(Math.abs(d.d))} <i>${lab}</i></span>`;
+    }).join("");
+    $("dl-cc").innerHTML = chips("cybercab", c.cybercab);
+    $("dl-my").innerHTML = chips("modely", c.modely);
+    $("dl-tot").innerHTML = chips("total", c.total);
+    $("dl-day").innerHTML = `<span class="dchip flat">${tt ? "New today" : "Nothing new yet today"}</span>`;
+    const stamp = checkedStr(latest.checked_at);
+    $("asof").textContent = "As of " + stamp + " · " + ago(latest.checked_at);
+    $("json-latest").href = dataBase + "latest.json"; $("json-history").href = dataBase + "history.json";
+    $("st-tot-sub").textContent = share.toFixed(1) + "% are Cybercabs";
+
     // share on X
     const url = location.protocol.startsWith("http") && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname : "";
     const text = `Cybercab count in Texas: ${fmt(c.cybercab)} 🚕 (${fmt(c.total)} robotaxis total)` + (url ? ` via ${url}` : "") + " by @HessCone";
@@ -108,7 +142,10 @@
 
     drawCharts();
     daily(rows);
-    feed(latest);
+    vinGrid(latest);
+    yearsAndBatches(latest);
+    timeline(hist);
+    explorer(latest);
   }
 
   // ---------- charts ----------
@@ -226,29 +263,341 @@
     render();
   }
 
-  // ---------- VIN feed ----------
-  function feed(latest) {
-    const serial = v => v.vin.slice(-6);
-    const cabs = latest.vehicles.filter(v => v.type === "cybercab")
-      .sort((a, b) => (b.first_seen.localeCompare(a.first_seen)) || serial(b).localeCompare(serial(a)));
-    const anyNew = cabs.some(v => !v.initial);
-    $("feed-note").textContent = anyNew
-      ? "Newest first by the time this tracker first saw them, then by VIN serial number."
-      : "Tracking just started, so these are sorted by VIN serial number (higher = built later). New registrations will show up here with the time they were first seen.";
-    let shown = 12, q = "";
-    const render = () => {
-      const list = cabs.filter(v => v.vin.includes(q));
-      $("feed").innerHTML = list.slice(0, shown).map(v => {
-        const when = v.initial ? "on roster at launch" : "first seen " + fmtCT(v.first_seen, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-        const isNew = !v.initial && (Date.parse(latest.checked_at) - Date.parse(v.first_seen) < 86400e3);
-        return `<li class="${isNew ? "new" : ""}"><span class="vin">${v.vin.slice(0, 8)}<em>${v.vin.slice(8)}</em></span><span class="when">${when}</span></li>`;
-      }).join("") || `<li><span class="muted">No match</span></li>`;
-      $("more").style.display = list.length > shown ? "flex" : "none";
+  // ---------- shared VIN helpers ----------
+  const YEARS = { P: 2023, R: 2024, S: 2025, T: 2026, V: 2027, W: 2028, X: 2029, Y: 2030 };
+  const modelYear = vin => YEARS[vin[9]] || "?";
+  const serialOf = vin => vin.slice(-6);
+  const TYPE = { cybercab: "Cybercab", modely: "Model Y" };
+  const PALETTE = ["#54a2ff", "#00d294", "#ff8b1a", "#c084fc", "#f472b6", "#facc15", "#22d3ee", "#a3e635"];
+  const dayLabel = k => { // "MM/DD/YYYY" key -> "Nov 26"
+    const [m, d, y] = k.split("/").map(Number);
+    return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
+  };
+  const batchOf = v => v.initial ? "launch" : dayKey(v.first_seen);
+  const batchName = k => k === "launch" ? "On roster when tracking began" : "Listed " + dayLabel(k);
+  // batch colors, one per listing day, oldest first (launch = a muted base)
+  function batchColors(vehicles) {
+    const keys = [...new Set(vehicles.map(batchOf))].filter(k => k !== "launch")
+      .sort((a, b) => a.slice(6).localeCompare(b.slice(6)) || a.localeCompare(b));
+    const m = { launch: css("--launch") };
+    keys.forEach((k, i) => m[k] = PALETTE[i % PALETTE.length]);
+    return m;
+  }
+
+  // ---------- every-VIN grid (production order) ----------
+  function vinGrid(latest) {
+    let type = "cybercab";
+    const colors = batchColors(latest.vehicles);
+    const draw = () => {
+      const list = latest.vehicles.filter(v => v.type === type).sort((a, b) => serialOf(a.vin).localeCompare(serialOf(b.vin)));
+      $("vgrid").innerHTML = list.map((v, i) => `<i data-i="${i}" style="background:${colors[batchOf(v)]}"></i>`).join("");
+      $("vgrid").onclick = $("vgrid").onmouseover = e => {
+        const el = e.target.closest("i"); if (!el) return;
+        const v = list[+el.dataset.i];
+        $("vin-read").innerHTML = `<b class="mono">${v.vin}</b> · ${TYPE[v.type]} · model year ${modelYear(v.vin)} · serial ${serialOf(v.vin)} · ` +
+          (v.initial ? "on roster when tracking began" : "first listed " + fmtCT(v.first_seen, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT");
+      };
+      $("vgrid").onmouseleave = () => { $("vin-read").textContent = "Hover or tap a square to see its VIN."; };
+      const counts = {}; list.forEach(v => counts[batchOf(v)] = (counts[batchOf(v)] || 0) + 1);
+      $("vlegend").innerHTML = Object.keys(counts).sort((a, b) => (a === "launch" ? -1 : b === "launch" ? 1 : 0) || a.slice(6).localeCompare(b.slice(6)) || a.localeCompare(b))
+        .map(k => `<span><i class="sw" style="background:${colors[k]}"></i>${batchName(k)} <b>${fmt(counts[k])}</b></span>`).join("");
+      const lo = serialOf(list[0].vin), hi = serialOf(list[list.length - 1].vin);
+      $("grid-note").textContent = `${fmt(list.length)} ${TYPE[type]} VINs, serials ${lo} to ${hi}. Gaps in the serial numbers are cars that aren't on the roster (yet).`;
     };
-    $("more").onclick = () => { shown += 24; render(); };
-    $("vin-search").oninput = e => { q = e.target.value.trim().toUpperCase(); shown = 12; render(); };
+    document.querySelectorAll("#grid-type button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#grid-type button").forEach(x => x.classList.toggle("on", x === b));
+      type = b.dataset.t; draw();
+    });
+    draw();
+  }
+
+  // ---------- model years + batches ----------
+  function yearsAndBatches(latest) {
+    const by = {};
+    latest.vehicles.forEach(v => { const y = modelYear(v.vin); (by[v.type] = by[v.type] || {})[y] = ((by[v.type] || {})[y] || 0) + 1; });
+    const ycol = { 2026: css("--c"), 2027: css("--c2"), "?": css("--faint") };
+    $("years-bars").innerHTML = ["cybercab", "modely"].map(t => {
+      const tot = Object.values(by[t] || {}).reduce((a, b) => a + b, 0) || 1;
+      const segs = Object.entries(by[t] || {}).sort().map(([y, n]) =>
+        `<span class="seg-b" style="width:${n / tot * 100}%;background:${t === "modely" ? (y == 2026 ? css("--y") : css("--y2")) : (ycol[y] || css("--faint"))}" title="${y}: ${fmt(n)}"></span>`).join("");
+      const lab = Object.entries(by[t] || {}).sort().map(([y, n]) => `<span><b>${fmt(n)}</b> model year ${y}</span>`).join("");
+      return `<div class="yrow"><div class="yhead"><span class="split-name"><i class="sw sw-${t === "modely" ? "y" : "c"}"></i>${TYPE[t]}</span><span class="muted">${fmt(tot)} total</span></div><div class="ybar">${segs}</div><div class="ylab">${lab}</div></div>`;
+    }).join("");
+
+    const groups = {};
+    latest.vehicles.forEach(v => { const k = batchOf(v); const g = groups[k] = groups[k] || { cybercab: 0, modely: 0 }; g[v.type]++; });
+    const keys = Object.keys(groups).filter(k => k !== "launch").sort((a, b) => b.slice(6).localeCompare(a.slice(6)) || b.localeCompare(a));
+    const max = Math.max(1, ...keys.map(k => groups[k].cybercab + groups[k].modely));
+    const row = (name, g, cls = "") => `<div class="brow ${cls}"><span class="bname">${name}</span><span class="btrack"><span style="width:${g.cybercab / max * 100}%;background:${css("--c")}"></span><span style="width:${g.modely / max * 100}%;background:${css("--y")}"></span></span><span class="bnum">${g.cybercab ? `<b class="cc">+${fmt(g.cybercab)}</b>` : ""}${g.modely ? `<b class="my">+${fmt(g.modely)}</b>` : ""}</span></div>`;
+    $("batches").innerHTML = `<h3>Listed per day <span class="muted tiny">(since tracking began)</span></h3>` +
+      keys.map(k => row(dayLabel(k), groups[k])).join("") +
+      (groups.launch ? `<div class="brow base"><span class="bname">Launch roster</span><span class="bnote">${fmt(groups.launch.cybercab)} Cybercab · ${fmt(groups.launch.modely)} Model Y already listed when tracking began</span></div>` : "");
+  }
+
+  // ---------- what changed (from history.json) ----------
+  function timeline(hist) {
+    const ev = [];
+    for (let i = 1; i < hist.length; i++) {
+      const a = hist[i - 1], b = hist[i];
+      const dc = b.cybercab - a.cybercab, dm = b.modely - a.modely;
+      if (!dc && !dm) continue;
+      ev.push({ t: b.t, dc, dm, total: b.total, cc: b.cybercab, gap: (Date.parse(b.t) - Date.parse(a.t)) / 86400e3, prev: a.t, bf: !!b.backfilled, src: b.source });
+    }
+    ev.reverse();
+    let shown = 6;
+    const base = hist[0];
+    const render = () => {
+      const items = ev.slice(0, shown).map(e => {
+        const badges = [e.dc ? `<span class="bdg cc">${sgn(e.dc)} Cybercab</span>` : "", e.dm ? `<span class="bdg my">${sgn(e.dm)} Model Y</span>` : ""].join("");
+        const meta = [
+          `Roster total ${fmt(e.total)}`,
+          e.gap > 1.5 ? `since ${fmtCT(e.prev, { month: "short", day: "numeric" })} (no checks in between)` : "",
+          e.bf && e.src ? `<a href="${e.src}" target="_blank" rel="noopener">source post on X</a>` : (e.bf ? "from an X post" : "tracked by this site"),
+        ].filter(Boolean).join(" · ");
+        return `<li><span class="dot ${e.bf ? "bf" : ""}"></span><div><div class="tl-top"><b>${fmtCT(e.t, { weekday: "short", month: "short", day: "numeric", year: "numeric" })}</b>${badges}</div><div class="tl-meta">${meta}</div></div></li>`;
+      }).join("");
+      const end = shown >= ev.length && base ? `<li><span class="dot bf"></span><div><div class="tl-top"><b>${fmtCT(base.t, { month: "short", day: "numeric", year: "numeric" })}</b><span class="bdg flat">First data point</span></div><div class="tl-meta">${fmt(base.cybercab)} Cybercab · ${fmt(base.modely)} Model Y${base.source ? ` · <a href="${base.source}" target="_blank" rel="noopener">source post on X</a>` : ""}</div></div></li>` : "";
+      $("timeline").innerHTML = items + end;
+      $("tl-more").style.display = ev.length > shown ? "flex" : "none";
+    };
+    $("tl-more").onclick = () => { shown += 8; render(); };
     render();
   }
+
+  // ---------- vehicle explorer ----------
+  function explorer(latest) {
+    const all = latest.vehicles;
+    const years = [...new Set(all.map(v => modelYear(v.vin)))].sort();
+    $("f-year").innerHTML += years.map(y => `<option value="${y}">${y}</option>`).join("");
+    const bkeys = [...new Set(all.map(batchOf))].sort((a, b) => (a === "launch" ? -1 : b === "launch" ? 1 : 0) || a.slice(6).localeCompare(b.slice(6)) || a.localeCompare(b));
+    $("f-batch").innerHTML += bkeys.map(k => `<option value="${k}">${k === "launch" ? "Launch roster (before tracking)" : dayLabel(k)}</option>`).join("");
+    let shown = 25, list = [];
+    const sorters = {
+      new: (a, b) => b.first_seen.localeCompare(a.first_seen) || serialOf(b.vin).localeCompare(serialOf(a.vin)),
+      "serial-d": (a, b) => serialOf(b.vin).localeCompare(serialOf(a.vin)),
+      "serial-a": (a, b) => serialOf(a.vin).localeCompare(serialOf(b.vin)),
+    };
+    const apply = () => {
+      const q = $("vin-search").value.trim().toUpperCase(), t = $("f-type").value, y = $("f-year").value, bt = $("f-batch").value;
+      list = all.filter(v => (!q || v.vin.includes(q)) && (!t || v.type === t) && (!y || String(modelYear(v.vin)) === y) && (!bt || batchOf(v) === bt)).sort(sorters[$("f-sort").value]);
+      render();
+    };
+    const render = () => {
+      $("vrows").innerHTML = list.slice(0, shown).map(v => {
+        const isNew = !v.initial && (Date.parse(latest.checked_at) - Date.parse(v.first_seen) < 86400e3);
+        const when = v.initial ? "Launch roster" : fmtCT(v.first_seen, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+        return `<tr class="${isNew ? "new" : ""}"><td class="mono"><i class="sw sw-${v.type === "modely" ? "y" : "c"} show-sm"></i>${v.vin.slice(0, 8)}<em>${v.vin.slice(8)}</em></td><td class="hide-sm"><span class="pill ${v.type}">${TYPE[v.type]}</span></td><td class="hide-sm">${modelYear(v.vin)}</td><td class="hide-sm mono">${serialOf(v.vin)}</td><td class="r muted">${when}</td></tr>`;
+      }).join("") || `<tr><td colspan="5" class="muted">No vehicles match.</td></tr>`;
+      $("vcount").textContent = `Showing ${fmt(Math.min(shown, list.length))} of ${fmt(list.length)} vehicles`;
+      $("more").style.display = list.length > shown ? "inline-flex" : "none";
+    };
+    $("more").onclick = () => { shown += 50; render(); };
+    ["vin-search", "f-type", "f-year", "f-batch", "f-sort"].forEach(id => $(id).addEventListener(id === "vin-search" ? "input" : "change", () => { shown = 25; apply(); }));
+    $("csv").onclick = () => {
+      const rows = [["vin", "type", "model_year", "serial", "first_seen_utc", "on_roster_when_tracking_began"], ...list.map(v => [v.vin, v.type, modelYear(v.vin), serialOf(v.vin), v.first_seen, v.initial])];
+      const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cybercab-tracker-vehicles.csv"; a.click();
+    };
+    apply();
+  }
+
+
+  // ---------- robotaxi zones ----------
+  let zonesData = null, zoneMap = null, zoneTiles = null, zoneLayers = {}, zoneFilter = "all";
+
+  function setZoneTiles() {
+    if (!zoneMap || !window.L) return;
+    if (zoneTiles) return;
+    // Standard OSM raster tiles — free, no API key. Dark mode inverts only the tile pane (see CSS).
+    zoneTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Service areas: Robotaxi Tracker (CC BY 4.0)',
+      maxZoom: 19,
+    }).addTo(zoneMap);
+  }
+
+  const statusLabel = z => z.status === "announced" ? "Coming soon"
+    : z.supervision === "safety_driver" ? "Safety driver"
+    : z.supervision === "unsupervised" ? "Unsupervised"
+    : "Live";
+  const statusClass = z => z.status === "announced" ? "wait"
+    : z.supervision === "safety_driver" ? "safe"
+    : "go";
+
+  function vehicleLine(z) {
+    const v = z.vehicles || {};
+    if (typeof v.cybercab === "number" && typeof v.modely === "number") {
+      return fmt(v.cybercab) + " Cybercab · " + fmt(v.modely) + " Model Y";
+    }
+    if (z.cybercab_rides) return "Cybercab and Model Y — split not reported";
+    if (z.supervision === "safety_driver") return "Model Y with a safety driver — Cybercab count not reported";
+    return "Vehicle mix not reported";
+  }
+
+  function zonePopup(z) {
+    const cars = z.cars || {};
+    const n = cars.in_service == null ? "Not reported" : fmt(cars.in_service) + " cars tracked";
+    const area = z.area_sq_mi != null ? fmt(z.area_sq_mi) + " sq mi" : "Area not reported";
+    const stale = z.geofence && z.geofence.stale ? `<div class="tl-meta">Map outline is older (${z.geofence.as_of}): ${z.geofence.note}</div>` : (z.geofence_note ? `<div class="tl-meta">${z.geofence_note}</div>` : "");
+    return `<b>${z.name}, ${z.state}</b><div>${n} · ${area}</div><div class="tl-meta">${statusLabel(z)}${cars.as_of_label ? " · as of " + cars.as_of_label : ""}</div>${stale}`;
+  }
+
+  function visibleZones() {
+    const all = (zonesData && zonesData.zones) || [];
+    if (zoneFilter === "all") return all;
+    return all.filter(z => z.status === zoneFilter);
+  }
+
+  function paintZoneCards() {
+    const grid = $("zone-grid");
+    if (!grid || !zonesData) return;
+    const zones = visibleZones();
+    grid.innerHTML = zones.map(z => {
+      const cars = z.cars || {};
+      const known = cars.in_service != null;
+      const conf = cars.confidence ? cars.confidence + " confidence" : "";
+      const lookup = z.tesla_lookup
+        ? (z.tesla_lookup.combined_with
+            ? `Tesla lookup: ${fmt(z.tesla_lookup.count)} (Dallas–Fort Worth combined)`
+            : `Tesla lookup: ${fmt(z.tesla_lookup.count)}`)
+        : "";
+      const est = z.estimated_active && z.estimated_active.count
+        ? `Estimated active ~${fmt(z.estimated_active.count)}` + (z.estimated_active.range ? ` (likely ${fmt(z.estimated_active.range[0])}–${fmt(z.estimated_active.range[1])})` : "")
+        : (z.estimated_active && z.estimated_active.floor != null ? `Estimated active ${fmt(z.estimated_active.floor)}+` : "");
+      const area = z.area_sq_mi != null ? `<span><b>${fmt(z.area_sq_mi)} sq mi</b> service area${z.area_as_of ? " · as of " + z.area_as_of.slice(5).replace("-", "/") : ""}</span>` : (z.status === "announced" ? `<span>Service area not reported</span>` : "");
+      const launched = z.launched_label ? `<span>Launched <b>${z.launched_label}</b></span>` : "";
+      const src = (cars.source && cars.source.url) || z.page || (z.announce_source && z.announce_source.url);
+      const srcLabel = src && /robotaxitracker\.com/.test(src) ? "Source: Robotaxi Tracker"
+        : src && /tesla\.com/.test(src) ? "Source: tesla.com/robotaxi"
+        : (cars.source && cars.source.label) || (z.announce_source && z.announce_source.label) || "Source";
+      const note = z.note ? `<span>${z.note}</span>` : "";
+      return `<button type="button" class="zone-card ${z.status === "announced" ? "soon" : ""}" data-id="${z.id}" id="zcard-${z.id}">
+        <div class="zone-card-top"><div class="zone-name">${z.name}<span>${z.state}</span></div><span class="zpill ${statusClass(z)}">${statusLabel(z)}</span></div>
+        <div class="zone-count ${known ? "" : "unknown"}">${known ? fmt(cars.in_service) : "Not reported"}</div>
+        <div class="zone-count-sub">${known ? "cars tracked" + (cars.as_of_label ? " · as of " + cars.as_of_label : "") + (conf ? " · " + conf : "") : "No public car count"}</div>
+        <div class="zone-meta">
+          <span>${vehicleLine(z)}</span>
+          ${area}${launched}
+          ${lookup ? `<span>${lookup}</span>` : ""}
+          ${est ? `<span>${est}</span>` : ""}
+          ${note}
+        </div>
+        ${src ? `<div class="zone-src"><a href="${src}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${srcLabel}</a></div>` : ""}
+      </button>`;
+    }).join("");
+    grid.querySelectorAll(".zone-card").forEach(btn => {
+      btn.addEventListener("click", () => focusZone(btn.dataset.id));
+    });
+  }
+
+  function styleFor(z) {
+    const stale = z.geofence && z.geofence.stale;
+    const color = z.supervision === "safety_driver" ? css("--warn") : css("--c");
+    return {
+      color, weight: stale ? 2 : 2, dashArray: stale ? "6 5" : null,
+      fillColor: color, fillOpacity: stale ? 0.12 : 0.22, opacity: 0.95,
+    };
+  }
+
+  async function drawZoneMap() {
+    if (!window.L || !zonesData) return;
+    const el = $("zone-map");
+    if (!el) return;
+    if (!zoneMap) {
+      zoneMap = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+      setZoneTiles();
+      zoneMap.scrollWheelZoom.disable();
+      el.addEventListener("click", () => zoneMap.scrollWheelZoom.enable(), { once: true });
+    }
+    Object.values(zoneLayers).forEach(l => zoneMap.removeLayer(l));
+    zoneLayers = {};
+    const bounds = [];
+    const shown = visibleZones();
+    for (const z of shown) {
+      const group = L.layerGroup().addTo(zoneMap);
+      zoneLayers[z.id] = group;
+      let added = false;
+      if (z.geofence && z.geofence.file) {
+        try {
+          const r = await fetch(z.geofence.file + bust);
+          if (r.ok) {
+            const gj = await r.json();
+            const layer = L.geoJSON(gj, { style: () => styleFor(z) }).bindPopup(zonePopup(z));
+            layer.addTo(group);
+            const b = layer.getBounds();
+            if (b.isValid()) { bounds.push(b); added = true; }
+          }
+        } catch (e) {}
+      }
+      if (z.center) {
+        const color = z.status === "announced" ? css("--faint") : (z.supervision === "safety_driver" ? css("--warn") : css("--c"));
+        const m = L.circleMarker(z.center, {
+          radius: z.status === "announced" ? 7 : 8,
+          color, weight: 2, fillColor: z.status === "announced" ? css("--card") : color,
+          fillOpacity: z.status === "announced" ? 0.15 : 0.9,
+        }).bindPopup(zonePopup(z));
+        m.addTo(group);
+        if (!added) bounds.push(L.latLng(z.center[0], z.center[1]));
+      }
+    }
+    if (bounds.length) {
+      const b = bounds[0];
+      bounds.slice(1).forEach(x => x.extend ? b.extend(x) : b.extend(x));
+      // mix of LatLngBounds and LatLng
+      let all = null;
+      bounds.forEach(x => {
+        if (x && x.extend && x.isValid && x.isValid()) {
+          all = all ? all.extend(x) : x;
+        } else {
+          all = all ? all.extend(x) : L.latLngBounds([x, x]);
+        }
+      });
+      if (all && all.isValid()) zoneMap.fitBounds(all.pad(0.18));
+      else zoneMap.setView([31.5, -95], 4);
+    } else {
+      zoneMap.setView([31.5, -95], 4);
+    }
+    setTimeout(() => zoneMap.invalidateSize(), 80);
+  }
+
+  function focusZone(id) {
+    document.querySelectorAll(".zone-card").forEach(c => c.classList.toggle("on", c.dataset.id === id));
+    const z = (zonesData.zones || []).find(x => x.id === id);
+    if (!z || !zoneMap) return;
+    const layer = zoneLayers[id];
+    let b = null;
+    if (layer) layer.eachLayer(l => { if (l.getBounds) b = l.getBounds(); });
+    if (b && b.isValid()) zoneMap.fitBounds(b.pad(0.2));
+    else if (z.center) zoneMap.flyTo(z.center, Math.max(z.zoom || 9, 8), { duration: 0.6 });
+    if (layer) layer.eachLayer(l => { if (l.openPopup && l.getLatLng) l.openPopup(); });
+  }
+
+  function renderZones() {
+    if (!zonesData) return;
+    const live = zonesData.zones.filter(z => z.status === "live");
+    const announced = zonesData.zones.filter(z => z.status === "announced");
+    $("zone-asof").innerHTML = `Compiled ${zonesData.updated_label}. ${live.length} live zones (8 unsupervised, plus the supervised Bay Area) and ${announced.length} announced. Tesla lists the unsupervised cities on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.`;
+    $("zone-footnote").innerHTML = (zonesData.notes || []).join(" ") + ' Source files stay in <a href="data/zones.json" target="_blank" rel="noopener">data/zones.json</a>, so the counts can be updated without rewriting the page.';
+    paintZoneCards();
+    drawZoneMap();
+  }
+
+  async function loadZones() {
+    try {
+      const r = await fetch("data/zones.json" + bust);
+      if (!r.ok) throw new Error("zones.json " + r.status);
+      zonesData = await r.json();
+      renderZones();
+    } catch (err) {
+      console.error(err);
+      $("zone-asof").textContent = "Zone data could not be loaded.";
+    }
+  }
+
+  document.querySelectorAll("#zone-filter button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("#zone-filter button").forEach(x => x.classList.toggle("on", x === b));
+    zoneFilter = b.dataset.f;
+    if (zonesData) renderZones();
+  });
 
   // ---------- controls ----------
   document.querySelectorAll("#range button").forEach(b => b.onclick = () => {
@@ -261,12 +610,14 @@
     document.documentElement.setAttribute("data-theme", next);
     try { localStorage.setItem("cc-theme", next); } catch (e) {}
     if (state) drawCharts();
+    setZoneTiles();
   };
 
   load().catch(err => {
     console.error(err);
     $("live-label").textContent = "Data unavailable";
   });
+  loadZones();
   // refresh every 10 minutes if the tab stays open
   setTimeout(() => location.reload(), 10 * 60e3);
 })();

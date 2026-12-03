@@ -3,35 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cybercab Count — Texas Robotaxi Registration Tracker</title>
+<title>Hess Cone's Cybercab Tracker — Texas Robotaxi Registrations</title>
 <meta name="description" content="Live count of Cybercabs registered with the Texas DMV for driverless operation. Unofficial fan tracker.">
-<meta property="og:title" content="Cybercab Count — Texas">
+<meta property="og:title" content="Hess Cone's Cybercab Tracker">
 <meta property="og:description" content="Live count of Cybercabs registered with the Texas DMV.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
+<link rel="stylesheet" href="style.css?v=v2-zones">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><rect x='6' y='13' width='20' height='8' rx='4' fill='%233080ff'/></svg>">
 </head>
 <body>
 <div class="topline" aria-hidden="true"></div>
 
 <header class="nav">
-  <a class="brand" href="./" aria-label="Cybercab Count home">
+  <a class="brand" href="./" aria-label="Hess Cone's Cybercab Tracker home">
     <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 15.5h16M6 15.5l1.6-4.2A2 2 0 0 1 9.5 10h5a2 2 0 0 1 1.9 1.3l1.6 4.2M7.5 15.5v1.8M16.5 15.5v1.8"/></svg></span>
-    <span class="brand-text">Cybercab<span class="thin">Count</span></span>
+    <span class="brand-text">Hess Cone's<span class="thin">Cybercab Tracker</span></span>
   </a>
   <div class="nav-right">
-    <div class="live"><span class="pulse"></span><span id="live-label">Live<span class="hide-sm"> · Texas DMV</span></span></div>
+    <div class="live"><span class="pulse"></span><span id="live-label">Live<span class="hide-sm"> · Texas DMV</span></span><span class="asof hide-sm" id="asof"></span></div>
     <button class="icon-btn" id="theme" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
   </div>
 </header>
+<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
 
-<main>
+<main id="top">
   <section class="hero">
     <div class="hero-main">
       <p class="eyebrow"><span class="dash"></span>Texas DMV · driverless roster</p>
@@ -72,25 +74,29 @@
       <div class="stat-label"><i class="sw sw-c"></i>Cybercabs</div>
       <div class="stat-num" id="st-cc">—</div>
       <div class="stat-sub" id="st-cc-sub">On the Texas roster</div>
+      <div class="deltas" id="dl-cc"></div>
     </article>
     <article class="stat">
       <div class="stat-label"><i class="sw sw-y"></i>Model Ys</div>
       <div class="stat-num" id="my-count">—</div>
       <div class="stat-sub" id="st-my-sub">On the same roster</div>
+      <div class="deltas" id="dl-my"></div>
     </article>
     <article class="stat">
       <div class="stat-label">Total robotaxis</div>
       <div class="stat-num" id="total-count">—</div>
-      <div class="stat-sub">All registered vehicles</div>
+      <div class="stat-sub" id="st-tot-sub">All registered vehicles</div>
+      <div class="deltas" id="dl-tot"></div>
     </article>
     <article class="stat stat-today">
       <div class="stat-label">Added today <span class="tag">CT</span></div>
       <div class="stat-num" id="today-total">—</div>
       <div class="stat-sub"><span id="today-cc">—</span> Cybercab · <span id="today-my">—</span> Model Y</div>
+      <div class="deltas" id="dl-day"></div>
     </article>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="growth">
     <div class="panel-head">
       <div>
         <h2>Fleet growth</h2>
@@ -125,13 +131,71 @@
     <div class="chart-wrap short"><canvas id="bars"></canvas></div>
   </section>
 
-  <section class="panel">
+  
+  <section class="panel" id="grid">
     <div class="panel-head">
       <div>
-        <h2>Daily log</h2>
-        <p class="panel-sub">Days with a gap before them count everything since the last check</p>
+        <h2>Every registered vehicle</h2>
+        <p class="panel-sub" id="grid-sub">One square per VIN, in production (serial number) order. Color shows when the roster first listed it. Hover or tap a square.</p>
+      </div>
+      <div class="seg" id="grid-type" role="tablist" aria-label="Vehicle type">
+        <button type="button" data-t="cybercab" class="on">Cybercab</button>
+        <button type="button" data-t="modely">Model Y</button>
       </div>
     </div>
+    <div class="vin-read" id="vin-read" aria-live="polite">Tap a square to see its VIN.</div>
+    <div class="vgrid" id="vgrid" role="img" aria-label="Grid of every VIN on the roster"></div>
+    <div class="vlegend" id="vlegend"></div>
+    <p class="note" id="grid-note"></p>
+  </section>
+
+  <section class="panel" id="years">
+    <div class="panel-head">
+      <div>
+        <h2>Model years &amp; batches</h2>
+        <p class="panel-sub">Read from the 10th character of each VIN (T = 2026, V = 2027). Registration batches are the days new VINs were listed.</p>
+      </div>
+    </div>
+    <div class="years-grid">
+      <div id="years-bars"></div>
+      <div id="batches"></div>
+    </div>
+  </section>
+
+
+  <section class="panel" id="zones">
+    <div class="panel-head">
+      <div>
+        <h2>Robotaxi zones</h2>
+        <p class="panel-sub">Tesla service areas, and how many cars Robotaxi Tracker has counted in each one. These are not Tesla's official city fleets, and they are not the Texas DMV roster above.</p>
+      </div>
+      <div class="seg" id="zone-filter" role="tablist" aria-label="Zone status">
+        <button type="button" data-f="all" class="on">All</button>
+        <button type="button" data-f="live">Live</button>
+        <button type="button" data-f="announced">Coming soon</button>
+      </div>
+    </div>
+    <p class="zone-asof" id="zone-asof">Loading zone data…</p>
+    <div class="zone-map-wrap">
+      <div id="zone-map" role="img" aria-label="Map of Tesla Robotaxi service zones"></div>
+    </div>
+    <div class="zone-grid" id="zone-grid"></div>
+    <p class="note" id="zone-footnote"></p>
+  </section>
+
+  <section class="panel" id="changes">
+    <div class="panel-head">
+      <div>
+        <h2>What changed</h2>
+        <p class="panel-sub">Every time the roster grew, newest first. Early entries are snapshots shared on X before this tracker was running.</p>
+      </div>
+    </div>
+    <ol class="timeline" id="timeline"></ol>
+    <button class="btn btn-ghost more" id="tl-more">Show older</button>
+  </section>
+
+<details class="panel fold" id="daily">
+    <summary><span><h2>Daily log</h2><span class="panel-sub">Day-by-day table. Days with a gap before them count everything since the last check.</span></span><span class="chev" aria-hidden="true">▾</span></summary>
     <div class="table-wrap">
       <table class="tbl">
         <thead><tr><th>Date (CT)</th><th class="r">Cybercab</th><th class="r">Model Y</th><th class="r">Added</th><th class="r hide-sm">Cybercabs at end of day</th><th class="r hide-sm">Roster total</th></tr></thead>
@@ -139,48 +203,66 @@
       </table>
     </div>
     <button class="btn btn-ghost more" id="days-more">Show more days</button>
-  </section>
+  </details>
 
-  <section class="panel">
+  <section class="panel" id="vehicles">
     <div class="panel-head">
       <div>
-        <h2>Latest Cybercab VINs</h2>
-        <p class="panel-sub" id="feed-note"></p>
+        <h2>Vehicle list</h2>
+        <p class="panel-sub" id="veh-sub">Search any VIN. Filter by type, model year or when it was listed.</p>
       </div>
-      <input id="vin-search" class="search" placeholder="Search VIN…" autocomplete="off" spellcheck="false">
+      <button class="btn btn-ghost" id="csv" type="button">Download CSV</button>
     </div>
-    <ol class="feed" id="feed"></ol>
-    <button class="btn btn-ghost more" id="more">Show more</button>
+    <div class="filters">
+      <input id="vin-search" class="search" placeholder="Search VIN or serial…" autocomplete="off" spellcheck="false">
+      <select id="f-type" aria-label="Type"><option value="">All types</option><option value="cybercab">Cybercab</option><option value="modely">Model Y</option></select>
+      <select id="f-year" aria-label="Model year"><option value="">All model years</option></select>
+      <select id="f-batch" aria-label="Listed"><option value="">Any listing date</option></select>
+      <select id="f-sort" aria-label="Sort"><option value="new">Newest first</option><option value="serial-d">Serial, high to low</option><option value="serial-a">Serial, low to high</option></select>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl vtbl">
+        <thead><tr><th>VIN</th><th class="hide-sm">Type</th><th class="hide-sm">Model year</th><th class="hide-sm">Serial</th><th class="r">First listed</th></tr></thead>
+        <tbody id="vrows"></tbody>
+      </table>
+    </div>
+    <div class="pager"><span class="muted tiny" id="vcount"></span><button class="btn btn-ghost" id="more" type="button">Show more</button></div>
   </section>
 
-  <section class="panel method" id="method">
-    <h2>Data &amp; method</h2>
+<section class="panel method" id="method">
+    <h2>Sources &amp; method</h2>
     <div class="method-grid">
       <div>
         <h3>Source</h3>
-        <p>The Texas Department of Motor Vehicles publishes the vehicles each company has registered for automated (driverless) operation. This site reads Tesla's public roster from the
+        <p>The Texas DMV publishes the vehicles each company has registered for automated (driverless) operation. This site reads Tesla's public roster from the
         <a href="https://txmccs.txdmv.gov/" target="_blank" rel="noopener">TxDMV Motor Carrier Credentialing System</a>
-        (<a id="api-link" target="_blank" rel="noopener">raw API</a>).</p>
+        (<a id="api-link" target="_blank" rel="noopener">raw API</a>). Our saved copies:
+        <a id="json-latest" target="_blank" rel="noopener">latest.json</a> · <a id="json-history" target="_blank" rel="noopener">history.json</a>.</p>
       </div>
       <div>
         <h3>Counting</h3>
-        <p>Every vehicle is listed by VIN. VINs starting with <code>5YJAJEEU</code> are counted as Cybercab, <code>7SAYGDEE</code> as Model Y. A script checks the roster every 10 minutes (plus a full refresh at 12:01 AM Central) and saves the count, so new VINs show up with the time they were first seen.</p>
+        <p>Every vehicle is listed by VIN. VINs starting with <code>5YJAJEEU</code> are counted as Cybercab, <code>7SAYGDEE</code> as Model Y. A scheduled script checks the roster, plus a full refresh at 12:01 AM Central, and saves the count. It is set to run every 10 minutes, but GitHub often runs scheduled jobs less often, so the "as of" time at the top shows when the last check actually happened. New VINs show the time they were first seen.</p>
       </div>
       <div>
-        <h3>Caveats</h3>
-        <p>Registration isn't the same as cars giving rides. Texas is the only state with a public Cybercab roster right now. Counts before tracking began come from public posts and are marked as such.</p>
+        <h3>Robotaxi zones</h3>
+        <p>The zones section is a separate dataset, saved in <a id="json-zones" href="data/zones.json" target="_blank" rel="noopener">zones.json</a>. City car counts and service-area sizes come from <a href="https://robotaxitracker.com/" target="_blank" rel="noopener">Robotaxi Tracker</a> (sightings, plus Tesla's vehicle lookup where it publishes one). Live cities are the ones Tesla lists on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>, plus the supervised Bay Area service. Every figure has a source link and an as-of date. If a city's car count or vehicle mix is not published, it is shown as “not reported” — we do not invent numbers. Map outlines, where we have them, are public traces from Robotaxi Tracker (CC BY 4.0); older traces are marked, and Fort Worth and San Antonio have a marker only.</p>
+      </div>
+      <div>
+        <h3>What this can't tell you</h3>
+        <p>Registered is not the same as giving rides. The Texas roster has no locations, rides or plates, so the VIN grid is not a map of where those cars sit. "First listed" is when this tracker first saw a VIN, not when Tesla filed it. Counts before tracking began come from public @fsd_database posts on X and are marked as such.</p>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div>Built by <b>Hess Cone</b></div>
+  <div><b>Hess Cone's Cybercab Tracker</b> · built by Hess Cone, 13, Houston</div>
   <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. Data: Texas DMV public records.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
+<script src="app.js?v=v2-zones"></script>
 </body>
 </html>
