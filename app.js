@@ -410,7 +410,7 @@
     if (zoneTiles) return;
     // Standard OSM raster tiles — free, no API key. Dark mode inverts only the tile pane (see CSS).
     zoneTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Service areas: Robotaxi Tracker (CC BY 4.0)',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Austin outline traced by Hess Cone\'s Cybercab Tracker from <a href="https://x.com/robotaxi/status/2128238271448973561" target="_blank" rel="noopener">Tesla\'s official map</a> · Other service areas: Robotaxi Tracker (CC BY 4.0)',
       maxZoom: 19,
     }).addTo(zoneMap);
   }
@@ -503,10 +503,13 @@
     const el = $("zone-map");
     if (!el) return;
     if (!zoneMap) {
-      zoneMap = L.map(el, { scrollWheelZoom: false, attributionControl: true });
+      zoneMap = L.map(el, {
+        scrollWheelZoom: true,
+        dragging: true,
+        touchZoom: true,
+        attributionControl: true,
+      });
       setZoneTiles();
-      zoneMap.scrollWheelZoom.disable();
-      el.addEventListener("click", () => zoneMap.scrollWheelZoom.enable(), { once: true });
     }
     Object.values(zoneLayers).forEach(l => zoneMap.removeLayer(l));
     zoneLayers = {};
