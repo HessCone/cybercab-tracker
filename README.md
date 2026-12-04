@@ -1,7 +1,9 @@
-# Cybercab Count — Texas
+# Cybercab Tracker — USA
 
-A live tracker for how many Cybercabs are registered with the Texas DMV for driverless operation.
+A tracker for Tesla Robotaxi service areas across the United States, plus how many Cybercabs are registered with the Texas DMV for driverless operation.
 Built by Hess Cone. Unofficial fan tracker, not affiliated with Tesla.
+
+The map and the city list read `data/zones.json` (live and coming soon). The counted vehicles — Cybercab, Model Y, and the roster total — are the Texas DMV roster only. Tesla's December 3, 2026 post said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That is not a VIN-by-VIN national fleet, and this site does not present the Texas totals as one.
 
 ## How it works
 - **Source:** the Texas DMV (TxDMV Motor Carrier Credentialing System) publishes each company's automated-vehicle roster:
@@ -38,4 +40,5 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 ## Notes
 - GitHub may pause scheduled workflows in repos with no activity for 60 days; the hourly data commits normally keep it active.
-- Registration ≠ cars giving rides. Texas is currently the only state with a public Cybercab roster.
+- Registration ≠ cars giving rides. The only public VIN roster this site reads is the Texas DMV list. A nationwide equivalent has not been verified.
+- Where a zone card shows a car count, the source is Robotaxi Tracker. Those figures are not this site's own per-city totals.

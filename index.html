@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hess Cone's Cybercab Tracker — Texas Robotaxi Registrations</title>
-<meta name="description" content="Live count of Cybercabs registered with the Texas DMV for driverless operation. Unofficial fan tracker.">
-<meta property="og:title" content="Hess Cone's Cybercab Tracker">
-<meta property="og:description" content="Live count of Cybercabs registered with the Texas DMV.">
+<title>Hess Cone's Cybercab Tracker — USA Robotaxi</title>
+<meta name="description" content="Tesla Robotaxi service areas across the United States, plus the Texas DMV driverless roster. Unofficial fan tracker. The Texas counts are not a nationwide fleet total.">
+<meta property="og:title" content="Hess Cone's Cybercab Tracker — USA Robotaxi">
+<meta property="og:description" content="Robotaxi cities across the United States, and the Texas DMV driverless roster. The Texas counts are not a nationwide total.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=v2-map">
+<link rel="stylesheet" href="style.css?v=v2-usa">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><rect x='6' y='13' width='20' height='8' rx='4' fill='%233080ff'/></svg>">
 </head>
 <body>
@@ -31,18 +31,61 @@
     </button>
   </div>
 </header>
-<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
+<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
 
 <main id="top">
-  <section class="hero">
+  <section class="usa" id="usa" aria-label="Robotaxi across the United States">
+    <p class="eyebrow"><span class="dash"></span>United States · Tesla Robotaxi</p>
+    <h1 class="headline">Robotaxi across the USA, tracked</h1>
+    <p class="lede">Every service area this site already knows, live and coming soon. The vehicle counts further down are the Texas DMV roster. They are not a nationwide fleet total. No public nationwide VIN list, equivalent to that Texas roster, has been verified.</p>
+    <div class="usa-layout">
+      <div class="usa-map">
+        <div class="zone-map-wrap">
+          <div id="zone-map" role="img" aria-label="Map of Tesla Robotaxi service areas in the United States"></div>
+        </div>
+        <div class="legend map-legend">
+          <span><i class="sw sw-c"></i>Unsupervised</span>
+          <span><i class="sw sw-warn"></i>Safety driver</span>
+          <span><i class="sw sw-soon"></i>Coming soon</span>
+          <span class="legend-note">An outline is a service area. Coming soon is a marker only. A dashed outline is an older trace.</span>
+        </div>
+      </div>
+      <div id="cities">
+        <h2>Cities by state</h2>
+        <p class="panel-sub">Live and coming soon. This list has no car counts. Tesla has not published a fleet size for each city, and the Texas DMV roster does not name one either.</p>
+        <div class="state-grid" id="state-grid" aria-live="polite"><p class="note">Loading cities…</p></div>
+      </div>
+    </div>
+    <div class="facts" aria-label="Tesla statement on December 3, 2026">
+      <div class="fact">
+        <b>8 cities today</b>
+        <span>Austin, Dallas, Houston, San Antonio, Fort Worth, Miami, Tampa, Orlando</span>
+      </div>
+      <div class="fact">
+        <b>Coming next</b>
+        <span>Las Vegas, Jacksonville, Phoenix</span>
+      </div>
+      <div class="fact">
+        <b>10 million+ miles</b>
+        <span>The whole fleet has driven over 10 million autonomous miles</span>
+      </div>
+      <div class="fact">
+        <b>Over 1,000 Cybercabs</b>
+        <span>In Texas, in Tesla's words. Not this site's VIN count.</span>
+      </div>
+    </div>
+    <p class="cite">Tesla, <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a>. The Bay Area is on the map as a supervised service with a safety driver. It is not one of those 8 cities. Tesla's hail page lists the same 8: <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.</p>
+  </section>
+
+  <section class="hero" id="texas">
     <div class="hero-main">
       <p class="eyebrow"><span class="dash"></span>Texas DMV · driverless roster</p>
-      <h1 class="headline">Every Cybercab on the Texas roster, tracked</h1>
+      <h2 class="headline texas-title">Cybercabs on the Texas DMV roster</h2>
       <div class="big-row">
         <span class="big" id="cc-count" aria-live="polite">0</span>
         <span class="big-unit">Cybercabs</span>
       </div>
-      <p class="lede">registered with the Texas DMV for driverless operation, alongside Tesla's Model Y robotaxis.</p>
+      <p class="lede">registered with the Texas DMV for driverless operation, alongside Tesla's Model Y robotaxis. This is a Texas list. It is not a count of every Robotaxi in the United States. Tesla's “over 1,000” line is the company’s wording. The figure here is the DMV roster.</p>
       <div class="hero-meta">
         <span class="chip" id="cc-delta">—</span>
         <span class="muted">Last checked <b id="checked">—</b></span>
@@ -65,31 +108,31 @@
         <div class="split-top"><span class="split-name"><i class="sw sw-y"></i>Model Y</span><b id="sp-y">—</b></div>
         <div class="track"><span class="fill fill-y" id="sp-y-bar"></span></div>
       </div>
-      <div class="split-foot"><span>Cybercab share of roster</span><b id="share">—</b></div>
+      <div class="split-foot"><span>Cybercab share of the Texas roster</span><b id="share">—</b></div>
     </aside>
   </section>
 
-  <section class="stats" aria-label="Headline numbers">
+  <section class="stats" aria-label="Texas DMV roster numbers">
     <article class="stat">
       <div class="stat-label"><i class="sw sw-c"></i>Cybercabs</div>
       <div class="stat-num" id="st-cc">—</div>
-      <div class="stat-sub" id="st-cc-sub">On the Texas roster</div>
+      <div class="stat-sub" id="st-cc-sub">On the Texas DMV roster</div>
       <div class="deltas" id="dl-cc"></div>
     </article>
     <article class="stat">
       <div class="stat-label"><i class="sw sw-y"></i>Model Ys</div>
       <div class="stat-num" id="my-count">—</div>
-      <div class="stat-sub" id="st-my-sub">On the same roster</div>
+      <div class="stat-sub" id="st-my-sub">On the Texas DMV roster</div>
       <div class="deltas" id="dl-my"></div>
     </article>
     <article class="stat">
-      <div class="stat-label">Total robotaxis</div>
+      <div class="stat-label">Texas roster total</div>
       <div class="stat-num" id="total-count">—</div>
-      <div class="stat-sub" id="st-tot-sub">All registered vehicles</div>
+      <div class="stat-sub" id="st-tot-sub">Cybercab and Model Y in Texas</div>
       <div class="deltas" id="dl-tot"></div>
     </article>
     <article class="stat stat-today">
-      <div class="stat-label">Added today <span class="tag">CT</span></div>
+      <div class="stat-label">Added today in Texas <span class="tag">CT</span></div>
       <div class="stat-num" id="today-total">—</div>
       <div class="stat-sub"><span id="today-cc">—</span> Cybercab · <span id="today-my">—</span> Model Y</div>
       <div class="deltas" id="dl-day"></div>
@@ -124,7 +167,7 @@
     <div class="panel-head">
       <div>
         <h2>Added each day</h2>
-        <p class="panel-sub">New vehicles on the roster per day, Central time · last 30 days with data</p>
+        <p class="panel-sub">New vehicles on the Texas DMV roster per day, Central time · last 30 days with data</p>
       </div>
       <div class="legend"><span><i class="sw sw-c"></i>Cybercab</span><span><i class="sw sw-y"></i>Model Y</span></div>
     </div>
@@ -135,7 +178,7 @@
   <section class="panel" id="grid">
     <div class="panel-head">
       <div>
-        <h2>Every registered vehicle</h2>
+        <h2>Every vehicle on the Texas roster</h2>
         <p class="panel-sub" id="grid-sub">One square per VIN, in production (serial number) order. Color shows when the roster first listed it. Hover or tap a square.</p>
       </div>
       <div class="seg" id="grid-type" role="tablist" aria-label="Vehicle type">
@@ -144,7 +187,7 @@
       </div>
     </div>
     <div class="vin-read" id="vin-read" aria-live="polite">Tap a square to see its VIN.</div>
-    <div class="vgrid" id="vgrid" role="img" aria-label="Grid of every VIN on the roster"></div>
+    <div class="vgrid" id="vgrid" role="img" aria-label="Grid of every VIN on the Texas DMV roster"></div>
     <div class="vlegend" id="vlegend"></div>
     <p class="note" id="grid-note"></p>
   </section>
@@ -167,7 +210,7 @@
     <div class="panel-head">
       <div>
         <h2>Robotaxi zones</h2>
-        <p class="panel-sub">Tesla service areas, and how many cars Robotaxi Tracker has counted in each one. These are not Tesla's official city fleets, and they are not the Texas DMV roster above.</p>
+        <p class="panel-sub">The same cities as the map above. Where a card shows a car count, that number is Robotaxi Tracker's, with their source link. It is not a Tesla city fleet, not this site's own city total, and not the Texas DMV roster.</p>
       </div>
       <div class="seg" id="zone-filter" role="tablist" aria-label="Zone status">
         <button type="button" data-f="all" class="on">All</button>
@@ -176,9 +219,6 @@
       </div>
     </div>
     <p class="zone-asof" id="zone-asof">Loading zone data…</p>
-    <div class="zone-map-wrap">
-      <div id="zone-map" role="img" aria-label="Map of Tesla Robotaxi service zones"></div>
-    </div>
     <div class="zone-grid" id="zone-grid"></div>
     <p class="note" id="zone-footnote"></p>
   </section>
@@ -187,7 +227,7 @@
     <div class="panel-head">
       <div>
         <h2>What changed</h2>
-        <p class="panel-sub">Every time the roster grew, newest first. Early entries are snapshots shared on X before this tracker was running.</p>
+        <p class="panel-sub">Every time the Texas DMV roster grew, newest first. Early entries are snapshots shared on X before this tracker was running.</p>
       </div>
     </div>
     <ol class="timeline" id="timeline"></ol>
@@ -195,10 +235,10 @@
   </section>
 
 <details class="panel fold" id="daily">
-    <summary><span><h2>Daily log</h2><span class="panel-sub">Day-by-day table. Days with a gap before them count everything since the last check.</span></span><span class="chev" aria-hidden="true">▾</span></summary>
+    <summary><span><h2>Daily log</h2><span class="panel-sub">Texas DMV roster, day by day. Days with a gap before them count everything since the last check.</span></span><span class="chev" aria-hidden="true">▾</span></summary>
     <div class="table-wrap">
       <table class="tbl">
-        <thead><tr><th>Date (CT)</th><th class="r">Cybercab</th><th class="r">Model Y</th><th class="r">Added</th><th class="r hide-sm">Cybercabs at end of day</th><th class="r hide-sm">Roster total</th></tr></thead>
+        <thead><tr><th>Date (CT)</th><th class="r">Cybercab</th><th class="r">Model Y</th><th class="r">Added</th><th class="r hide-sm">Cybercabs at end of day</th><th class="r hide-sm">Texas total</th></tr></thead>
         <tbody id="days"></tbody>
       </table>
     </div>
@@ -209,7 +249,7 @@
     <div class="panel-head">
       <div>
         <h2>Vehicle list</h2>
-        <p class="panel-sub" id="veh-sub">Search any VIN. Filter by type, model year or when it was listed.</p>
+        <p class="panel-sub" id="veh-sub">Every VIN on the Texas DMV roster. Search, or filter by type, model year, or when it was listed.</p>
       </div>
       <button class="btn btn-ghost" id="csv" type="button">Download CSV</button>
     </div>
@@ -245,11 +285,15 @@
       </div>
       <div>
         <h3>Robotaxi zones</h3>
-        <p>The zones section is a separate dataset, saved in <a id="json-zones" href="data/zones.json" target="_blank" rel="noopener">zones.json</a>. City car counts and service-area sizes come from <a href="https://robotaxitracker.com/" target="_blank" rel="noopener">Robotaxi Tracker</a> (sightings, plus Tesla's vehicle lookup where it publishes one). Live cities are the ones Tesla lists on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>, plus the supervised Bay Area service. Every figure has a source link and an as-of date. If a city's car count or vehicle mix is not published, it is shown as “not reported” — we do not invent numbers. Austin, Dallas, Miami, Fort Worth, San Antonio, Tampa, and Orlando outlines are our traces of Tesla's official maps. The Bay Area outline is a public trace from Robotaxi Tracker (CC BY 4.0). Houston's outline is an earlier trace and is marked older. Phoenix, Las Vegas, and Jacksonville have a marker only.</p>
+        <p>The map at the top and the zone cards read <a id="json-zones" href="data/zones.json" target="_blank" rel="noopener">zones.json</a>. City car counts and service-area sizes on the cards come from <a href="https://robotaxitracker.com/" target="_blank" rel="noopener">Robotaxi Tracker</a> (sightings, plus Tesla's vehicle lookup where it publishes one). They stay labeled as Robotaxi Tracker's figures. Live unsupervised cities are the eight Tesla listed on <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> and on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>, plus the supervised Bay Area service. If a city's car count or vehicle mix is not published, it is shown as “not reported” — we do not invent numbers. Austin, Dallas, Miami, Fort Worth, San Antonio, Tampa, and Orlando outlines are our traces of Tesla's official maps. The Bay Area outline is a public trace from Robotaxi Tracker (CC BY 4.0). Houston's outline is an earlier trace and is marked older. Phoenix, Las Vegas, and Jacksonville have a marker only.</p>
       </div>
       <div>
         <h3>What this can't tell you</h3>
         <p>Registered is not the same as giving rides. The Texas roster has no locations, rides or plates, so the VIN grid is not a map of where those cars sit. "First listed" is when this tracker first saw a VIN, not when Tesla filed it. Counts before tracking began come from public @fsd_database posts on X and are marked as such.</p>
+      </div>
+      <div>
+        <h3>No nationwide VIN total</h3>
+        <p>On <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> Tesla said there are over 1,000 Cybercabs in Texas, the fleet has driven over 10 million autonomous miles, Robotaxi is in 8 cities today, and Las Vegas, Jacksonville and Phoenix are next. That post does not list a VIN-by-VIN national fleet, and it does not give a car count for each city. This site has not verified a public nationwide roster equivalent to the Texas DMV list, so the Texas figures are never shown as a US total. Zone-card counts, where a number appears, stay attributed to Robotaxi Tracker. They are not relabeled as ours.</p>
       </div>
     </div>
   </section>
@@ -257,12 +301,12 @@
 
 <footer>
   <div><b>Hess Cone's Cybercab Tracker</b> · <span class="ver">Version 2</span> · built by Hess Cone, 13, Houston</div>
-  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. Data: Texas DMV public records.</div>
+  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. Texas vehicle counts: Texas DMV public records. No verified nationwide VIN roster.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=v2-outlines"></script>
+<script src="app.js?v=v2-usa"></script>
 </body>
 </html>

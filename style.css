@@ -245,12 +245,12 @@ details.fold .table-wrap{margin-top:0}
 @media (max-width:900px){.method-grid{grid-template-columns:1fr}}
 .zone-asof{font-size:13px;color:var(--muted);margin:-6px 0 14px}
 .zone-map-wrap{margin:0 0 18px}
-#zone-map{height:640px;min-height:560px;border:1px solid var(--line);border-radius:14px;background:var(--card2);overflow:hidden;touch-action:none;overscroll-behavior:contain}
+#zone-map{height:min(640px,calc(100vh - 150px));min-height:420px;border:1px solid var(--line);border-radius:14px;background:var(--card2);overflow:hidden;touch-action:none;overscroll-behavior:contain}
 .zone-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .zone-card{border:1px solid var(--line);background:var(--card2);border-radius:14px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
 .zone-card:hover{border-color:var(--c);text-decoration:none}
 .zone-card.on{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
-.zone-card.soon{cursor:default;opacity:.92}
+.zone-card.soon{cursor:pointer;opacity:.92}
 .zone-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .zone-name{font-weight:600;font-size:16px;letter-spacing:-.02em}
 .zone-name span{color:var(--faint);font-weight:500;margin-left:4px}
@@ -279,6 +279,45 @@ details.fold .table-wrap{margin-top:0}
 }
 @media (max-width:560px){
   .zone-grid{grid-template-columns:1fr}
-  #zone-map{height:78vh;min-height:520px;border-radius:12px}
+  #zone-map{height:78vh;min-height:480px;border-radius:12px}
   .zone-count{font-size:30px}
+}
+
+/* ===== USA overview ===== */
+.sw-warn{background:var(--warn)}
+.sw-soon{background:transparent;box-shadow:inset 0 0 0 1.5px var(--faint)}
+.usa{padding:28px 0 0}
+.usa .headline{max-width:18em}
+.usa .lede{max-width:48em;margin-bottom:20px}
+.usa-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.78fr);gap:22px;align-items:start}
+.usa-map{position:sticky;top:64px}
+.map-legend{flex-wrap:wrap;align-items:flex-start;margin:10px 0 0}
+.map-legend .legend-note{flex:1 0 100%;display:block;color:var(--faint);font-size:12.5px;line-height:1.45}
+#cities{scroll-margin-top:56px}
+#cities .panel-sub{margin:2px 0 12px}
+.state-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.state-block{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px 4px}
+.state-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:2px}
+.state-head h3{margin:0;font-size:16px;letter-spacing:-.02em}
+.state-head span{font-size:12px;color:var(--faint);text-align:right}
+.city-btn{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:none;border:0;border-top:1px solid var(--line2);padding:8px 0;color:inherit;font:inherit;cursor:pointer;text-align:left}
+.city-btn:hover .city-name,.city-btn.on .city-name{color:var(--c2)}
+.city-btn:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:6px}
+.city-name{font-weight:500;font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.fact{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-size:15px;font-weight:600;letter-spacing:-.02em}
+.fact span{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.4}
+.cite{font-size:13px;color:var(--faint);margin:12px 0 8px;max-width:68em}
+.texas-title{font-size:clamp(26px,3.2vw,36px);max-width:16em}
+@media (max-width:900px){
+  .usa-layout{grid-template-columns:1fr}
+  .usa-map{position:static}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .state-grid{grid-template-columns:repeat(2,1fr)}
+  #zone-map{height:70vh;min-height:480px}
+}
+@media (max-width:560px){
+  .usa{padding-top:12px}
+  .facts,.state-grid{grid-template-columns:1fr}
 }
