@@ -102,8 +102,8 @@
     const d24 = deltaSince(hist, now, c.cybercab, 24);
     const d30 = deltaSince(hist, now, c.cybercab, 24 * 30);
     const m30 = deltaSince(hist, now, c.modely, 24 * 30, "modely");
-    $("st-cc-sub").textContent = d30 ? sgn(d30.d) + " in the last 30 days" : "On the Texas roster";
-    $("st-my-sub").textContent = m30 ? sgn(m30.d) + " in the last 30 days" : "On the same roster";
+    $("st-cc-sub").textContent = d30 ? sgn(d30.d) + " in the last 30 days" : "On the Texas DMV roster";
+    $("st-my-sub").textContent = m30 ? sgn(m30.d) + " in the last 30 days" : "On the Texas DMV roster";
 
     // today (Central time)
     const tc = deltaToday(hist, latest.checked_at, c, "cybercab");
@@ -129,15 +129,15 @@
     $("dl-cc").innerHTML = chips("cybercab", c.cybercab);
     $("dl-my").innerHTML = chips("modely", c.modely);
     $("dl-tot").innerHTML = chips("total", c.total);
-    $("dl-day").innerHTML = `<span class="dchip flat">${tt ? "New today" : "Nothing new yet today"}</span>`;
+    $("dl-day").innerHTML = `<span class="dchip flat">${tt ? "New on the Texas roster" : "Nothing new on the Texas roster yet"}</span>`;
     const stamp = checkedStr(latest.checked_at);
     $("asof").textContent = "As of " + stamp + " · " + ago(latest.checked_at);
     $("json-latest").href = dataBase + "latest.json"; $("json-history").href = dataBase + "history.json";
-    $("st-tot-sub").textContent = share.toFixed(1) + "% are Cybercabs";
+    $("st-tot-sub").textContent = share.toFixed(1) + "% of the Texas roster are Cybercabs";
 
     // share on X
     const url = location.protocol.startsWith("http") && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname : "";
-    const text = `Cybercab count in Texas: ${fmt(c.cybercab)} 🚕 (${fmt(c.total)} robotaxis total)` + (url ? ` via ${url}` : "") + " by @HessCone";
+    const text = `Texas DMV roster: ${fmt(c.cybercab)} Cybercabs and ${fmt(c.modely)} Model Ys (${fmt(c.total)} registered in Texas)` + (url ? ` via ${url}` : "") + " by @HessCone";
     $("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
 
     drawCharts();
@@ -350,7 +350,7 @@
       const items = ev.slice(0, shown).map(e => {
         const badges = [e.dc ? `<span class="bdg cc">${sgn(e.dc)} Cybercab</span>` : "", e.dm ? `<span class="bdg my">${sgn(e.dm)} Model Y</span>` : ""].join("");
         const meta = [
-          `Roster total ${fmt(e.total)}`,
+          `Texas roster ${fmt(e.total)}`,
           e.gap > 1.5 ? `since ${fmtCT(e.prev, { month: "short", day: "numeric" })} (no checks in between)` : "",
           e.bf && e.src ? `<a href="${e.src}" target="_blank" rel="noopener">source post on X</a>` : (e.bf ? "from an X post" : "tracked by this site"),
         ].filter(Boolean).join(" · ");
@@ -403,7 +403,9 @@
 
 
   // ---------- robotaxi zones ----------
-  let zonesData = null, zoneMap = null, zoneTiles = null, zoneLayers = {}, zoneFilter = "all";
+  let zonesData = null, zoneMap = null, zoneTiles = null, zoneLayers = {}, zoneFilter = "all", selectedZone = null;
+  const STATE_NAMES = { TX: "Texas", FL: "Florida", CA: "California", AZ: "Arizona", NV: "Nevada" };
+  const TESLA_ORDER = ["austin", "dallas", "houston", "san-antonio", "fort-worth", "miami", "tampa", "orlando", "las-vegas", "jacksonville", "phoenix", "bay-area"];
 
   function setZoneTiles() {
     if (!zoneMap || !window.L) return;
@@ -435,7 +437,7 @@
 
   function zonePopup(z) {
     const cars = z.cars || {};
-    const n = cars.in_service == null ? "Not reported" : fmt(cars.in_service) + " cars tracked";
+    const n = cars.in_service == null ? "Car count not reported" : fmt(cars.in_service) + " cars · Robotaxi Tracker";
     const area = z.area_sq_mi != null ? fmt(z.area_sq_mi) + " sq mi" : "Area not reported";
     const stale = z.geofence && z.geofence.stale ? `<div class="tl-meta">Map outline is older (${z.geofence.as_of}): ${z.geofence.note}</div>` : (z.geofence_note ? `<div class="tl-meta">${z.geofence_note}</div>` : "");
     return `<b>${z.name}, ${z.state}</b><div>${n} · ${area}</div><div class="tl-meta">${statusLabel(z)}${cars.as_of_label ? " · as of " + cars.as_of_label : ""}</div>${stale}`;
@@ -457,12 +459,12 @@
       const conf = cars.confidence ? cars.confidence + " confidence" : "";
       const lookup = z.tesla_lookup
         ? (z.tesla_lookup.combined_with
-            ? `Tesla lookup: ${fmt(z.tesla_lookup.count)} (Dallas–Fort Worth combined)`
-            : `Tesla lookup: ${fmt(z.tesla_lookup.count)}`)
+            ? `Tesla lookup, via Robotaxi Tracker: ${fmt(z.tesla_lookup.count)} (Dallas–Fort Worth combined)`
+            : `Tesla lookup, via Robotaxi Tracker: ${fmt(z.tesla_lookup.count)}`)
         : "";
       const est = z.estimated_active && z.estimated_active.count
-        ? `Estimated active ~${fmt(z.estimated_active.count)}` + (z.estimated_active.range ? ` (likely ${fmt(z.estimated_active.range[0])}–${fmt(z.estimated_active.range[1])})` : "")
-        : (z.estimated_active && z.estimated_active.floor != null ? `Estimated active ${fmt(z.estimated_active.floor)}+` : "");
+        ? `Robotaxi Tracker estimate ~${fmt(z.estimated_active.count)}` + (z.estimated_active.range ? ` (likely ${fmt(z.estimated_active.range[0])}–${fmt(z.estimated_active.range[1])})` : "")
+        : (z.estimated_active && z.estimated_active.floor != null ? `Robotaxi Tracker estimate ${fmt(z.estimated_active.floor)}+` : "");
       const area = z.area_sq_mi != null ? `<span><b>${fmt(z.area_sq_mi)} sq mi</b> service area${z.area_as_of ? " · as of " + z.area_as_of.slice(5).replace("-", "/") : ""}</span>` : (z.status === "announced" ? `<span>Service area not reported</span>` : "");
       const launched = z.launched_label ? `<span>Launched <b>${z.launched_label}</b></span>` : "";
       const src = (cars.source && cars.source.url) || z.page || (z.announce_source && z.announce_source.url);
@@ -473,7 +475,7 @@
       return `<button type="button" class="zone-card ${z.status === "announced" ? "soon" : ""}" data-id="${z.id}" id="zcard-${z.id}">
         <div class="zone-card-top"><div class="zone-name">${z.name}<span>${z.state}</span></div><span class="zpill ${statusClass(z)}">${statusLabel(z)}</span></div>
         <div class="zone-count ${known ? "" : "unknown"}">${known ? fmt(cars.in_service) : "Not reported"}</div>
-        <div class="zone-count-sub">${known ? "cars tracked" + (cars.as_of_label ? " · as of " + cars.as_of_label : "") + (conf ? " · " + conf : "") : "No public car count"}</div>
+        <div class="zone-count-sub">${known ? "Robotaxi Tracker count" + (cars.as_of_label ? " · as of " + cars.as_of_label : "") + (conf ? " · " + conf : "") : "No public car count"}</div>
         <div class="zone-meta">
           <span>${vehicleLine(z)}</span>
           ${area}${launched}
@@ -485,8 +487,58 @@
       </button>`;
     }).join("");
     grid.querySelectorAll(".zone-card").forEach(btn => {
+      btn.addEventListener("click", () => focusZone(btn.dataset.id, { scroll: true }));
+    });
+    if (selectedZone) {
+      const on = grid.querySelector('.zone-card[data-id="' + selectedZone + '"]');
+      if (on) on.classList.add("on");
+    }
+  }
+
+  function paintStates() {
+    const grid = $("state-grid");
+    if (!grid || !zonesData) return;
+    const groups = new Map();
+    (zonesData.zones || []).forEach(z => {
+      const list = groups.get(z.state) || [];
+      list.push(z);
+      groups.set(z.state, list);
+    });
+    const rankState = zones => {
+      const live = zones.filter(z => z.status === "live" && z.supervision !== "safety_driver").length;
+      const any = zones.filter(z => z.status === "live").length;
+      return live * 100 + any;
+    };
+    const rankCity = z => z.status === "announced" ? 2 : z.supervision === "safety_driver" ? 1 : 0;
+    const states = [...groups.entries()].sort((a, b) => {
+      const d = rankState(b[1]) - rankState(a[1]);
+      if (d) return d;
+      return (STATE_NAMES[a[0]] || a[0]).localeCompare(STATE_NAMES[b[0]] || b[0]);
+    });
+    grid.innerHTML = states.map(([code, zones]) => {
+      const sorted = zones.slice().sort((a, b) => {
+        const d = rankCity(a) - rankCity(b);
+        if (d) return d;
+        const ia = TESLA_ORDER.indexOf(a.id), ib = TESLA_ORDER.indexOf(b.id);
+        return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      });
+      const nLive = zones.filter(z => z.status === "live" && z.supervision !== "safety_driver").length;
+      const nSafe = zones.filter(z => z.status === "live" && z.supervision === "safety_driver").length;
+      const nSoon = zones.filter(z => z.status === "announced").length;
+      const bits = [];
+      if (nLive) bits.push(nLive + " live");
+      if (nSafe) bits.push(nSafe + " supervised");
+      if (nSoon) bits.push(nSoon + " coming soon");
+      const rows = sorted.map(z => `<button type="button" class="city-btn" data-id="${z.id}"><span class="city-name">${z.name}</span><span class="zpill ${statusClass(z)}">${statusLabel(z)}</span></button>`).join("");
+      return `<section class="state-block"><div class="state-head"><h3>${STATE_NAMES[code] || code}</h3><span>${bits.join(" · ")}</span></div><div class="city-list">${rows}</div></section>`;
+    }).join("");
+    grid.querySelectorAll(".city-btn").forEach(btn => {
       btn.addEventListener("click", () => focusZone(btn.dataset.id));
     });
+    if (selectedZone) {
+      const on = grid.querySelector('.city-btn[data-id="' + selectedZone + '"]');
+      if (on) on.classList.add("on");
+    }
   }
 
   function styleFor(z) {
@@ -514,7 +566,7 @@
     Object.values(zoneLayers).forEach(l => zoneMap.removeLayer(l));
     zoneLayers = {};
     const bounds = [];
-    const shown = visibleZones();
+    const shown = (zonesData && zonesData.zones) || [];
     for (const z of shown) {
       const group = L.layerGroup().addTo(zoneMap);
       zoneLayers[z.id] = group;
@@ -554,32 +606,52 @@
           all = all ? all.extend(x) : L.latLngBounds([x, x]);
         }
       });
-      if (all && all.isValid()) zoneMap.fitBounds(all.pad(0.18));
-      else zoneMap.setView([31.5, -95], 4);
+      if (all && all.isValid()) zoneMap.fitBounds(all.pad(0.08), { padding: [28, 28], maxZoom: 5, animate: false });
+      else zoneMap.setView([39.5, -98.35], 4);
     } else {
-      zoneMap.setView([31.5, -95], 4);
+      zoneMap.setView([39.5, -98.35], 4);
     }
     setTimeout(() => zoneMap.invalidateSize(), 80);
   }
 
-  function focusZone(id) {
-    document.querySelectorAll(".zone-card").forEach(c => c.classList.toggle("on", c.dataset.id === id));
+  function mapInView() {
+    const map = $("zone-map");
+    if (!map) return false;
+    const r = map.getBoundingClientRect();
+    return r.width > 0 && r.top < window.innerHeight * 0.55 && r.bottom > 160;
+  }
+
+  function focusZone(id, opts) {
+    selectedZone = id;
+    document.querySelectorAll(".zone-card, .city-btn").forEach(c => c.classList.toggle("on", c.dataset.id === id));
     const z = (zonesData.zones || []).find(x => x.id === id);
     if (!z || !zoneMap) return;
     const layer = zoneLayers[id];
     let b = null;
     if (layer) layer.eachLayer(l => { if (l.getBounds) b = l.getBounds(); });
     if (b && b.isValid()) zoneMap.fitBounds(b.pad(0.2));
-    else if (z.center) zoneMap.flyTo(z.center, Math.max(z.zoom || 9, 8), { duration: 0.6 });
+    else if (z.center) zoneMap.flyTo(z.center, Math.max(z.zoom || 9, 8), { duration: reduceMotion ? 0 : 0.6 });
     if (layer) layer.eachLayer(l => { if (l.openPopup && l.getLatLng) l.openPopup(); });
+    if ((opts && opts.scroll) || !mapInView()) {
+      const map = $("zone-map");
+      if (map) {
+        const top = map.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+      setTimeout(() => zoneMap.invalidateSize(), 400);
+    }
   }
 
   function renderZones() {
     if (!zonesData) return;
     const live = zonesData.zones.filter(z => z.status === "live");
     const announced = zonesData.zones.filter(z => z.status === "announced");
-    $("zone-asof").innerHTML = `Compiled ${zonesData.updated_label}. ${live.length} live zones (8 unsupervised, plus the supervised Bay Area) and ${announced.length} announced. Tesla lists the unsupervised cities on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.`;
-    $("zone-footnote").innerHTML = (zonesData.notes || []).join(" ") + ' Source files stay in <a href="data/zones.json" target="_blank" rel="noopener">data/zones.json</a>, so the counts can be updated without rewriting the page.';
+    const unsup = live.filter(z => z.supervision !== "safety_driver").length;
+    const safe = live.filter(z => z.supervision === "safety_driver").length;
+    const safeBit = safe ? `, plus ${safe} supervised` : "";
+    $("zone-asof").innerHTML = `Zone cards compiled ${zonesData.updated_label}. ${unsup} unsupervised live areas${safeBit}, and ${announced.length} coming soon. The map above shows every area. Counts on the cards are Robotaxi Tracker's, not a Tesla city fleet and not the Texas DMV roster. Tesla named the unsupervised cities on <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">Dec 3, 2026</a> and lists them on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.`;
+    $("zone-footnote").innerHTML = (zonesData.notes || []).join(" ") + ' Source file: <a href="data/zones.json" target="_blank" rel="noopener">data/zones.json</a>.';
+    paintStates();
     paintZoneCards();
     drawZoneMap();
   }
@@ -593,13 +665,15 @@
     } catch (err) {
       console.error(err);
       $("zone-asof").textContent = "Zone data could not be loaded.";
+      const g = $("state-grid");
+      if (g) g.innerHTML = '<p class="note">City list could not be loaded.</p>';
     }
   }
 
   document.querySelectorAll("#zone-filter button").forEach(b => b.onclick = () => {
     document.querySelectorAll("#zone-filter button").forEach(x => x.classList.toggle("on", x === b));
     zoneFilter = b.dataset.f;
-    if (zonesData) renderZones();
+    if (zonesData) paintZoneCards();
   });
 
   // ---------- controls ----------
