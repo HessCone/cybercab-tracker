@@ -3,7 +3,7 @@
 A tracker for Tesla Robotaxi service areas across the United States, plus how many Cybercabs are registered with the Texas DMV for driverless operation.
 Built by Hess Cone. Unofficial fan tracker, not affiliated with Tesla.
 
-The map and the city list read `data/zones.json` (live and coming soon). The counted vehicles — Cybercab, Model Y, and the roster total — are the Texas DMV roster only. Tesla's December 3, 2026 post said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That is not a VIN-by-VIN national fleet, and this site does not present the Texas totals as one.
+The map and the city list read `data/zones.json` (live and coming soon). The US total tracked is computed in the browser as the sum of per-state registry counts: Texas from `data/latest.json` (the live TxDMV roster, counted by VIN prefix) plus the non-Texas registries in `data/states.json`. Arizona is an ADOT MVD public-records snapshot from Oct 6, 2026 (99 Model Ys, 0 Cybercabs) via [robotaxitracker.com/permits/arizona](https://robotaxitracker.com/permits/arizona). VIN overlap with the Texas list is not verified. Florida has no public per-vehicle roster. The page shows Robotaxi Tracker's reported Florida count — Tampa 28, Miami 19, Orlando 13 — on its own line beside the total, labeled reported sightings via robotaxitracker.com, not a registry count. Those vehicles are not added into the registry total, because the same cars may also be on the Texas list. California has no sourced roster and is not in the total. Austin zone sightings are not added on top of the Texas roster. Tesla's December 3, 2026 post said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That is not a VIN-by-VIN national fleet, and this site does not present the Texas roster or the US total tracked as one.
 
 ## How it works
 - **Source:** the Texas DMV (TxDMV Motor Carrier Credentialing System) publishes each company's automated-vehicle roster:
@@ -15,6 +15,7 @@ The map and the city list read `data/zones.json` (live and coming soon). The cou
   - `data/vins.json` – first-seen time for every VIN (VINs new since the last run = "added")
 - History points marked `"backfilled": true` came from public @fsd_database posts on X (each has its post link). Their Model Y numbers are fleet total minus Cybercabs.
 - The site (`index.html`, `style.css`, `app.js`) is plain static files that read `data/*.json`. Chart.js loads from a CDN. No build step.
+- `data/states.json` holds the non-Texas state figures. The page adds a state into the US total tracked only when that file marks it `in_total`. Florida is stored there as reported sightings and is left out of the sum.
 
 ## Run locally
 ```bash
@@ -40,5 +41,5 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 ## Notes
 - GitHub may pause scheduled workflows in repos with no activity for 60 days; the hourly data commits normally keep it active.
-- Registration ≠ cars giving rides. The only public VIN roster this site reads is the Texas DMV list. A nationwide equivalent has not been verified.
+- Registration ≠ cars giving rides. The live VIN roster this site reads is the Texas DMV list. Arizona is a dated public-records snapshot, not a live feed. Florida’s figure is reported sightings, not a registry, and it is not part of the US total. A nationwide equivalent has not been verified.
 - Where a zone card shows a car count, the source is Robotaxi Tracker. Those figures are not this site's own per-city totals.
