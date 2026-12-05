@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hess Cone's Cybercab Tracker — USA Robotaxi</title>
-<meta name="description" content="Tesla Robotaxi service areas across the United States, plus the Texas DMV driverless roster. Unofficial fan tracker. The Texas counts are not a nationwide fleet total.">
+<meta name="description" content="Tesla Robotaxi service areas across the United States. The US total tracked adds the live Texas DMV roster to an Arizona snapshot. It is not a nationwide fleet. Florida sightings are shown beside that total and are not included.">
 <meta property="og:title" content="Hess Cone's Cybercab Tracker — USA Robotaxi">
-<meta property="og:description" content="Robotaxi cities across the United States, and the Texas DMV driverless roster. The Texas counts are not a nationwide total.">
+<meta property="og:description" content="Robotaxi cities across the United States. The US total tracked is the Texas DMV roster plus an Arizona snapshot, not a nationwide fleet. Florida sightings are separate.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=v2-usa">
+<link rel="stylesheet" href="style.css?v=us-total">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230a0a0a'/><rect x='6' y='13' width='20' height='8' rx='4' fill='%233080ff'/></svg>">
 </head>
 <body>
@@ -31,13 +31,32 @@
     </button>
   </div>
 </header>
-<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
+<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#us-total">US total</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
 
 <main id="top">
   <section class="usa" id="usa" aria-label="Robotaxi across the United States">
     <p class="eyebrow"><span class="dash"></span>United States · Tesla Robotaxi</p>
     <h1 class="headline">Robotaxi across the USA, tracked</h1>
-    <p class="lede">Every service area this site already knows, live and coming soon. The vehicle counts further down are the Texas DMV roster. They are not a nationwide fleet total. No public nationwide VIN list, equivalent to that Texas roster, has been verified.</p>
+    <p class="lede">Every service area this site already knows, live and coming soon. The US total tracked is the sum of the per-state registries on this page. It is not a nationwide fleet. Florida has no public roster. Its count sits beside that total and is not inside it.</p>
+    <aside class="us-total" id="us-total" aria-label="US total tracked">
+      <p class="eyebrow"><span class="dash"></span>Per-state registries, added on this page</p>
+      <h2>US total tracked</h2>
+      <div class="us-total-main">
+        <div class="us-total-nums" aria-live="polite">
+          <div><b id="us-cc">—</b><span>Cybercabs</span></div>
+          <div><b id="us-my">—</b><span>Model Ys</span></div>
+          <div class="us-total-sum"><b id="us-tot">—</b><span>Total</span></div>
+        </div>
+        <div class="us-florida-call" id="us-florida-call">
+          <p class="us-florida" id="us-florida">Loading…</p>
+          <p class="us-florida-sub" id="us-florida-sub"></p>
+          <p class="us-florida-label" id="us-florida-label"></p>
+          <p class="us-florida-note" id="us-florida-note"></p>
+        </div>
+      </div>
+      <ul class="us-breakdown" id="us-breakdown"></ul>
+      <p class="note" id="us-total-note"></p>
+    </aside>
     <div class="usa-layout">
       <div class="usa-map">
         <div class="zone-map-wrap">
@@ -52,7 +71,7 @@
       </div>
       <div id="cities">
         <h2>Cities by state</h2>
-        <p class="panel-sub">Live and coming soon. This list has no car counts. Tesla has not published a fleet size for each city, and the Texas DMV roster does not name one either.</p>
+        <p class="panel-sub">Live and coming soon. Texas and Arizona show registry counts. Florida, next to Texas, shows reported sightings and is not in the US total. California has no public roster.</p>
         <div class="state-grid" id="state-grid" aria-live="polite"><p class="note">Loading cities…</p></div>
       </div>
     </div>
@@ -292,8 +311,8 @@
         <p>Registered is not the same as giving rides. The Texas roster has no locations, rides or plates, so the VIN grid is not a map of where those cars sit. "First listed" is when this tracker first saw a VIN, not when Tesla filed it. Counts before tracking began come from public @fsd_database posts on X and are marked as such.</p>
       </div>
       <div>
-        <h3>No nationwide VIN total</h3>
-        <p>On <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> Tesla said there are over 1,000 Cybercabs in Texas, the fleet has driven over 10 million autonomous miles, Robotaxi is in 8 cities today, and Las Vegas, Jacksonville and Phoenix are next. That post does not list a VIN-by-VIN national fleet, and it does not give a car count for each city. This site has not verified a public nationwide roster equivalent to the Texas DMV list, so the Texas figures are never shown as a US total. Zone-card counts, where a number appears, stay attributed to Robotaxi Tracker. They are not relabeled as ours.</p>
+        <h3>US total tracked</h3>
+        <p>The total at the top is added up in the browser from per-state registries. Texas is the live Texas DMV roster in <a href="data/latest.json">latest.json</a>. Other states are read from <a href="data/states.json">states.json</a>, and only a state marked as a registry is included. Arizona is an ADOT MVD public-records snapshot, Oct 6, 2026, via <a href="https://robotaxitracker.com/permits/arizona" target="_blank" rel="noopener">robotaxitracker.com/permits/arizona</a>: 99 Model Ys and 0 Cybercabs. VIN overlap with the Texas list is not verified. Florida is the separate line beside the total. Robotaxi Tracker reports Tampa 28, Miami 19 and Orlando 13. That line is labeled reported sightings via robotaxitracker.com, not a registry count, and those vehicles are not added in. Florida has no public per-vehicle roster, and the same cars may also be on the Texas list. California has no sourced roster, so it is left out. City sightings, including Austin, are not added on top of a state registry. On <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> Tesla said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That post is not a VIN-by-VIN national fleet, and this sum is not one either. Zone-card counts stay attributed to Robotaxi Tracker.</p>
       </div>
     </div>
   </section>
@@ -301,12 +320,12 @@
 
 <footer>
   <div><b>Hess Cone's Cybercab Tracker</b> · <span class="ver">Version 2</span> · built by Hess Cone, 13, Houston</div>
-  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. Texas vehicle counts: Texas DMV public records. No verified nationwide VIN roster.</div>
+  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. US total tracked: Texas DMV roster plus the Arizona ADOT snapshot. Not a nationwide fleet. Florida figures are reported sightings and are not included.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=v2-usa"></script>
+<script src="app.js?v=us-total"></script>
 </body>
 </html>

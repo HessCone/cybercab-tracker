@@ -1,0 +1,43 @@
+{
+  "about": "Non-Texas state figures only. Texas is read live from data/latest.json and is not copied here. The page adds a state into the US total tracked only when in_total is true. Sightings are shown beside that total and are not added, because the same vehicles may also be on the Texas roster.",
+  "states": [
+    {
+      "code": "AZ",
+      "name": "Arizona",
+      "in_total": true,
+      "cybercab": 0,
+      "modely": 99,
+      "label": "ADOT MVD public-records snapshot, Oct 6, 2026, via robotaxitracker.com/permits/arizona",
+      "note": "VIN overlap with Texas list not verified",
+      "source": {
+        "label": "Robotaxi Tracker — Arizona permits",
+        "url": "https://robotaxitracker.com/permits/arizona"
+      }
+    },
+    {
+      "code": "FL",
+      "name": "Florida",
+      "in_total": false,
+      "kind": "sightings",
+      "label": "reported sightings via robotaxitracker.com, not a registry count",
+      "note": "No public per-vehicle roster. These vehicles may also be on the Texas registration list, so they are not in the US total.",
+      "cities": [
+        { "name": "Tampa", "vehicles": 28 },
+        { "name": "Miami", "vehicles": 19 },
+        { "name": "Orlando", "vehicles": 13 }
+      ],
+      "source": {
+        "label": "Robotaxi Tracker",
+        "url": "https://robotaxitracker.com/"
+      }
+    },
+    {
+      "code": "CA",
+      "name": "California",
+      "in_total": false,
+      "kind": "none",
+      "label": "No public per-vehicle roster",
+      "note": "Not in the US total. Bay Area sightings stay on the zone card and are not added here."
+    }
+  ]
+}

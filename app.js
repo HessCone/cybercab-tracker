@@ -2,6 +2,7 @@
   const TZ = "America/Chicago";
   const $ = id => document.getElementById(id);
   const fmt = n => n == null ? "—" : n.toLocaleString("en-US");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const sgn = v => v == null ? "—" : (v > 0 ? "+" : "") + fmt(v);
   const bust = "?v=" + Math.floor(Date.now() / 60000);
 
@@ -146,6 +147,7 @@
     yearsAndBatches(latest);
     timeline(hist);
     explorer(latest);
+    refreshTracked();
   }
 
   // ---------- charts ----------
@@ -404,6 +406,7 @@
 
   // ---------- robotaxi zones ----------
   let zonesData = null, zoneMap = null, zoneTiles = null, zoneLayers = {}, zoneFilter = "all", selectedZone = null;
+  let statesFile = null, stateLabelLayer = null, stateLabelControl = null, usShown = null, stateLabelResize = false;
   const STATE_NAMES = { TX: "Texas", FL: "Florida", CA: "California", AZ: "Arizona", NV: "Nevada" };
   const TESLA_ORDER = ["austin", "dallas", "houston", "san-antonio", "fort-worth", "miami", "tampa", "orlando", "las-vegas", "jacksonville", "phoenix", "bay-area"];
 
@@ -495,6 +498,223 @@
     }
   }
 
+  // US total tracked = Texas roster (latest.json) + states.json rows with in_total true.
+  // Florida sightings and city zone counts (including Austin) are never added here.
+  const num = v => typeof v === "number" && Number.isFinite(v) ? v : null;
+  function linkLabel(label, url) {
+    if (!label) return "";
+    let html = esc(label);
+    if (!url) return html;
+    const href = esc(url);
+    if (label.includes("robotaxitracker.com/permits/arizona")) {
+      html = html.replace("robotaxitracker.com/permits/arizona", `<a href="${href}" target="_blank" rel="noopener">robotaxitracker.com/permits/arizona</a>`);
+    } else if (label.includes("robotaxitracker.com")) {
+      html = html.replace("robotaxitracker.com", `<a href="${href}" target="_blank" rel="noopener">robotaxitracker.com</a>`);
+    }
+    return html;
+  }
+  function texasRow(counts) {
+    return {
+      code: "TX",
+      name: "Texas",
+      in_total: true,
+      cybercab: counts.cybercab,
+      modely: counts.modely,
+      total: counts.total,
+      label: "Texas DMV roster",
+      note: "Live roster. City sightings, including Austin, are not added again. This is not a nationwide fleet.",
+    };
+  }
+  function currentRows() {
+    if (!state || !state.latest || !statesFile || statesFile.error) return null;
+    const rest = (statesFile.states || []).filter(s => s && s.code && s.code !== "TX");
+    return [texasRow(state.latest.counts), ...rest];
+  }
+  function rowParts(s) {
+    const cybercab = num(s.cybercab);
+    const modely = num(s.modely);
+    if (cybercab == null || modely == null) return null;
+    const listed = num(s.total);
+    return { cybercab, modely, total: listed == null ? cybercab + modely : listed };
+  }
+  function registryRows(rows) {
+    return rows.filter(s => s.in_total === true && s.kind !== "sightings");
+  }
+  function usTracked(rows) {
+    const parts = registryRows(rows).map(rowParts).filter(Boolean);
+    return {
+      cybercab: parts.reduce((a, p) => a + p.cybercab, 0),
+      modely: parts.reduce((a, p) => a + p.modely, 0),
+      total: parts.reduce((a, p) => a + p.total, 0),
+    };
+  }
+  function sightingCount(s) {
+    if (!s || s.kind !== "sightings") return null;
+    const cities = Array.isArray(s.cities) ? s.cities.filter(c => c && typeof c.vehicles === "number") : [];
+    if (!cities.length) return null;
+    return { vehicles: cities.reduce((a, c) => a + c.vehicles, 0), cities };
+  }
+  function stateCountHtml(s) {
+    if (!s) return "";
+    const sightings = sightingCount(s);
+    if (sightings) {
+      const bits = sightings.cities.map(c => esc(c.name) + " " + fmt(c.vehicles)).join(" · ");
+      return `<p class="state-kicker">Reported sightings</p>
+        <p class="state-count sightings"><b>${fmt(sightings.vehicles)}</b> vehicles</p>
+        <p class="state-src">${bits}</p>
+        <p class="state-src">${linkLabel(s.label, s.source && s.source.url)}</p>
+        ${s.note ? `<p class="state-src">${esc(s.note)}</p>` : ""}`;
+    }
+    if (s.in_total === true) {
+      const p = rowParts(s);
+      if (!p) return "";
+      return `<p class="state-kicker">Registry</p>
+        <p class="state-count"><b>${fmt(p.cybercab)}</b> Cybercabs · <b>${fmt(p.modely)}</b> Model Ys · <b>${fmt(p.total)}</b> total</p>
+        <p class="state-src">${linkLabel(s.label, s.source && s.source.url)}</p>
+        ${s.note ? `<p class="state-src">${esc(s.note)}</p>` : ""}`;
+    }
+    if (s.label || s.note) {
+      return `<p class="state-count none">${linkLabel(s.label || "No public per-vehicle roster", s.source && s.source.url)}</p>${s.note ? `<p class="state-src">${esc(s.note)}</p>` : ""}`;
+    }
+    return "";
+  }
+  function paintUsTotal(rows) {
+    const t = usTracked(rows);
+    const key = t.cybercab + ":" + t.modely + ":" + t.total;
+    if (usShown !== key) {
+      usShown = key;
+      countUp($("us-cc"), t.cybercab);
+      countUp($("us-my"), t.modely);
+      countUp($("us-tot"), t.total);
+    }
+    const fl = rows.find(s => s.code === "FL" && s.in_total !== true);
+    const seen = sightingCount(fl);
+    const call = $("us-florida-call");
+    if (seen) {
+      if (call) call.hidden = false;
+      $("us-florida").textContent = "plus " + fmt(seen.vehicles) + " reported in Florida";
+      $("us-florida-sub").textContent = seen.cities.map(c => c.name + " " + fmt(c.vehicles)).join(" · ");
+      $("us-florida-label").innerHTML = linkLabel(fl.label, fl.source && fl.source.url);
+      $("us-florida-note").textContent = fl.note || "";
+    } else if (call) {
+      call.hidden = true;
+    }
+    $("us-breakdown").innerHTML = registryRows(rows).map(s => {
+      const p = rowParts(s);
+      if (!p) return "";
+      const label = linkLabel(s.label, s.source && s.source.url);
+      return `<li><b>${esc(s.name)}</b> ${fmt(p.cybercab)} Cybercabs · ${fmt(p.modely)} Model Ys · ${fmt(p.total)} total${label ? `<span>${label}</span>` : ""}${s.note ? `<span>${esc(s.note)}</span>` : ""}</li>`;
+    }).join("");
+    const note = $("us-total-note");
+    if (note) note.textContent = "Sum of those registries. Not a nationwide fleet. The Florida line is not included.";
+  }
+  function refreshTracked() {
+    const rows = currentRows();
+    if (!rows) {
+      if (statesFile && statesFile.error && $("us-total-note")) {
+        $("us-cc").textContent = "—";
+        $("us-my").textContent = "—";
+        $("us-tot").textContent = "—";
+        $("us-total-note").textContent = "Other state registries could not be loaded, so the US total is not shown.";
+        const call = $("us-florida-call");
+        if (call) call.hidden = true;
+      }
+      return;
+    }
+    paintUsTotal(rows);
+    if (zonesData) paintStates();
+    if (zoneMap) drawStateLabels();
+  }
+  async function loadStates() {
+    try {
+      const file = await getJSON("states.json");
+      if (!file || !Array.isArray(file.states)) throw new Error("states.json");
+      statesFile = file;
+    } catch (err) {
+      console.error(err);
+      statesFile = { states: [], error: true };
+    }
+    refreshTracked();
+  }
+  const STATE_SPOT = {
+    TX: [31.4, -102.6],
+    FL: [26.9, -83.7],
+    AZ: [36.2, -113.5],
+  };
+  function labelBits(rows) {
+    const out = [];
+    rows.forEach(s => {
+      const parts = s.in_total === true ? rowParts(s) : null;
+      const seen = sightingCount(s);
+      if (parts) {
+        out.push({
+          code: s.code,
+          cls: s.code === "TX" ? "tx" : "az",
+          html: `<strong>${esc(s.name)} · ${fmt(parts.total)}</strong><em>${fmt(parts.cybercab)} CC · ${fmt(parts.modely)} MY</em>`,
+          popup: `<b>${esc(s.name)}</b><div>${fmt(parts.cybercab)} Cybercabs · ${fmt(parts.modely)} Model Ys · ${fmt(parts.total)} total</div><div class="tl-meta">${esc(s.label || "")}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
+          size: [150, 42],
+        });
+      } else if (seen) {
+        const bits = seen.cities.map(c => esc(c.name) + " " + fmt(c.vehicles)).join(" · ");
+        out.push({
+          code: "FL",
+          cls: "fl",
+          html: `<strong>Florida · ${fmt(seen.vehicles)} reported</strong><em>reported sightings, not a registry count</em>`,
+          popup: `<b>Florida</b><div>plus ${fmt(seen.vehicles)} reported</div><div class="tl-meta">${bits}</div><div class="tl-meta">${esc(s.label || "")}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
+          size: [176, 54],
+        });
+      }
+    });
+    const order = { TX: 0, FL: 1, AZ: 2 };
+    out.sort((a, b) => (order[a.code] ?? 9) - (order[b.code] ?? 9));
+    return out;
+  }
+  function clearStateLabels() {
+    if (stateLabelLayer && zoneMap) zoneMap.removeLayer(stateLabelLayer);
+    stateLabelLayer = null;
+    if (stateLabelControl && zoneMap) zoneMap.removeControl(stateLabelControl);
+    stateLabelControl = null;
+  }
+  function drawStateLabels() {
+    if (!zoneMap || !window.L) return;
+    const rows = currentRows();
+    if (!rows) return;
+    if (!stateLabelResize) {
+      stateLabelResize = true;
+      zoneMap.on("resize", () => drawStateLabels());
+    }
+    clearStateLabels();
+    const bits = labelBits(rows);
+    const narrow = zoneMap.getSize().x < 640;
+    if (narrow) {
+      const Stack = L.Control.extend({
+        onAdd() {
+          const div = L.DomUtil.create("div", "map-count-stack");
+          div.innerHTML = bits.map(b => `<div class="map-count ${b.cls}">${b.html}</div>`).join("");
+          L.DomEvent.disableClickPropagation(div);
+          return div;
+        },
+      });
+      stateLabelControl = new Stack({ position: "topright" });
+      stateLabelControl.addTo(zoneMap);
+      return;
+    }
+    stateLabelLayer = L.layerGroup().addTo(zoneMap);
+    bits.forEach(b => {
+      const at = STATE_SPOT[b.code];
+      if (!at) return;
+      const icon = L.divIcon({
+        className: "map-count-wrap",
+        html: `<div class="map-count ${b.cls}">${b.html}</div>`,
+        iconSize: b.size,
+        iconAnchor: [Math.round(b.size[0] / 2), Math.round(b.size[1] / 2)],
+      });
+      L.marker(at, { icon, zIndexOffset: b.code === "FL" ? 900 : b.code === "TX" ? 800 : 700, keyboard: true })
+        .bindPopup(b.popup)
+        .addTo(stateLabelLayer);
+    });
+  }
+
   function paintStates() {
     const grid = $("state-grid");
     if (!grid || !zonesData) return;
@@ -504,13 +724,21 @@
       list.push(z);
       groups.set(z.state, list);
     });
+    const tracked = new Map((currentRows() || []).map(s => [s.code, s]));
     const rankState = zones => {
       const live = zones.filter(z => z.status === "live" && z.supervision !== "safety_driver").length;
       const any = zones.filter(z => z.status === "live").length;
       return live * 100 + any;
     };
     const rankCity = z => z.status === "announced" ? 2 : z.supervision === "safety_driver" ? 1 : 0;
+    const lead = { TX: 0, FL: 1, AZ: 2 };
     const states = [...groups.entries()].sort((a, b) => {
+      const la = lead[a[0]], lb = lead[b[0]];
+      if (la != null || lb != null) {
+        if (la == null) return 1;
+        if (lb == null) return -1;
+        if (la !== lb) return la - lb;
+      }
       const d = rankState(b[1]) - rankState(a[1]);
       if (d) return d;
       return (STATE_NAMES[a[0]] || a[0]).localeCompare(STATE_NAMES[b[0]] || b[0]);
@@ -530,7 +758,8 @@
       if (nSafe) bits.push(nSafe + " supervised");
       if (nSoon) bits.push(nSoon + " coming soon");
       const rows = sorted.map(z => `<button type="button" class="city-btn" data-id="${z.id}"><span class="city-name">${z.name}</span><span class="zpill ${statusClass(z)}">${statusLabel(z)}</span></button>`).join("");
-      return `<section class="state-block"><div class="state-head"><h3>${STATE_NAMES[code] || code}</h3><span>${bits.join(" · ")}</span></div><div class="city-list">${rows}</div></section>`;
+      const feat = code === "TX" ? " tx" : code === "FL" ? " fl" : "";
+      return `<section class="state-block${feat}"><div class="state-head"><h3>${STATE_NAMES[code] || code}</h3><span>${bits.join(" · ")}</span></div>${stateCountHtml(tracked.get(code))}<div class="city-list">${rows}</div></section>`;
     }).join("");
     grid.querySelectorAll(".city-btn").forEach(btn => {
       btn.addEventListener("click", () => focusZone(btn.dataset.id));
@@ -612,6 +841,7 @@
       zoneMap.setView([39.5, -98.35], 4);
     }
     setTimeout(() => zoneMap.invalidateSize(), 80);
+    drawStateLabels();
   }
 
   function mapInView() {
@@ -694,6 +924,7 @@
     console.error(err);
     $("live-label").textContent = "Data unavailable";
   });
+  loadStates();
   loadZones();
   // refresh every 10 minutes if the tab stays open
   setTimeout(() => location.reload(), 10 * 60e3);
