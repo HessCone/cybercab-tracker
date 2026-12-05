@@ -636,11 +636,6 @@
     }
     refreshTracked();
   }
-  const STATE_SPOT = {
-    TX: [31.4, -102.6],
-    FL: [26.9, -83.7],
-    AZ: [36.2, -113.5],
-  };
   function labelBits(rows) {
     const out = [];
     rows.forEach(s => {
@@ -685,34 +680,22 @@
     }
     clearStateLabels();
     const bits = labelBits(rows);
-    const narrow = zoneMap.getSize().x < 640;
-    if (narrow) {
-      const Stack = L.Control.extend({
-        onAdd() {
-          const div = L.DomUtil.create("div", "map-count-stack");
-          div.innerHTML = bits.map(b => `<div class="map-count ${b.cls}">${b.html}</div>`).join("");
-          L.DomEvent.disableClickPropagation(div);
-          return div;
-        },
-      });
-      stateLabelControl = new Stack({ position: "topright" });
-      stateLabelControl.addTo(zoneMap);
-      return;
-    }
-    stateLabelLayer = L.layerGroup().addTo(zoneMap);
-    bits.forEach(b => {
-      const at = STATE_SPOT[b.code];
-      if (!at) return;
-      const icon = L.divIcon({
-        className: "map-count-wrap",
-        html: `<div class="map-count ${b.cls}">${b.html}</div>`,
-        iconSize: b.size,
-        iconAnchor: [Math.round(b.size[0] / 2), Math.round(b.size[1] / 2)],
-      });
-      L.marker(at, { icon, zIndexOffset: b.code === "FL" ? 900 : b.code === "TX" ? 800 : 700, keyboard: true })
-        .bindPopup(b.popup)
-        .addTo(stateLabelLayer);
+    const Stack = L.Control.extend({
+      onAdd() {
+        const div = L.DomUtil.create("div", "map-count-stack");
+        div.innerHTML = bits.map(b => `<button type="button" class="map-count ${b.cls}">${b.html}</button>`).join("");
+        L.DomEvent.disableClickPropagation(div);
+        div.querySelectorAll(".map-count").forEach((btn, i) => {
+          L.DomEvent.on(btn, "click", () => {
+            const at = { TX: [31.0, -99.0], FL: [28.1, -81.6], AZ: [34.3, -111.7] }[bits[i].code];
+            if (at) L.popup({ maxWidth: 280 }).setLatLng(at).setContent(bits[i].popup).openOn(zoneMap);
+          });
+        });
+        return div;
+      },
     });
+    stateLabelControl = new Stack({ position: "topright" });
+    stateLabelControl.addTo(zoneMap);
   }
 
   function paintStates() {
