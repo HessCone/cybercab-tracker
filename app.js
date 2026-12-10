@@ -510,6 +510,9 @@
       html = html.replace("robotaxitracker.com/permits/arizona", `<a href="${href}" target="_blank" rel="noopener">robotaxitracker.com/permits/arizona</a>`);
     } else if (label.includes("robotaxitracker.com")) {
       html = html.replace("robotaxitracker.com", `<a href="${href}" target="_blank" rel="noopener">robotaxitracker.com</a>`);
+    } else {
+      const m = label.match(/@[A-Za-z0-9_]+/);
+      if (m) html = html.replace(m[0], `<a href="${href}" target="_blank" rel="noopener">${m[0]}</a>`);
     }
     return html;
   }
@@ -528,7 +531,25 @@
   function currentRows() {
     if (!state || !state.latest || !statesFile || statesFile.error) return null;
     const rest = (statesFile.states || []).filter(s => s && s.code && s.code !== "TX");
-    return [texasRow(state.latest.counts), ...rest];
+    return [texasRow(state.latest.counts), ...rest].map(applyXOverride);
+  }
+  // Manual X-reported override (data/x_count.json). Florida only; never added to the US total.
+  let xCount = null;
+  function xFlorida() {
+    const f = xCount && xCount.florida;
+    if (!f || f.enabled !== true) return null;
+    const cc = num(f.cybercab), my = num(f.modely), tot = num(f.total);
+    if (cc == null || my == null || tot == null) return null;
+    return f;
+  }
+  function applyXOverride(s) {
+    if (!s || s.code !== "FL" || s.in_total === true) return s;
+    const f = xFlorida();
+    if (!f) return s;
+    return { ...s, kind: "x_reported", x: f, label: f.label, source: f.source, note: f.note };
+  }
+  function xMix(f) {
+    return `${fmt(f.cybercab)} Cybercabs · ${fmt(f.modely)} Model Ys`;
   }
   function rowParts(s) {
     const cybercab = num(s.cybercab);
@@ -556,6 +577,15 @@
   }
   function stateCountHtml(s) {
     if (!s) return "";
+    if (s.kind === "x_reported" && s.x) {
+      const f = s.x;
+      return `<p class="state-kicker">Registered · reported on X</p>
+        <p class="state-count"><b>${fmt(f.total)}</b> robotaxis</p>
+        <p class="state-src">${xMix(f)}</p>
+        <p class="state-src">${linkLabel(s.label, s.source && s.source.url)}</p>
+        ${s.note ? `<p class="state-src">${esc(s.note)}</p>` : ""}
+        ${f.previous ? `<p class="state-src">${esc(f.previous)}</p>` : ""}`;
+    }
     const sightings = sightingCount(s);
     if (sightings) {
       const bits = sightings.cities.map(c => esc(c.name) + " " + fmt(c.vehicles)).join(" · ");
@@ -590,7 +620,14 @@
     const fl = rows.find(s => s.code === "FL" && s.in_total !== true);
     const seen = sightingCount(fl);
     const call = $("us-florida-call");
-    if (seen) {
+    if (fl && fl.kind === "x_reported" && fl.x) {
+      const f = fl.x;
+      if (call) call.hidden = false;
+      $("us-florida").textContent = "plus " + fmt(f.total) + " registered in Florida";
+      $("us-florida-sub").textContent = xMix(f);
+      $("us-florida-label").innerHTML = linkLabel(fl.label, fl.source && fl.source.url);
+      $("us-florida-note").textContent = [fl.note, f.previous].filter(Boolean).join(" ");
+    } else if (seen) {
       if (call) call.hidden = false;
       $("us-florida").textContent = "plus " + fmt(seen.vehicles) + " reported in Florida";
       $("us-florida-sub").textContent = seen.cities.map(c => c.name + " " + fmt(c.vehicles)).join(" · ");
@@ -625,7 +662,11 @@
     if (zonesData) paintStates();
     if (zoneMap) drawStateLabels();
   }
+  async function loadXCount() {
+    try { xCount = await getJSON("x_count.json"); } catch (err) { xCount = null; }
+  }
   async function loadStates() {
+    await loadXCount();
     try {
       const file = await getJSON("states.json");
       if (!file || !Array.isArray(file.states)) throw new Error("states.json");
@@ -648,6 +689,15 @@
           html: `<strong>${esc(s.name)} · ${fmt(parts.total)}</strong><em>${fmt(parts.cybercab)} CC · ${fmt(parts.modely)} MY</em>`,
           popup: `<b>${esc(s.name)}</b><div>${fmt(parts.cybercab)} Cybercabs · ${fmt(parts.modely)} Model Ys · ${fmt(parts.total)} total</div><div class="tl-meta">${esc(s.label || "")}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
           size: [150, 42],
+        });
+      } else if (s.kind === "x_reported" && s.x) {
+        const f = s.x;
+        out.push({
+          code: "FL",
+          cls: "fl",
+          html: `<strong>Florida · ${fmt(f.total)} registered</strong><em>${fmt(f.cybercab)} CC · ${fmt(f.modely)} MY · reported on X</em>`,
+          popup: `<b>Florida</b><div>${fmt(f.total)} registered robotaxis</div><div class="tl-meta">${xMix(f)}</div><div class="tl-meta">${linkLabel(s.label, s.source && s.source.url)}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
+          size: [176, 54],
         });
       } else if (seen) {
         const bits = seen.cities.map(c => esc(c.name) + " " + fmt(c.vehicles)).join(" · ");

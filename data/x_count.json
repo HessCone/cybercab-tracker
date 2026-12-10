@@ -1,0 +1,16 @@
+{
+  "about": "Manual overrides for counts reported on X. Only the Florida block is used. The GitHub Action updater runs fetch.py, which only writes data/latest.json, data/history.json and data/vins.json, so this file is kept as-is on every automatic run. Set florida.enabled to false to go back to the Florida figure in states.json.",
+  "florida": {
+    "enabled": true,
+    "cybercab": 215,
+    "modely": 374,
+    "total": 589,
+    "label": "Florida DHSMV registrations, as reported on X by @SawyerMerritt, Dec 10, 2026",
+    "source": {
+      "label": "@SawyerMerritt on X, Dec 10, 2026",
+      "url": "https://x.com/SawyerMerritt/status/2131072935544623383"
+    },
+    "note": "Statewide count. The X posts did not break Florida down by city. Registered is not the same as giving rides. Not included in the US total tracked.",
+    "previous": "Before this, the Florida line showed 60 reported sightings via robotaxitracker.com (Tampa 28, Miami 19, Orlando 13)."
+  }
+}
