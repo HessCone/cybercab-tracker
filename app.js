@@ -499,7 +499,8 @@
   }
 
   // US total tracked = Texas roster (latest.json) + states.json rows with in_total true.
-  // Florida sightings and city zone counts (including Austin) are never added here.
+  // When data/x_count.json has florida.enabled true, Florida's registered count is included too.
+  // Florida sightings (that override off) and city zone counts (including Austin) are never added here.
   const num = v => typeof v === "number" && Number.isFinite(v) ? v : null;
   function linkLabel(label, url) {
     if (!label) return "";
@@ -533,7 +534,8 @@
     const rest = (statesFile.states || []).filter(s => s && s.code && s.code !== "TX");
     return [texasRow(state.latest.counts), ...rest].map(applyXOverride);
   }
-  // Manual X-reported override (data/x_count.json). Florida only; never added to the US total.
+  // Manual X-reported override (data/x_count.json). Florida only.
+  // Enabled: those registered counts are part of the US total. Disabled: sightings stay out of it.
   let xCount = null;
   function xFlorida() {
     const f = xCount && xCount.florida;
@@ -546,7 +548,18 @@
     if (!s || s.code !== "FL" || s.in_total === true) return s;
     const f = xFlorida();
     if (!f) return s;
-    return { ...s, kind: "x_reported", x: f, label: f.label, source: f.source, note: f.note };
+    return {
+      ...s,
+      kind: "x_reported",
+      in_total: true,
+      cybercab: num(f.cybercab),
+      modely: num(f.modely),
+      total: num(f.total),
+      x: f,
+      label: f.label,
+      source: f.source,
+      note: f.note,
+    };
   }
   function xMix(f) {
     return `${fmt(f.cybercab)} Cybercabs · ${fmt(f.modely)} Model Ys`;
@@ -617,22 +630,23 @@
       countUp($("us-my"), t.modely);
       countUp($("us-tot"), t.total);
     }
-    const fl = rows.find(s => s.code === "FL" && s.in_total !== true);
-    const seen = sightingCount(fl);
+    const flIn = rows.find(s => s.code === "FL" && s.kind === "x_reported" && s.in_total === true && s.x);
+    const flOut = rows.find(s => s.code === "FL" && s.in_total !== true);
+    const seen = sightingCount(flOut);
     const call = $("us-florida-call");
-    if (fl && fl.kind === "x_reported" && fl.x) {
-      const f = fl.x;
+    if (flIn) {
+      const f = flIn.x;
       if (call) call.hidden = false;
-      $("us-florida").textContent = "plus " + fmt(f.total) + " registered in Florida";
+      $("us-florida").textContent = "includes " + fmt(f.total) + " registered in Florida";
       $("us-florida-sub").textContent = xMix(f);
-      $("us-florida-label").innerHTML = linkLabel(fl.label, fl.source && fl.source.url);
-      $("us-florida-note").textContent = [fl.note, f.previous].filter(Boolean).join(" ");
+      $("us-florida-label").innerHTML = linkLabel(flIn.label, flIn.source && flIn.source.url);
+      $("us-florida-note").textContent = [flIn.note, f.previous].filter(Boolean).join(" ");
     } else if (seen) {
       if (call) call.hidden = false;
       $("us-florida").textContent = "plus " + fmt(seen.vehicles) + " reported in Florida";
       $("us-florida-sub").textContent = seen.cities.map(c => c.name + " " + fmt(c.vehicles)).join(" · ");
-      $("us-florida-label").innerHTML = linkLabel(fl.label, fl.source && fl.source.url);
-      $("us-florida-note").textContent = fl.note || "";
+      $("us-florida-label").innerHTML = linkLabel(flOut.label, flOut.source && flOut.source.url);
+      $("us-florida-note").textContent = flOut.note || "";
     } else if (call) {
       call.hidden = true;
     }
@@ -643,7 +657,11 @@
       return `<li><b>${esc(s.name)}</b> ${fmt(p.cybercab)} Cybercabs · ${fmt(p.modely)} Model Ys · ${fmt(p.total)} total${label ? `<span>${label}</span>` : ""}${s.note ? `<span>${esc(s.note)}</span>` : ""}</li>`;
     }).join("");
     const note = $("us-total-note");
-    if (note) note.textContent = "Sum of those registries. Not a nationwide fleet. The Florida line is not included.";
+    if (note) {
+      note.textContent = flIn
+        ? "Sum of those registries, including Florida. Not a nationwide fleet. VIN overlap across states is not verified. Registered is not the same as giving rides."
+        : "Sum of those registries. Not a nationwide fleet. The Florida sightings line is not included.";
+    }
   }
   function refreshTracked() {
     const rows = currentRows();
@@ -680,17 +698,8 @@
   function labelBits(rows) {
     const out = [];
     rows.forEach(s => {
-      const parts = s.in_total === true ? rowParts(s) : null;
       const seen = sightingCount(s);
-      if (parts) {
-        out.push({
-          code: s.code,
-          cls: s.code === "TX" ? "tx" : "az",
-          html: `<strong>${esc(s.name)} · ${fmt(parts.total)}</strong><em>${fmt(parts.cybercab)} CC · ${fmt(parts.modely)} MY</em>`,
-          popup: `<b>${esc(s.name)}</b><div>${fmt(parts.cybercab)} Cybercabs · ${fmt(parts.modely)} Model Ys · ${fmt(parts.total)} total</div><div class="tl-meta">${esc(s.label || "")}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
-          size: [150, 42],
-        });
-      } else if (s.kind === "x_reported" && s.x) {
+      if (s.kind === "x_reported" && s.x) {
         const f = s.x;
         out.push({
           code: "FL",
@@ -698,6 +707,15 @@
           html: `<strong>Florida · ${fmt(f.total)} registered</strong><em>${fmt(f.cybercab)} CC · ${fmt(f.modely)} MY · reported on X</em>`,
           popup: `<b>Florida</b><div>${fmt(f.total)} registered robotaxis</div><div class="tl-meta">${xMix(f)}</div><div class="tl-meta">${linkLabel(s.label, s.source && s.source.url)}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
           size: [176, 54],
+        });
+      } else if (s.in_total === true && rowParts(s)) {
+        const parts = rowParts(s);
+        out.push({
+          code: s.code,
+          cls: s.code === "TX" ? "tx" : "az",
+          html: `<strong>${esc(s.name)} · ${fmt(parts.total)}</strong><em>${fmt(parts.cybercab)} CC · ${fmt(parts.modely)} MY</em>`,
+          popup: `<b>${esc(s.name)}</b><div>${fmt(parts.cybercab)} Cybercabs · ${fmt(parts.modely)} Model Ys · ${fmt(parts.total)} total</div><div class="tl-meta">${esc(s.label || "")}</div>${s.note ? `<div class="tl-meta">${esc(s.note)}</div>` : ""}`,
+          size: [150, 42],
         });
       } else if (seen) {
         const bits = seen.cities.map(c => esc(c.name) + " " + fmt(c.vehicles)).join(" · ");

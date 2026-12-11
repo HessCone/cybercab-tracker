@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hess Cone's Cybercab Tracker — USA Robotaxi</title>
-<meta name="description" content="Tesla Robotaxi service areas across the United States. The US total tracked adds the live Texas DMV roster to an Arizona snapshot. It is not a nationwide fleet. Florida's registered count, as reported on X, is shown beside that total and is not included.">
+<meta name="description" content="Tesla Robotaxi service areas across the United States. The US total tracked adds the live Texas DMV roster, an Arizona snapshot, and Florida's registered count as reported on X. It is not a nationwide fleet. VIN overlap across states is not verified.">
 <meta property="og:title" content="Hess Cone's Cybercab Tracker — USA Robotaxi">
-<meta property="og:description" content="Robotaxi cities across the United States. The US total tracked is the Texas DMV roster plus an Arizona snapshot, not a nationwide fleet. Florida's registered count is separate.">
+<meta property="og:description" content="Robotaxi cities across the United States. The US total tracked is the Texas DMV roster, an Arizona snapshot, and Florida's registered count as reported on X. Not a nationwide fleet.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
   <section class="usa" id="usa" aria-label="Robotaxi across the United States">
     <p class="eyebrow"><span class="dash"></span>United States · Tesla Robotaxi</p>
     <h1 class="headline">Robotaxi across the USA, tracked</h1>
-    <p class="lede">Every service area this site already knows, live and coming soon. The US total tracked is the sum of the per-state registries on this page. It is not a nationwide fleet. Florida's registered count, as reported on X, sits beside that total and is not inside it.</p>
+    <p class="lede">Every service area this site already knows, live and coming soon. The US total tracked is the sum of the per-state registries on this page, including Florida's registered count as reported on X. It is not a nationwide fleet. VIN overlap across states is not verified, and registered is not the same as giving rides.</p>
     <aside class="us-total" id="us-total" aria-label="US total tracked">
       <p class="eyebrow"><span class="dash"></span>Per-state registries, added on this page</p>
       <h2>US total tracked</h2>
@@ -71,7 +71,7 @@
       </div>
       <div id="cities">
         <h2>Cities by state</h2>
-        <p class="panel-sub">Live and coming soon. Texas and Arizona show registry counts. Florida, next to Texas, shows its registered count as reported on X and is not in the US total. California has no public roster.</p>
+        <p class="panel-sub">Live and coming soon. Texas, Arizona, and Florida show registry counts, and all three are in the US total. Florida's count is the X-reported DHSMV figure. California has no public roster.</p>
         <div class="state-grid" id="state-grid" aria-live="polite"><p class="note">Loading cities…</p></div>
       </div>
     </div>
@@ -312,7 +312,7 @@
       </div>
       <div>
         <h3>US total tracked</h3>
-        <p>The total at the top is added up in the browser from per-state registries. Texas is the live Texas DMV roster in <a href="data/latest.json">latest.json</a>. Other states are read from <a href="data/states.json">states.json</a>, and only a state marked as a registry is included. Arizona is an ADOT MVD public-records snapshot, Oct 6, 2026, via <a href="https://robotaxitracker.com/permits/arizona" target="_blank" rel="noopener">robotaxitracker.com/permits/arizona</a>: 99 Model Ys and 0 Cybercabs. VIN overlap with the Texas list is not verified. Florida is the separate line beside the total. It comes from <a href="data/x_count.json">x_count.json</a>, a manual override with the Florida count reported on X: <a href="https://x.com/SawyerMerritt/status/2131072935544623383" target="_blank" rel="noopener">@SawyerMerritt, Dec 10, 2026</a>, reported 589 Florida DHSMV-registered robotaxis (215 Cybercabs and 374 Model Ys). That post did not break Florida down by city. Those vehicles are not added into the US total. Before this, the line showed 60 reported sightings via robotaxitracker.com (Tampa 28, Miami 19, Orlando 13). California has no sourced roster, so it is left out. City sightings, including Austin, are not added on top of a state registry. On <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> Tesla said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That post is not a VIN-by-VIN national fleet, and this sum is not one either. Zone-card counts stay attributed to Robotaxi Tracker.</p>
+        <p>The total at the top is added up in the browser from per-state registries. Texas is the live Texas DMV roster in <a href="data/latest.json">latest.json</a>. Other states are read from <a href="data/states.json">states.json</a>, and only a state marked as a registry is included. Arizona is an ADOT MVD public-records snapshot, Oct 6, 2026, via <a href="https://robotaxitracker.com/permits/arizona" target="_blank" rel="noopener">robotaxitracker.com/permits/arizona</a>: 99 Model Ys and 0 Cybercabs. VIN overlap across states is not verified. Florida comes from <a href="data/x_count.json">x_count.json</a>, a manual override with the Florida count reported on X: <a href="https://x.com/SawyerMerritt/status/2131072935544623383" target="_blank" rel="noopener">@SawyerMerritt, Dec 10, 2026</a>, reported 589 Florida DHSMV-registered robotaxis (215 Cybercabs and 374 Model Ys). While <code>florida.enabled</code> is true, those vehicles are included in the US total, in both the headline and the per-state breakdown. That post did not break Florida down by city. Registered is not the same as giving rides. Set <code>florida.enabled</code> to false and the page goes back to 60 reported sightings via robotaxitracker.com (Tampa 28, Miami 19, Orlando 13), which stay out of the sum. California has no sourced roster, so it is left out. City sightings, including Austin, are not added on top of a state registry. On <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a> Tesla said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That post is not a VIN-by-VIN national fleet, and this sum is not one either. Zone-card counts stay attributed to Robotaxi Tracker.</p>
       </div>
     </div>
   </section>
@@ -320,12 +320,12 @@
 
 <footer>
   <div><b>Hess Cone's Cybercab Tracker</b> · <span class="ver">Version 2</span> · built by Hess Cone, 13, Houston</div>
-  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. US total tracked: Texas DMV roster plus the Arizona ADOT snapshot. Not a nationwide fleet. Florida figures are registrations reported on X and are not included.</div>
+  <div class="muted tiny">Unofficial fan tracker, not affiliated with Tesla. US total tracked: Texas DMV roster, the Arizona ADOT snapshot, and Florida's X-reported registrations. Not a nationwide fleet. VIN overlap is not verified. Registered is not the same as giving rides.</div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=fl-x"></script>
+<script src="app.js?v=fl-total"></script>
 </body>
 </html>
