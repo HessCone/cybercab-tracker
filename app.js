@@ -410,7 +410,15 @@
   const STATE_NAMES = { TX: "Texas", FL: "Florida", CA: "California", AZ: "Arizona", NV: "Nevada" };
   const TESLA_ORDER = ["austin", "dallas", "houston", "san-antonio", "fort-worth", "miami", "tampa", "orlando", "las-vegas", "jacksonville", "phoenix", "bay-area"];
 
-  function setZoneTiles() {}
+  function setZoneTiles() {
+    if (!zoneMap || !window.L) return;
+    if (zoneTiles) return;
+    // Standard OSM raster tiles — free, no API key. Dark mode inverts only the tile pane (see CSS).
+    zoneTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Outlines traced by Cybercab Radar from Tesla\'s official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline.',
+      maxZoom: 19,
+    }).addTo(zoneMap);
+  }
 
   const statusLabel = z => z.status === "announced" ? "Coming soon"
     : z.supervision === "safety_driver" ? "Safety driver"
@@ -725,17 +733,37 @@
     return out;
   }
   function clearStateLabels() {
-    if (window.RadarMap) RadarMap.setBadges([]);
+    if (stateLabelLayer && zoneMap) zoneMap.removeLayer(stateLabelLayer);
+    stateLabelLayer = null;
+    if (stateLabelControl && zoneMap) zoneMap.removeControl(stateLabelControl);
+    stateLabelControl = null;
   }
   function drawStateLabels() {
+    if (!zoneMap || !window.L) return;
     const rows = currentRows();
-    if (!rows || !window.RadarMap) return;
-    const plain = html => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
-    RadarMap.setBadges(labelBits(rows).map(b => {
-      const title = plain((b.html.match(/<strong>([\s\S]*?)<\/strong>/) || [])[1] || b.html);
-      const sub = plain((b.html.match(/<em>([\s\S]*?)<\/em>/) || [])[1] || "");
-      return { code: b.code, title, sub, popup: b.popup };
-    }));
+    if (!rows) return;
+    if (!stateLabelResize) {
+      stateLabelResize = true;
+      zoneMap.on("resize", () => drawStateLabels());
+    }
+    clearStateLabels();
+    const bits = labelBits(rows);
+    const Stack = L.Control.extend({
+      onAdd() {
+        const div = L.DomUtil.create("div", "map-count-stack");
+        div.innerHTML = bits.map(b => `<button type="button" class="map-count ${b.cls}">${b.html}</button>`).join("");
+        L.DomEvent.disableClickPropagation(div);
+        div.querySelectorAll(".map-count").forEach((btn, i) => {
+          L.DomEvent.on(btn, "click", () => {
+            const at = { TX: [31.0, -99.0], FL: [28.1, -81.6], AZ: [34.3, -111.7] }[bits[i].code];
+            if (at) L.popup({ maxWidth: 280 }).setLatLng(at).setContent(bits[i].popup).openOn(zoneMap);
+          });
+        });
+        return div;
+      },
+    });
+    stateLabelControl = new Stack({ position: "topright" });
+    stateLabelControl.addTo(zoneMap);
   }
 
   function paintStates() {
@@ -803,9 +831,67 @@
   }
 
   async function drawZoneMap() {
-    if (!zonesData || !window.RadarMap) return;
-    await RadarMap.load(zonesData.zones || []);
-    zoneMap = true;
+    if (!window.L || !zonesData) return;
+    const el = $("zone-map");
+    if (!el) return;
+    if (!zoneMap) {
+      zoneMap = L.map(el, {
+        scrollWheelZoom: true,
+        dragging: true,
+        touchZoom: true,
+        attributionControl: true,
+      });
+      setZoneTiles();
+    }
+    Object.values(zoneLayers).forEach(l => zoneMap.removeLayer(l));
+    zoneLayers = {};
+    const bounds = [];
+    const shown = (zonesData && zonesData.zones) || [];
+    for (const z of shown) {
+      const group = L.layerGroup().addTo(zoneMap);
+      zoneLayers[z.id] = group;
+      let added = false;
+      if (z.geofence && z.geofence.file) {
+        try {
+          const r = await fetch(z.geofence.file + bust);
+          if (r.ok) {
+            const gj = await r.json();
+            const layer = L.geoJSON(gj, { style: () => styleFor(z) }).bindPopup(zonePopup(z));
+            layer.addTo(group);
+            const b = layer.getBounds();
+            if (b.isValid()) { bounds.push(b); added = true; }
+          }
+        } catch (e) {}
+      }
+      if (z.center) {
+        const color = z.status === "announced" ? css("--faint") : (z.supervision === "safety_driver" ? css("--warn") : css("--c"));
+        const m = L.circleMarker(z.center, {
+          radius: z.status === "announced" ? 7 : 8,
+          color, weight: 2, fillColor: z.status === "announced" ? css("--card") : color,
+          fillOpacity: z.status === "announced" ? 0.15 : 0.9,
+        }).bindPopup(zonePopup(z));
+        m.addTo(group);
+        if (!added) bounds.push(L.latLng(z.center[0], z.center[1]));
+      }
+    }
+    if (bounds.length) {
+      const b = bounds[0];
+      bounds.slice(1).forEach(x => x.extend ? b.extend(x) : b.extend(x));
+      // mix of LatLngBounds and LatLng
+      let all = null;
+      bounds.forEach(x => {
+        if (x && x.extend && x.isValid && x.isValid()) {
+          all = all ? all.extend(x) : x;
+        } else {
+          all = all ? all.extend(x) : L.latLngBounds([x, x]);
+        }
+      });
+      if (all && all.isValid()) zoneMap.fitBounds(all.pad(0.08), { padding: [28, 28], maxZoom: 5, animate: false });
+      else zoneMap.setView([39.5, -98.35], 4);
+    } else {
+      zoneMap.setView([39.5, -98.35], 4);
+    }
+    setTimeout(() => zoneMap.invalidateSize(), 80);
     drawStateLabels();
   }
 
@@ -818,14 +904,22 @@
 
   function focusZone(id, opts) {
     selectedZone = id;
-    document.querySelectorAll(".zone-card, .city-btn, .city-chips button").forEach(c => c.classList.toggle("on", c.dataset.id === id));
-    if (window.RadarMap) RadarMap.focus(id);
+    document.querySelectorAll(".zone-card, .city-btn").forEach(c => c.classList.toggle("on", c.dataset.id === id));
+    const z = (zonesData.zones || []).find(x => x.id === id);
+    if (!z || !zoneMap) return;
+    const layer = zoneLayers[id];
+    let b = null;
+    if (layer) layer.eachLayer(l => { if (l.getBounds) b = l.getBounds(); });
+    if (b && b.isValid()) zoneMap.fitBounds(b.pad(0.2));
+    else if (z.center) zoneMap.flyTo(z.center, Math.max(z.zoom || 9, 8), { duration: reduceMotion ? 0 : 0.6 });
+    if (layer) layer.eachLayer(l => { if (l.openPopup && l.getLatLng) l.openPopup(); });
     if ((opts && opts.scroll) || !mapInView()) {
       const map = $("zone-map");
       if (map) {
-        const top = map.getBoundingClientRect().top + window.scrollY - 108;
+        const top = map.getBoundingClientRect().top + window.scrollY - 72;
         window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? "auto" : "smooth" });
       }
+      setTimeout(() => zoneMap.invalidateSize(), 400);
     }
   }
 
@@ -836,7 +930,7 @@
     const unsup = live.filter(z => z.supervision !== "safety_driver").length;
     const safe = live.filter(z => z.supervision === "safety_driver").length;
     const safeBit = safe ? `, plus ${safe} supervised` : "";
-    $("zone-asof").innerHTML = `Zone cards compiled ${zonesData.updated_label}. ${unsup} unsupervised live areas${safeBit}, and ${announced.length} coming soon. The map is drawn here from Natural Earth state outlines, with service areas traced from Tesla's maps. Counts on the cards are Robotaxi Tracker's, not a Tesla city fleet and not the Texas DMV roster. Tesla named the unsupervised cities on <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">Dec 3, 2026</a> and lists them on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.`;
+    $("zone-asof").innerHTML = `Zone cards compiled ${zonesData.updated_label}. ${unsup} unsupervised live areas${safeBit}, and ${announced.length} coming soon. The map above shows every area. Counts on the cards are Robotaxi Tracker's, not a Tesla city fleet and not the Texas DMV roster. Tesla named the unsupervised cities on <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">Dec 3, 2026</a> and lists them on <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.`;
     $("zone-footnote").innerHTML = (zonesData.notes || []).join(" ") + ' Source file: <a href="data/zones.json" target="_blank" rel="noopener">data/zones.json</a>.';
     paintStates();
     paintZoneCards();

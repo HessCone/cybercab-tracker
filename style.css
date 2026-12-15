@@ -387,41 +387,14 @@ details.fold .table-wrap{margin-top:0}
 .zone-meta b{color:var(--text);font-weight:600}
 .zone-src{font-size:12px;margin-top:auto;padding-top:6px}
 .zone-src a{color:var(--c2)}
-#zone-map{position:relative;background:#0c0a08;touch-action:none}
-#radar-svg{width:100%;height:100%;display:block;background:#0c0a08;touch-action:none}
-.ocean{fill:#100e0b}
-.st{fill:#17140f;stroke:#a8843a;stroke-width:1;vector-effect:non-scaling-stroke}
-.st.hot{fill:rgba(224,176,74,.18);stroke:#f6d98a;stroke-width:1.7}
-.hwy{fill:none;stroke:rgba(246,217,138,.55);stroke-width:1.3;vector-effect:non-scaling-stroke;stroke-linecap:round}
-#radar-svg:not(.is-city) .hwy,#radar-svg:not(.is-city) .apt{opacity:0;pointer-events:none}
-.apt rect{fill:#f6d98a}
-.apt text{fill:#f8e7b0;font-size:3.2px;font-family:Geist,sans-serif}
-.zone{fill:rgba(246,217,138,.22);stroke:#f6d98a;stroke-width:2;vector-effect:non-scaling-stroke;filter:url(#gold-glow);cursor:pointer}
-.zone.z-safe{fill:rgba(255,159,67,.18);stroke:#ff9f43}
-.zone.approx{stroke-dasharray:5 4;fill:rgba(246,217,138,.1)}
-.zone.off,.city-dot.off{display:none}
-.city-dot{cursor:pointer}
-.pulse-core{fill:#f6d98a}
-.d-safe .pulse-core{fill:#ff9f43}
-.d-soon .pulse-core{fill:none;stroke:#f6d98a;stroke-width:.6}
-.pulse-ring{fill:none;stroke:#f6d98a;stroke-width:.5;transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
-.d-safe .pulse-ring{stroke:#ff9f43}
-@keyframes ring{0%{transform:scale(.7);opacity:.75}100%{transform:scale(2.6);opacity:0}}
-.badge-title{fill:#f8e7b0;font-size:13px;font-weight:700;font-family:Geist,sans-serif}
-.badge-sub{fill:#cfc3b0;font-size:9px;font-family:Geist,sans-serif}
-#radar-svg.is-city .badge,#radar-svg.is-city .city-dot,#radar-svg.is-city .apt{display:none}
-.radar-tools{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
-.radar-tools button{width:34px;height:34px;border-radius:10px;border:1px solid rgba(232,197,107,.45);background:rgba(16,13,10,.82);color:#f6d98a;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.radar-pop{position:absolute;z-index:5;max-width:240px;background:rgba(16,13,10,.92);color:#f8f3ea;border:1px solid rgba(232,197,107,.5);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 12px 32px rgba(0,0,0,.45)}
-.radar-pop b{font-size:14px}
-.radar-pop a{color:#f6d98a}
-.radar-approx{color:#cfc3b0;font-size:12px;margin-top:4px}
-.city-chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
-.city-chips::-webkit-scrollbar{display:none}
-.city-chips button{flex:none;border-radius:999px;border:1px solid var(--line);background:rgba(255,236,190,.04);color:var(--muted);font:inherit;font-size:12.5px;font-weight:650;padding:6px 10px;cursor:pointer}
-.city-chips button.on,.map-legend button.on{color:#1a1206;background:linear-gradient(180deg,#f8e7b0,#e0b04a);border-color:transparent}
-.map-legend button{font:inherit;font-size:13px;font-weight:650;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;display:inline-flex;align-items:center}
-.map-legend button .sw{pointer-events:none}
+.leaflet-container{background:var(--card2);font-family:Geist,ui-sans-serif,system-ui,sans-serif;touch-action:none}
+[data-theme="dark"] #zone-map .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.72) contrast(1.05) sepia(.35) saturate(.7)}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:var(--tip);color:var(--text);box-shadow:none;border:1px solid var(--line)}
+.leaflet-popup-content{margin:10px 14px;font-size:13px}
+.leaflet-popup-content b{font-weight:650}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--card) 85%,transparent)!important;color:var(--faint)!important;font-size:10px}
+.leaflet-control-attribution a{color:var(--muted)!important}
+.leaflet-control-zoom a{background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
 @media (max-width:900px){
   .zone-grid,.news-grid{grid-template-columns:repeat(2,1fr)}
   #zone-map{height:70vh;min-height:480px}
