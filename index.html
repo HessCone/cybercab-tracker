@@ -17,8 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=radar">
+<link rel="stylesheet" href="style.css?v=radar-map">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23110e0a'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23e0b04a' stroke-width='1.6'/><circle cx='16' cy='16' r='5.5' fill='none' stroke='%23f6d98a' stroke-width='1.6'/><circle cx='16' cy='16' r='1.7' fill='%23f6d98a'/><path d='M16 16 L16 6 A10 10 0 0 1 24.6 10.6 Z' fill='%23e0b04a'/></svg>">
 </head>
 <body>
@@ -76,14 +75,16 @@
     </section>
     <div class="usa-layout">
       <div class="usa-map">
+        <div class="city-chips" id="city-chips" aria-label="Jump to a city"></div>
         <div class="zone-map-wrap">
-          <div id="zone-map" role="img" aria-label="Map of Tesla Robotaxi service areas in the United States"></div>
+          <div id="zone-map" aria-label="Map of Tesla Robotaxi service areas in the United States"></div>
         </div>
-        <div class="legend map-legend">
-          <span><i class="sw sw-c"></i>Unsupervised</span>
-          <span><i class="sw sw-warn"></i>Safety driver</span>
-          <span><i class="sw sw-soon"></i>Coming soon</span>
-          <span class="legend-note">An outline is a service area. Coming soon is a marker only. A dashed outline is an older trace.</span>
+        <div class="legend map-legend" id="map-legend">
+          <button type="button" data-layer="all" class="on">All</button>
+          <button type="button" data-layer="unsupervised"><i class="sw sw-c"></i>Unsupervised</button>
+          <button type="button" data-layer="safe"><i class="sw sw-warn"></i>Safety driver</button>
+          <button type="button" data-layer="soon"><i class="sw sw-soon"></i>Coming soon</button>
+          <span class="legend-note">Drawn by Cybercab Radar. Gold states are Texas, Florida and Arizona, with their registration counts. A solid outline is a traced service area. A dashed outline is approximate. Coming soon is a dot only. Drag to pan, scroll or pinch to zoom.</span>
         </div>
       </div>
       <div id="cities">
@@ -360,7 +361,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=miles-live"></script>
+<script src="map.js?v=radar-map"></script>
+<script src="app.js?v=radar-map"></script>
 </body>
 </html>
