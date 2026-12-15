@@ -13,13 +13,15 @@ The map and the city list read `data/zones.json` (live and coming soon). The US 
   - `data/latest.json` – current counts, check time, every VIN with type + first-seen time
   - `data/history.json` – counts over time (one point per change, at least one per day)
   - `data/vins.json` – first-seen time for every VIN (VINs new since the last run = "added")
+- `fetch_news.py` (also standard library only, no API key) reads public RSS feeds and writes `data/news.json`. It never touches the roster files. A separate GitHub Action runs it. `data/miles.json` is a hand snapshot of Tesla's published mileage counters. Neither script invents a number, and the page does not tick the miles counter forward.
 - History points marked `"backfilled": true` came from public @fsd_database posts on X (each has its post link). Their Model Y numbers are fleet total minus Cybercabs.
 - The site (`index.html`, `style.css`, `app.js`) is plain static files that read `data/*.json`. Chart.js loads from a CDN. No build step.
 - `data/states.json` holds the non-Texas state figures. The page adds a state into the US total tracked only when that file marks it `in_total`. Florida is stored there as reported sightings and is left out of the sum. When `data/x_count.json` has `florida.enabled` true, the page uses that X-reported Florida count instead and includes it in the US total.
 
 ## Run locally
 ```bash
-python3 fetch.py                 # update data
+python3 fetch.py                 # update Texas roster
+python3 fetch_news.py            # update headlines
 python3 -m http.server 8000      # then open http://localhost:8000
 ```
 

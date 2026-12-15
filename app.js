@@ -87,8 +87,8 @@
 
     countUp($("cc-count"), c.cybercab);
     countUp($("st-cc"), c.cybercab, 1200);
-    $("my-count").textContent = fmt(c.modely);
-    $("total-count").textContent = fmt(c.total);
+    countUp($("my-count"), c.modely, 1200);
+    countUp($("total-count"), c.total, 1300);
     const share = c.total ? (c.cybercab / c.total) * 100 : 0;
     $("share").textContent = share.toFixed(1) + "%";
     $("sp-c").textContent = fmt(c.cybercab) + " · " + share.toFixed(0) + "%";
@@ -270,7 +270,7 @@
   const modelYear = vin => YEARS[vin[9]] || "?";
   const serialOf = vin => vin.slice(-6);
   const TYPE = { cybercab: "Cybercab", modely: "Model Y" };
-  const PALETTE = ["#54a2ff", "#00d294", "#ff8b1a", "#c084fc", "#f472b6", "#facc15", "#22d3ee", "#a3e635"];
+  const PALETTE = ["#f0d48a", "#7ddea0", "#ff9f43", "#f0a3c2", "#9ad7ff", "#e0b04a", "#c4b5fd", "#f5f0e6"];
   const dayLabel = k => { // "MM/DD/YYYY" key -> "Nov 26"
     const [m, d, y] = k.split("/").map(Number);
     return new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" });
@@ -971,12 +971,85 @@
     setZoneTiles();
   };
 
+  function prettyDay(iso) {
+    if (!iso) return "";
+    const d = new Date(String(iso).length === 10 ? iso + "T12:00:00Z" : iso);
+    if (Number.isNaN(d.getTime())) return String(iso);
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  }
+  function safeHttp(url) {
+    try {
+      const u = new URL(url, location.href);
+      if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+    } catch (e) {}
+    return "";
+  }
+  async function loadMiles() {
+    const note = $("miles-note");
+    if (!note) return;
+    let miles;
+    try { miles = await getJSON("miles.json"); }
+    catch (err) {
+      console.error(err);
+      note.textContent = "Tesla’s mileage figure could not be loaded.";
+      return;
+    }
+    const n = miles && typeof miles.value === "number" ? miles.value : null;
+    if (n == null) {
+      note.textContent = "No mileage figure is stored yet.";
+      return;
+    }
+    countUp($("miles-count"), n, 1700);
+    const asOf = prettyDay(miles.as_of);
+    const src = safeHttp(miles.source_url);
+    const srcHtml = src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(miles.source_label || "Source")}</a>` : "";
+    $("miles-meta").innerHTML = [asOf ? "As of " + esc(asOf) : "", srcHtml].filter(Boolean).join(" · ");
+    note.textContent = miles.note || "";
+    const fsd = miles.fsd_supervised;
+    const fsdEl = $("miles-fsd");
+    if (fsdEl && fsd && typeof fsd.value === "number") {
+      const fsrc = safeHttp(fsd.source_url);
+      const fhtml = fsrc ? `<a href="${esc(fsrc)}" target="_blank" rel="noopener">${esc(fsd.source_label || "Tesla FSD safety report")}</a>` : "";
+      fsdEl.innerHTML = `FSD (Supervised), counted separately: <b>${fmt(fsd.value)}</b> miles${fsd.as_of ? " as of " + esc(prettyDay(fsd.as_of)) : ""}${fhtml ? " · " + fhtml : ""}. ${esc(fsd.note || "")}`;
+    }
+  }
+  async function loadNews() {
+    const grid = $("news-grid");
+    if (!grid) return;
+    let news;
+    try { news = await getJSON("news.json"); }
+    catch (err) {
+      console.error(err);
+      grid.innerHTML = '<p class="note">News could not be loaded.</p>';
+      return;
+    }
+    const items = (news.items || []).filter(it => it && it.title && safeHttp(it.link)).slice(0, 15);
+    if (!items.length) {
+      grid.innerHTML = '<p class="note">No headlines yet.</p>';
+      return;
+    }
+    const when = iso => {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "";
+      return fmtCT(iso, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) + " CT";
+    };
+    grid.innerHTML = items.map(it => {
+      const href = safeHttp(it.link);
+      return `<a class="news-card" href="${esc(href)}" target="_blank" rel="noopener"><span class="news-kicker">${esc(it.source || "News")}</span><span class="news-title">${esc(it.title)}</span><time datetime="${esc(it.date || "")}">${esc(when(it.date))}</time></a>`;
+    }).join("");
+    if (news.updated_at && $("news-sub")) {
+      $("news-sub").textContent = "Recent Cybercab and Tesla Robotaxi headlines, from public RSS feeds. Updated " + checkedStr(news.updated_at) + ".";
+    }
+  }
+
   load().catch(err => {
     console.error(err);
     $("live-label").textContent = "Data unavailable";
   });
   loadStates();
   loadZones();
+  loadMiles();
+  loadNews();
   // refresh every 10 minutes if the tab stays open
   setTimeout(() => location.reload(), 10 * 60e3);
 })();

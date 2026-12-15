@@ -1,0 +1,16 @@
+{
+  "about": "Hand snapshot of figures Tesla publishes. Update value, as_of, and source_url when you check Tesla's pages. The site counts up to this number once. It does not keep ticking and it does not extrapolate.",
+  "value": 14666473,
+  "as_of": "2026-12-15",
+  "source_url": "https://www.tesla.com/robotaxi/safety",
+  "source_label": "Tesla Robotaxi Safety Report",
+  "label": "Miles driven autonomously",
+  "note": "Snapshot of the counter on Tesla's Robotaxi Safety Report, checked December 15, 2026. Tesla says this live counter estimates miles at the fleet's current pace. It covers the Robotaxi fleet, Cybercab and Model Y together, and it is not a per-city total. The safety results on that page still cover 3,112,541 miles from January 22 to October 18, 2026. This site stores the snapshot and does not keep ticking it.",
+  "fsd_supervised": {
+    "value": 18948769819,
+    "as_of": "2026-12-15",
+    "source_url": "https://www.tesla.com/fsd/safety",
+    "source_label": "Tesla FSD (Supervised) Vehicle Safety Report",
+    "note": "Separate from Robotaxi. This is Tesla's FSD (Supervised) miles counter, checked the same day. Tesla says those counters increment at the average rate of fleet mileage per second and may not include every mile from a growing fleet or free trials."
+  }
+}
