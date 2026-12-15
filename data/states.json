@@ -8,7 +8,7 @@
       "cybercab": 0,
       "modely": 99,
       "label": "ADOT MVD public-records snapshot, Oct 6, 2026, via robotaxitracker.com/permits/arizona",
-      "note": "VIN overlap with Texas list not verified",
+      "note": "VIN overlap with Texas list not verified. Rechecked Dec 15, 2026. Robotaxi Tracker's government page still dates this MVD snapshot Oct 6, 2026, and the Arizona permits page still lists 99 Tesla Model Ys and no Cybercabs. No newer public snapshot was found.",
       "source": {
         "label": "Robotaxi Tracker — Arizona permits",
         "url": "https://robotaxitracker.com/permits/arizona"
