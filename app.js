@@ -971,6 +971,14 @@
     setZoneTiles();
   };
 
+  function projectedMiles(miles) {
+    const base = miles && miles.value;
+    const rate = Number(miles && miles.miles_per_second);
+    const t0 = Date.parse(miles && miles.checked_at || "");
+    if (typeof base !== "number") return null;
+    if (!Number.isFinite(rate) || rate <= 0 || !Number.isFinite(t0)) return base;
+    return base + rate * ((Date.now() - t0) / 1000);
+  }
   function prettyDay(iso) {
     if (!iso) return "";
     const d = new Date(String(iso).length === 10 ? iso + "T12:00:00Z" : iso);
@@ -999,11 +1007,21 @@
       note.textContent = "No mileage figure is stored yet.";
       return;
     }
-    countUp($("miles-count"), n, 1700);
-    const asOf = prettyDay(miles.as_of);
+    const live = projectedMiles(miles);
+    const show = () => { $("miles-count").textContent = fmt(Math.round(projectedMiles(miles))); };
+    countUp($("miles-count"), Math.round(live), 1700);
+    if (miles.miles_per_second > 0 && Number.isFinite(Date.parse(miles.checked_at || ""))) {
+      setTimeout(() => {
+        show();
+        setInterval(show, 1000);
+      }, reduceMotion ? 0 : 1700);
+    }
+    const asOf = prettyDay(miles.as_of || miles.checked_at);
     const src = safeHttp(miles.source_url);
     const srcHtml = src ? `<a href="${esc(src)}" target="_blank" rel="noopener">${esc(miles.source_label || "Source")}</a>` : "";
-    $("miles-meta").innerHTML = [asOf ? "As of " + esc(asOf) : "", srcHtml].filter(Boolean).join(" · ");
+    const pace = Number(miles.miles_per_second);
+    const paceBit = pace > 0 ? "Counting live · about " + pace + " miles a second" : "";
+    $("miles-meta").innerHTML = [paceBit, asOf ? "Checked " + esc(asOf) : "", srcHtml].filter(Boolean).join(" · ");
     note.textContent = miles.note || "";
     const fsd = miles.fsd_supervised;
     const fsdEl = $("miles-fsd");

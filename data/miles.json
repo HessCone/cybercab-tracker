@@ -1,16 +1,18 @@
 {
-  "about": "Hand snapshot of figures Tesla publishes. Update value, as_of, and source_url when you check Tesla's pages. The site counts up to this number once. It does not keep ticking and it does not extrapolate.",
-  "value": 14666473,
+  "about": "Anchor for the live miles counter. value is what Tesla's Robotaxi Safety Report showed at checked_at. miles_per_second is how fast that counter was moving then. The page adds miles_per_second for every second since checked_at while it is open. Update these three fields together when you recheck Tesla. The fetch scripts do not write this file.",
+  "value": 14670936,
+  "checked_at": "2026-12-15T18:50:13.922Z",
+  "miles_per_second": 4.5,
   "as_of": "2026-12-15",
   "source_url": "https://www.tesla.com/robotaxi/safety",
   "source_label": "Tesla Robotaxi Safety Report",
   "label": "Miles driven autonomously",
-  "note": "Snapshot of the counter on Tesla's Robotaxi Safety Report, checked December 15, 2026. Tesla says this live counter estimates miles at the fleet's current pace. It covers the Robotaxi fleet, Cybercab and Model Y together, and it is not a per-city total. The safety results on that page still cover 3,112,541 miles from January 22 to October 18, 2026. This site stores the snapshot and does not keep ticking it.",
+  "note": "Counting while this page is open, from Tesla's Robotaxi Safety Report. At the Dec 15, 2026 check the counter read 14,670,936 and was moving about 4.5 miles a second, which is about 389,000 miles a day. Tesla says that counter estimates miles at the fleet's current pace. It covers Cybercabs and Model Ys together, and it is not a per-city total. The safety results on that page still cover 3,112,541 miles from January 22 to October 18, 2026. If Tesla changes the fleet's pace, this page keeps the pace from the check until miles.json is updated.",
   "fsd_supervised": {
     "value": 18948769819,
     "as_of": "2026-12-15",
     "source_url": "https://www.tesla.com/fsd/safety",
     "source_label": "Tesla FSD (Supervised) Vehicle Safety Report",
-    "note": "Separate from Robotaxi. This is Tesla's FSD (Supervised) miles counter, checked the same day. Tesla says those counters increment at the average rate of fleet mileage per second and may not include every mile from a growing fleet or free trials."
+    "note": "Separate from Robotaxi. This line stays on the checked figure. Tesla says those counters increment at the average rate of fleet mileage per second and may not include every mile from a growing fleet or free trials."
   }
 }

@@ -67,7 +67,7 @@
       <p class="eyebrow"><span class="dash"></span>Tesla · Robotaxi fleet</p>
       <h2>Autonomous miles</h2>
       <div class="big-row">
-        <span class="big gold-num" id="miles-count" aria-live="polite">—</span>
+        <span class="big gold-num" id="miles-count">—</span>
         <span class="big-unit" id="miles-unit">driverless miles</span>
       </div>
       <p class="lede" id="miles-note">Loading Tesla’s published figure…</p>
@@ -335,7 +335,7 @@
       </div>
       <div>
         <h3>Autonomous miles</h3>
-        <p>The miles counter reads <a href="data/miles.json">miles.json</a>, a snapshot you can edit by hand. The headline number is the figure on <a href="https://www.tesla.com/robotaxi/safety" target="_blank" rel="noopener">Tesla's Robotaxi Safety Report</a> when it was checked. Tesla says that live counter estimates miles at the fleet's current pace. This page counts up to the stored number once. It does not keep ticking, and it does not guess miles added since the check. A separate line, when present, is FSD (Supervised) from <a href="https://www.tesla.com/fsd/safety" target="_blank" rel="noopener">tesla.com/fsd/safety</a>. Those are owner miles, not Robotaxi miles.</p>
+        <p>The miles counter reads <a href="data/miles.json">miles.json</a>. <code>value</code> and <code>checked_at</code> are Tesla's Robotaxi Safety Report figure at one moment, and <code>miles_per_second</code> is how fast that counter was moving. While this page is open it keeps adding that pace, the same way Tesla's page estimates miles at the fleet's current pace. It is not a trip-by-trip odometer. If Tesla changes the pace, update those three fields together. A separate line, when present, is the checked FSD (Supervised) figure from <a href="https://www.tesla.com/fsd/safety" target="_blank" rel="noopener">tesla.com/fsd/safety</a> and does not tick. Those are owner miles, not Robotaxi miles.</p>
       </div>
       <div>
         <h3>News</h3>
@@ -361,6 +361,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=radar"></script>
+<script src="app.js?v=miles-live"></script>
 </body>
 </html>
