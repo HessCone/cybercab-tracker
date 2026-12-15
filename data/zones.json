@@ -4,7 +4,7 @@
   "compiled_in": "America/Chicago",
   "title": "Tesla Robotaxi service zones",
   "summary": "Tesla Robotaxi service areas in the United States. On Dec 3, 2026 Tesla said Robotaxi is in 8 cities today (Austin, Dallas, Houston, San Antonio, Fort Worth, Miami, Tampa, Orlando), with Las Vegas, Jacksonville and Phoenix coming next. The Bay Area is a supervised service and is not one of those 8. Car counts in this file are Robotaxi Tracker's in-service figures, not Tesla-published city fleets and not this site's own city totals. Tesla does not publish official per-city fleet sizes. These counts are not the Texas DMV statewide roster.",
-  "attribution": "Service-area outlines: Hess Cone's Cybercab Tracker, traced from Tesla's official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline. Fleet counts: Robotaxi Tracker community tracking. Live cities also confirmed on Tesla's Robotaxi page.",
+  "attribution": "Service-area outlines: Cybercab Radar, traced from Tesla's official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline. Fleet counts: Robotaxi Tracker community tracking. Live cities also confirmed on Tesla's Robotaxi page.",
   "sources": [
     {
       "label": "Robotaxi Tracker home (Tesla city fleet tabs)",
@@ -119,8 +119,8 @@
         "as_of": "2026-12-02",
         "outline_sq_mi": 675.7,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Austin map posted Dec 2, 2026. The published service area stays 690 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Austin map",
+        "note": "Traced by Cybercab Radar from Tesla's official Austin map posted Dec 2, 2026. The published service area stays 690 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Austin map",
         "source": {
           "label": "Tesla Robotaxi — official Austin map, Dec 2, 2026",
           "url": "https://x.com/robotaxi/status/2128238271448973561"
@@ -276,8 +276,8 @@
         "as_of": "2026-11-25",
         "outline_sq_mi": 148.7,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Dallas map posted Nov 25, 2026. The published service area stays 150 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Dallas map",
+        "note": "Traced by Cybercab Radar from Tesla's official Dallas map posted Nov 25, 2026. The published service area stays 150 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Dallas map",
         "source": {
           "label": "Tesla Robotaxi — official Dallas map, Nov 25, 2026",
           "url": "https://x.com/robotaxi/status/2125657961242726732"
@@ -433,8 +433,8 @@
         "as_of": "2026-11-09",
         "outline_sq_mi": 270.3,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official San Antonio launch map posted Nov 9, 2026. The published service area stays 274 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official San Antonio map",
+        "note": "Traced by Cybercab Radar from Tesla's official San Antonio launch map posted Nov 9, 2026. The published service area stays 274 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official San Antonio map",
         "source": {
           "label": "Tesla Robotaxi — official San Antonio map, Nov 9, 2026",
           "url": "https://x.com/robotaxi/status/2119678179963187564"
@@ -519,8 +519,8 @@
         "as_of": "2026-11-02",
         "outline_sq_mi": 143.6,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Fort Worth launch map posted Nov 2, 2026. The published service area stays 144 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Fort Worth map",
+        "note": "Traced by Cybercab Radar from Tesla's official Fort Worth launch map posted Nov 2, 2026. The published service area stays 144 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Fort Worth map",
         "source": {
           "label": "Tesla Robotaxi — official Fort Worth map, Nov 2, 2026",
           "url": "https://x.com/robotaxi/status/2117128711761985656"
@@ -589,8 +589,8 @@
         "as_of": "2026-07-21",
         "outline_sq_mi": 23.0,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Tampa map posted Jul 21, 2026. The published service area stays 24 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Tampa map",
+        "note": "Traced by Cybercab Radar from Tesla's official Tampa map posted Jul 21, 2026. The published service area stays 24 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Tampa map",
         "source": {
           "label": "Tesla Robotaxi — official Tampa map, Jul 21, 2026",
           "url": "https://x.com/robotaxi/status/2079551968725303500"
@@ -650,8 +650,8 @@
         "as_of": "2026-11-16",
         "outline_sq_mi": 58.6,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Miami map posted Nov 16, 2026. The published service area stays 59 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Miami map",
+        "note": "Traced by Cybercab Radar from Tesla's official Miami map posted Nov 16, 2026. The published service area stays 59 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Miami map",
         "source": {
           "label": "Tesla Robotaxi — official Miami map, Nov 16, 2026",
           "url": "https://x.com/robotaxi/status/2122234442328740005"
@@ -711,8 +711,8 @@
         "as_of": "2026-07-21",
         "outline_sq_mi": 26.0,
         "stale": false,
-        "note": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Orlando map posted Jul 21, 2026. The published service area stays 26 sq mi.",
-        "attribution": "Traced by Hess Cone's Cybercab Tracker from Tesla's official Orlando map",
+        "note": "Traced by Cybercab Radar from Tesla's official Orlando map posted Jul 21, 2026. The published service area stays 26 sq mi.",
+        "attribution": "Traced by Cybercab Radar from Tesla's official Orlando map",
         "source": {
           "label": "Tesla Robotaxi — official Orlando map, Jul 21, 2026",
           "url": "https://x.com/robotaxi/status/2079551968725303500"

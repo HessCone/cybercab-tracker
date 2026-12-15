@@ -138,7 +138,7 @@
 
     // share on X
     const url = location.protocol.startsWith("http") && !/localhost|127\.0\.0\.1/.test(location.host) ? location.origin + location.pathname : "";
-    const text = `Texas DMV roster: ${fmt(c.cybercab)} Cybercabs and ${fmt(c.modely)} Model Ys (${fmt(c.total)} registered in Texas)` + (url ? ` via ${url}` : "") + " by @HessCone";
+    const text = `Cybercab Radar: ${fmt(c.cybercab)} Cybercabs and ${fmt(c.modely)} Model Ys on the Texas DMV roster (${fmt(c.total)} registered in Texas)` + (url ? ` via ${url}` : "") + " by @HessCone";
     $("share-x").href = "https://x.com/intent/post?text=" + encodeURIComponent(text);
 
     drawCharts();
@@ -398,7 +398,7 @@
     $("csv").onclick = () => {
       const rows = [["vin", "type", "model_year", "serial", "first_seen_utc", "on_roster_when_tracking_began"], ...list.map(v => [v.vin, v.type, modelYear(v.vin), serialOf(v.vin), v.first_seen, v.initial])];
       const blob = new Blob([rows.map(r => r.join(",")).join("\n")], { type: "text/csv" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cybercab-tracker-vehicles.csv"; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "cybercab-radar-vehicles.csv"; a.click();
     };
     apply();
   }
@@ -415,7 +415,7 @@
     if (zoneTiles) return;
     // Standard OSM raster tiles — free, no API key. Dark mode inverts only the tile pane (see CSS).
     zoneTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Outlines traced by Hess Cone\'s Cybercab Tracker from Tesla\'s official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline.',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Outlines traced by Cybercab Radar from Tesla\'s official maps, except the Bay Area (Robotaxi Tracker, CC BY 4.0). Houston keeps its earlier outline.',
       maxZoom: 19,
     }).addTo(zoneMap);
   }

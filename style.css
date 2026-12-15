@@ -49,7 +49,11 @@ code{font-family:"Geist Mono",ui-monospace,monospace;background:var(--card2);bor
   display:grid;place-items:center;width:32px;height:32px;border-radius:10px;border:1px solid transparent;
   background:linear-gradient(180deg,#f8e7b0,#d4a24a);color:#1a1206;
   box-shadow:0 0 18px rgba(224,176,74,.35);
+  overflow:hidden;
 }
+.radar{display:block}
+.radar-sweep{transform-box:view-box;transform-origin:center;animation:radar-sweep 4.5s linear infinite}
+@keyframes radar-sweep{to{transform:rotate(360deg)}}
 [data-theme="light"] .brand-mark{color:#1a1206}
 .brand .thin{color:var(--c2);font-weight:600}
 .nav-right{display:flex;align-items:center;gap:8px}

@@ -1,7 +1,9 @@
-# Cybercab Tracker — USA
+# Cybercab Radar
 
-A tracker for Tesla Robotaxi service areas across the United States, plus how many Cybercabs are registered with the Texas DMV for driverless operation.
-Built by Hess Cone. Unofficial fan tracker, not affiliated with Tesla.
+Cybercab Radar tracks Tesla Robotaxi service areas across the United States, plus how many Cybercabs are registered with the Texas DMV for driverless operation.
+Built by Hess Cone. Unofficial fan site, not affiliated with Tesla.
+
+The live site stays at https://hesscone.github.io/cybercab-tracker/. cybercabradar.com is the name Hess picked for later. This repo does not set a custom domain yet, so existing links keep working.
 
 The map and the city list read `data/zones.json` (live and coming soon). The US total tracked is computed in the browser as the sum of per-state registry counts: Texas from `data/latest.json` (the live TxDMV roster, counted by VIN prefix) plus the non-Texas registries in `data/states.json`. Arizona is an ADOT MVD public-records snapshot from Oct 6, 2026 (99 Model Ys, 0 Cybercabs) via [robotaxitracker.com/permits/arizona](https://robotaxitracker.com/permits/arizona). VIN overlap across states is not verified. Florida is a manual override in `data/x_count.json`: 589 registered robotaxis (215 Cybercabs, 374 Model Ys) as reported on X by [@SawyerMerritt on Dec 10, 2026](https://x.com/SawyerMerritt/status/2131072935544623383), from Florida DHSMV records. While `florida.enabled` is true, that count is included in the US total. Set it to `false` to go back to the earlier Robotaxi Tracker sightings line (Tampa 28, Miami 19, Orlando 13), which is left out of the sum. The GitHub Action's `fetch.py` only writes `latest.json`, `history.json` and `vins.json`, so it never overwrites `x_count.json`. California has no sourced roster and is not in the total. Austin zone sightings are not added on top of the Texas roster. Tesla's December 3, 2026 post said there are over 1,000 Cybercabs in Texas and that the fleet has passed 10 million autonomous miles. That is not a VIN-by-VIN national fleet, and this site does not present the Texas roster or the US total tracked as one.
 
