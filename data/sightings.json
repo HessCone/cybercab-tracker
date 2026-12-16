@@ -1,7 +1,40 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "sightings": [
+    {
+      "id": "x-2133220742569267392",
+      "date": "2026-12-16",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.76,
+      "lng": -95.37,
+      "source_url": "https://x.com/M3PUnleashed/status/2133220742569267392",
+      "author": "@M3PUnleashed",
+      "note": "Spotted a Tesla Cybercab testing in Houston"
+    },
+    {
+      "id": "x-2133218518652911965",
+      "date": "2026-12-16",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.76,
+      "lng": -95.37,
+      "source_url": "https://x.com/cpickett101/status/2133218518652911965",
+      "author": "@cpickett101",
+      "note": "Seeing several Cybercab testers around Houston"
+    },
+    {
+      "id": "x-2133056291073315137",
+      "date": "2026-12-15",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/Deandawiz/status/2133056291073315137",
+      "author": "@Deandawiz",
+      "note": "Said they saw Cybercabs while in Miami"
+    },
     {
       "id": "x-2133046088269693272",
       "date": "2026-12-15",
