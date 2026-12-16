@@ -3,6 +3,17 @@
   "updated": "2026-12-15",
   "sightings": [
     {
+      "id": "x-2133046088269693272",
+      "date": "2026-12-15",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.76,
+      "lng": -95.37,
+      "source_url": "https://x.com/HessCone/status/2133046088269693272",
+      "author": "@HessCone",
+      "note": "Spotted a Cybercab under a Houston overpass"
+    },
+    {
       "id": "x-2132947008789094528",
       "date": "2026-12-15",
       "city": "Westminster",
