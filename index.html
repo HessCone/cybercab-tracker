@@ -18,7 +18,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=radar">
+<link rel="stylesheet" href="style.css?v=photos">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23110e0a'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23e0b04a' stroke-width='1.6'/><circle cx='16' cy='16' r='5.5' fill='none' stroke='%23f6d98a' stroke-width='1.6'/><circle cx='16' cy='16' r='1.7' fill='%23f6d98a'/><path d='M16 16 L16 6 A10 10 0 0 1 24.6 10.6 Z' fill='%23e0b04a'/></svg>">
 </head>
 <body>
@@ -36,14 +36,25 @@
     </button>
   </div>
 </header>
-<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#us-total">US total</a><a href="#miles">Miles</a><a href="#news">News</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
+<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#photos">Photos</a><a href="#us-total">US total</a><a href="#miles">Miles</a><a href="#news">News</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
 </div>
 
 <main id="top">
   <section class="usa" id="usa" aria-label="Robotaxi across the United States">
-    <p class="eyebrow"><span class="dash"></span>United States · Tesla Robotaxi</p>
-    <h1 class="headline">Robotaxi across the USA, tracked</h1>
-    <p class="lede">Every service area this site already knows, live and coming soon. The US total tracked is the sum of the per-state registries on this page, including Florida's registered count as reported on X. It is not a nationwide fleet. VIN overlap across states is not verified, and registered is not the same as giving rides.</p>
+    <div class="usa-intro">
+      <div class="usa-copy">
+        <p class="eyebrow"><span class="dash"></span>United States · Tesla Robotaxi</p>
+        <h1 class="headline">Robotaxi across the USA, tracked</h1>
+        <p class="lede">Every service area this site already knows, live and coming soon. The US total tracked is the sum of the per-state registries on this page, including Florida's registered count as reported on X. It is not a nationwide fleet. VIN overlap across states is not verified, and registered is not the same as giving rides.</p>
+      </div>
+      <figure class="hero-photo">
+        <img src="images/cybercab-i280-palo-alto.webp" srcset="images/cybercab-i280-palo-alto-800.webp 800w, images/cybercab-i280-palo-alto.webp 1600w" sizes="(max-width: 900px) 100vw, 520px" width="1600" height="900" alt="A gold Tesla Cybercab driving on Interstate 280 near Palo Alto" fetchpriority="high" decoding="async">
+        <figcaption class="photo-credit">
+          <b>Interstate 280 near Palo Alto</b>
+          <span>September 19, 2026. Photo by <a href="https://commons.wikimedia.org/wiki/User:Dllu" target="_blank" rel="noopener">Daniel Lu</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_on_Interstate_280_near_Palo_Alto_dllu.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+    </div>
     <aside class="us-total" id="us-total" aria-label="US total tracked">
       <p class="eyebrow"><span class="dash"></span>Per-state registries, added on this page</p>
       <h2>US total tracked</h2>
@@ -111,6 +122,52 @@
       </div>
     </div>
     <p class="cite">Tesla, <a href="https://x.com/Tesla/status/2128604219531989330" target="_blank" rel="noopener">December 3, 2026</a>. The Bay Area is on the map as a supervised service with a safety driver. It is not one of those 8 cities. Tesla's hail page lists the same 8: <a href="https://www.tesla.com/robotaxi" target="_blank" rel="noopener">tesla.com/robotaxi</a>.</p>
+  </section>
+
+  <section class="panel" id="photos" aria-label="Photographs of Tesla Cybercabs">
+    <div class="panel-head">
+      <div>
+        <h2>Photographs</h2>
+        <p class="panel-sub">Real Tesla Cybercabs, from openly licensed photos on Wikimedia Commons. Each credit names the photographer, links the license, and links the file page. These pictures are not tied to the counts on this site.</p>
+      </div>
+    </div>
+    <div class="photo-grid">
+      <figure class="shot shot-wide">
+        <img src="images/cybercab-harrison-sf.webp" srcset="images/cybercab-harrison-sf-800.webp 800w, images/cybercab-harrison-sf.webp 1600w" sizes="(max-width: 900px) 100vw, 520px" width="1600" height="1067" alt="A gold Tesla Cybercab in profile on Harrison Street in San Francisco" loading="lazy" decoding="async">
+        <figcaption class="photo-credit">
+          <b>Harrison Street, San Francisco</b>
+          <span>June 12, 2026. Photo by <a href="https://commons.wikimedia.org/wiki/User:9yz" target="_blank" rel="noopener">9yz</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_-_San_Francisco_-_June_2026.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot shot-wide">
+        <img src="images/cybercab-auto-zurich.webp" srcset="images/cybercab-auto-zurich-800.webp 800w, images/cybercab-auto-zurich.webp 1600w" sizes="(max-width: 900px) 100vw, 520px" width="1600" height="1227" alt="A gold Tesla Cybercab on a dark auto-show stand with both doors raised" loading="lazy" decoding="async">
+        <figcaption class="photo-credit">
+          <b>Auto Zürich 2026</b>
+          <span>November 4, 2026. Photo by <a href="https://commons.wikimedia.org/wiki/User:Alexander-93" target="_blank" rel="noopener">Alexander Migl</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_Auto_Zuerich_2026_IMG_9169.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/cybercab-santana-row.webp" srcset="images/cybercab-santana-row-800.webp 800w, images/cybercab-santana-row.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 280px" width="1600" height="1200" alt="A gold Tesla Cybercab in a showroom with one door raised open" loading="lazy" decoding="async">
+        <figcaption class="photo-credit">
+          <b>Santana Row</b>
+          <span>November 10, 2024. Photo by <a href="https://commons.wikimedia.org/wiki/User:Dllu" target="_blank" rel="noopener">Dllu</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_oblique_view_dllu.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/cybercab-x-takeover.webp" srcset="images/cybercab-x-takeover-800.webp 800w, images/cybercab-x-takeover.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 280px" width="1600" height="1200" alt="Rear three-quarter view of a gold Tesla Cybercab outdoors with both doors open" loading="lazy" decoding="async">
+        <figcaption class="photo-credit">
+          <b>X Takeover, San Mateo</b>
+          <span>July 26, 2025. Photo by <a href="https://www.flickr.com/photos/jurvetson/54693064262/" target="_blank" rel="noopener">Steve Jurvetson</a>. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC BY 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_July_2025_(54693064262).jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="images/cybercab-interior-santana-row.webp" srcset="images/cybercab-interior-santana-row-800.webp 800w, images/cybercab-interior-santana-row.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 280px" width="1600" height="1200" alt="Two front seats and a center screen inside a Tesla Cybercab" loading="lazy" decoding="async">
+        <figcaption class="photo-credit">
+          <b>Santana Row, interior</b>
+          <span>November 10, 2024. Photo by <a href="https://commons.wikimedia.org/wiki/User:Dllu" target="_blank" rel="noopener">Dllu</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_interior_dllu.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="panel" id="news">
@@ -340,6 +397,10 @@
       <div>
         <h3>News</h3>
         <p>The news cards read <a href="data/news.json">news.json</a>. A scheduled script, <code>fetch_news.py</code>, pulls public RSS feeds (a Google News search for Cybercab or Tesla Robotaxi, plus Teslarati, Electrek, and Not a Tesla App), drops duplicates, and keeps the latest headlines. It does not use an API key, and it does not change the Texas roster files. Each card opens the original story in a new tab.</p>
+      </div>
+      <div>
+        <h3>Photographs</h3>
+        <p>The pictures at the top and in <a href="#photos">Photographs</a> are real Tesla Cybercabs from Wikimedia Commons. The files in <code>images/</code> are those photos resized to 1,600 pixels wide and saved as WebP. Each caption names the photographer, links the Creative Commons license, and links the Commons file page. They are not a fleet count.</p>
       </div>
       <div>
         <h3>What this can't tell you</h3>

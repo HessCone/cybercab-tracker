@@ -43,6 +43,21 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 (Netlify drag-and-drop also works, but then the numbers only update when you re-upload.)
 
+## Photographs
+
+The photos in `images/` are real Tesla Cybercabs from Wikimedia Commons. Each file is the original photo resized to at most 1,600 pixels wide (plus an 800-pixel copy for phones) and saved as WebP. The page credits the photographer, the license, and the Commons file under every picture.
+
+| File | Where | Photo | License | Source |
+| --- | --- | --- | --- | --- |
+| `cybercab-i280-palo-alto.webp` | Beside the headline | Daniel Lu, Interstate 280 near Palo Alto, September 19, 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_on_Interstate_280_near_Palo_Alto_dllu.jpg) |
+| `cybercab-harrison-sf.webp` | Photographs | 9yz, Harrison Street, San Francisco, June 12, 2026 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_-_San_Francisco_-_June_2026.jpg) |
+| `cybercab-santana-row.webp` | Photographs | Dllu, Santana Row, November 10, 2024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_oblique_view_dllu.jpg) |
+| `cybercab-auto-zurich.webp` | Photographs | Alexander Migl, Auto Zürich 2026, November 4, 2026 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_Auto_Zuerich_2026_IMG_9169.jpg) |
+| `cybercab-x-takeover.webp` | Photographs | Steve Jurvetson, X Takeover in San Mateo, July 26, 2025 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_July_2025_(54693064262).jpg) |
+| `cybercab-interior-santana-row.webp` | Photographs | Dllu, Santana Row interior, November 10, 2024 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [Commons](https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_interior_dllu.jpg) |
+
+Resizing and converting to WebP is noted in each caption. The photos are not a fleet count, and they are separate from the roster files the hourly script updates.
+
 ## Notes
 - GitHub may pause scheduled workflows in repos with no activity for 60 days; the hourly data commits normally keep it active.
 - Registration ≠ cars giving rides. The live VIN roster this site reads is the Texas DMV list. Arizona is a dated public-records snapshot, not a live feed. Florida’s figure is the X-reported registration count and is part of the US total while `florida.enabled` is true. The sightings line is left out when that override is off. VIN overlap across states is not verified. A nationwide equivalent has not been verified.
