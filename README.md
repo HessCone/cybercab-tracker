@@ -58,6 +58,8 @@ The photos in `images/` are real Tesla Cybercabs from Wikimedia Commons. Each fi
 
 Resizing and converting to WebP is noted in each caption. The photos are not a fleet count, and they are separate from the roster files the hourly script updates.
 
+`og-image.jpg` is the link-preview card (1200×630). It adapts Daniel Lu’s Interstate 280 photo: the car is cropped into the card and the site name is added. The credit on the image is “Photo: Daniel Lu, CC BY-SA 4.0”. That card stays under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It does not include fleet counts.
+
 ## Notes
 - GitHub may pause scheduled workflows in repos with no activity for 60 days; the hourly data commits normally keep it active.
 - Registration ≠ cars giving rides. The live VIN roster this site reads is the Texas DMV list. Arizona is a dated public-records snapshot, not a live feed. Florida’s figure is the X-reported registration count and is part of the US total while `florida.enabled` is true. The sightings line is left out when that override is off. VIN overlap across states is not verified. A nationwide equivalent has not been verified.
