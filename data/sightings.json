@@ -3,6 +3,17 @@
   "updated": "2026-12-16",
   "sightings": [
     {
+      "id": "x-2133266756252606596",
+      "date": "2026-12-16",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.76,
+      "lng": -95.37,
+      "source_url": "https://x.com/Matthewtcone/status/2133266756252606596",
+      "author": "@Matthewtcone",
+      "note": "Found a Cybercab in the neighborhood"
+    },
+    {
       "id": "x-2133220742569267392",
       "date": "2026-12-16",
       "city": "Houston",
