@@ -19,6 +19,7 @@ The map and the city list read `data/zones.json` (live and coming soon). The US 
 - History points marked `"backfilled": true` came from public @fsd_database posts on X (each has its post link). Their Model Y numbers are fleet total minus Cybercabs.
 - The site (`index.html`, `style.css`, `app.js`) is plain static files that read `data/*.json`. Chart.js loads from a CDN. No build step.
 - `data/states.json` holds the non-Texas state figures. The page adds a state into the US total tracked only when that file marks it `in_total`. Florida is stored there as reported sightings and is left out of the sum. When `data/x_count.json` has `florida.enabled` true, the page uses that X-reported Florida count instead and includes it in the US total.
+- `data/sightings.json` is a separate, hand-edited list of Cybercab sightings from public posts on X. `fetch.py` and `fetch_news.py` do not write it. `sightings` is an array. Each entry needs `id`, `date` (`YYYY-MM-DD`), `city`, `state`, `lat`, `lng` (city center only, never a street address), `source_url` (a public X post), and `author` (the X handle). `note` is optional. The list starts empty. The page adds a pin per city and links each one to its post. Do not add a row unless the post is real.
 
 ## Run locally
 ```bash

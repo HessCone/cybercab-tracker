@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=photos">
+<link rel="stylesheet" href="style.css?v=sightings">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23110e0a'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23e0b04a' stroke-width='1.6'/><circle cx='16' cy='16' r='5.5' fill='none' stroke='%23f6d98a' stroke-width='1.6'/><circle cx='16' cy='16' r='1.7' fill='%23f6d98a'/><path d='M16 16 L16 6 A10 10 0 0 1 24.6 10.6 Z' fill='%23e0b04a'/></svg>">
 </head>
 <body>
@@ -46,7 +46,7 @@
     </button>
   </div>
 </header>
-<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#photos">Photos</a><a href="#us-total">US total</a><a href="#miles">Miles</a><a href="#news">News</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
+<nav class="subnav" aria-label="Sections"><a href="#top">Overview</a><a href="#photos">Photos</a><a href="#sightings">Sightings</a><a href="#us-total">US total</a><a href="#miles">Miles</a><a href="#news">News</a><a href="#cities">Cities</a><a href="#texas">Texas roster</a><a href="#growth">Growth</a><a href="#grid">Every VIN</a><a href="#years">Model years</a><a href="#zones">Zones</a><a href="#changes">What changed</a><a href="#vehicles">Vehicle list</a><a href="#method">Method</a></nav>
 </div>
 
 <main id="top">
@@ -177,6 +177,29 @@
           <span>November 10, 2024. Photo by <a href="https://commons.wikimedia.org/wiki/User:Dllu" target="_blank" rel="noopener">Dllu</a>. <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Tesla_Cybercab_at_Santana_Row_interior_dllu.jpg" target="_blank" rel="noopener">Source</a>. Resized and saved as WebP.</span>
         </figcaption>
       </figure>
+    </div>
+  </section>
+
+  <section class="panel" id="sightings" aria-label="Cybercab sightings reported on X">
+    <div class="panel-head">
+      <div>
+        <h2>Cybercab Sightings</h2>
+        <p class="panel-sub">Spotted by people on X. City-level only. Each pin links to the original post.</p>
+      </div>
+      <p class="sight-count" id="sight-count">0 sightings in 0 cities</p>
+    </div>
+    <div class="sight-layout">
+      <div class="sight-map-wrap">
+        <div id="sightings-map" role="img" aria-label="Map of cities where people on X reported a Cybercab"></div>
+      </div>
+      <div class="sight-side">
+        <div id="sight-list"><p class="sight-empty">No sightings logged yet. Be the first!</p></div>
+        <div class="sight-cta">
+          <p class="sight-cta-kicker">Spotted one?</p>
+          <p>Post a photo on X, say the city, and tag <a href="https://x.com/HessCone" target="_blank" rel="noopener">@HessCone</a>.</p>
+          <a class="btn btn-primary" href="https://x.com/intent/post?text=Spotted%20a%20Cybercab%20in%20%5Bcity%5D%21%20%40HessCone" target="_blank" rel="noopener">Post on X</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -413,6 +436,10 @@
         <p>The pictures at the top and in <a href="#photos">Photographs</a> are real Tesla Cybercabs from Wikimedia Commons. The files in <code>images/</code> are those photos resized to 1,600 pixels wide and saved as WebP. Each caption names the photographer, links the Creative Commons license, and links the Commons file page. They are not a fleet count.</p>
       </div>
       <div>
+        <h3>Sightings</h3>
+        <p>The sightings map reads <a href="data/sightings.json">sightings.json</a>, a separate hand-edited file. It is not the Texas roster and the hourly script does not write it. Each pin is a city center from a public post on X, never an exact street. The list and the counter are only the rows in that file. An empty file shows no pins.</p>
+      </div>
+      <div>
         <h3>What this can't tell you</h3>
         <p>Registered is not the same as giving rides. The Texas roster has no locations, rides or plates, so the VIN grid is not a map of where those cars sit. "First listed" is when this tracker first saw a VIN, not when Tesla filed it. Counts before tracking began come from public @fsd_database posts on X and are marked as such.</p>
       </div>
@@ -432,6 +459,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=miles-live"></script>
+<script src="app.js?v=sightings"></script>
 </body>
 </html>

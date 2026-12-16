@@ -1060,6 +1060,167 @@
     }
   }
 
+  // ---------- sightings (separate file; does not touch the zone map) ----------
+  let sightingsMap = null, sightingsTiles = null, sightLayers = {};
+
+  function isoDay(value) {
+    const s = String(value || "");
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return "";
+    const [y, m, d] = s.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) return "";
+    return s;
+  }
+  function xPostUrl(raw) {
+    const href = safeHttp(raw);
+    if (!href) return "";
+    let u;
+    try { u = new URL(href); } catch (e) { return ""; }
+    if (u.protocol !== "https:") return "";
+    const host = u.hostname.replace(/^www\./, "");
+    if (host !== "x.com" && host !== "twitter.com" && host !== "mobile.twitter.com") return "";
+    if (!/\/status\/\d+/.test(u.pathname)) return "";
+    return u.href;
+  }
+  function xHandle(author) {
+    const h = String(author || "").trim().replace(/^@+/, "");
+    if (!h || h.length > 50 || /[\s<>]/.test(h)) return "";
+    return h;
+  }
+  function validSighting(s) {
+    if (!s || typeof s !== "object") return false;
+    if (!isoDay(s.date)) return false;
+    if (!String(s.city || "").trim() || !String(s.state || "").trim()) return false;
+    const lat = Number(s.lat), lng = Number(s.lng);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+    if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return false;
+    if (!xPostUrl(s.source_url) || !xHandle(s.author)) return false;
+    return true;
+  }
+  function sightingSummary(n, cities) {
+    return fmt(n) + (n === 1 ? " sighting in " : " sightings in ") + fmt(cities) + (cities === 1 ? " city" : " cities");
+  }
+  function setSightingsTiles() {
+    if (!sightingsMap || !window.L || sightingsTiles) return;
+    sightingsTiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 19,
+    }).addTo(sightingsMap);
+  }
+  function ensureSightingsMap() {
+    const el = $("sightings-map");
+    if (!el || !window.L) return null;
+    if (!sightingsMap) {
+      sightingsMap = L.map(el, {
+        scrollWheelZoom: true,
+        dragging: true,
+        touchZoom: true,
+        attributionControl: true,
+      });
+      setSightingsTiles();
+      sightingsMap.setView([39.5, -98.35], 4);
+      sightingsMap.on("dragstart", () => { if (!sightingsFraming) sightingsHoldFrame = false; });
+      sightingsMap.on("zoomstart", e => { if (!sightingsFraming && e && e.originalEvent) sightingsHoldFrame = false; });
+      if (window.IntersectionObserver) {
+        const watch = new IntersectionObserver(entries => {
+          if (entries.some(e => e.isIntersecting)) frameSightings();
+        }, { threshold: 0.15 });
+        watch.observe(el);
+      }
+      window.addEventListener("resize", () => frameSightings());
+    }
+    return sightingsMap;
+  }
+  let sightingsBounds = [], sightingsHoldFrame = true, sightingsFraming = false;
+  function frameSightings() {
+    const map = sightingsMap;
+    if (!map || !sightingsHoldFrame) return;
+    sightingsFraming = true;
+    map.invalidateSize({ animate: false });
+    const bounds = sightingsBounds;
+    if (!bounds.length) map.setView([39.5, -98.35], 4, { animate: false });
+    else if (bounds.length === 1) map.setView(bounds[0], 6, { animate: false });
+    else map.fitBounds(L.latLngBounds(bounds).pad(0.12), { padding: [28, 28], animate: false });
+    sightingsFraming = false;
+  }
+  function renderSightings(rows) {
+    const listEl = $("sight-list");
+    const countEl = $("sight-count");
+    const sorted = rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    const groups = new Map();
+    sorted.forEach(s => {
+      const key = String(s.city).trim().toLowerCase() + "|" + String(s.state).trim().toLowerCase();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(s);
+    });
+    if (countEl) countEl.textContent = sightingSummary(sorted.length, groups.size);
+    const map = ensureSightingsMap();
+    if (map) {
+      Object.values(sightLayers).forEach(layer => map.removeLayer(layer));
+      sightLayers = {};
+      const bounds = [];
+      groups.forEach((items, key) => {
+        const pin = items[0];
+        const lat = Number(pin.lat), lng = Number(pin.lng);
+        const n = items.length;
+        const icon = L.divIcon({
+          className: "sight-pin-wrap",
+          html: `<span class="sight-pin${n > 1 ? " many" : ""}">${n > 1 ? esc(String(n)) : ""}</span>`,
+          iconSize: n > 1 ? [30, 30] : [16, 16],
+          iconAnchor: n > 1 ? [15, 15] : [8, 8],
+          popupAnchor: [0, n > 1 ? -16 : -10],
+        });
+        const lines = items.map(s => {
+          const note = String(s.note || "").trim();
+          return `<li><b>${esc(prettyDay(s.date))}</b><span>@${esc(xHandle(s.author))}</span>${note ? `<span class="sight-note">${esc(note)}</span>` : ""}<a href="${esc(xPostUrl(s.source_url))}" target="_blank" rel="noopener">View post</a></li>`;
+        }).join("");
+        const marker = L.marker([lat, lng], { icon, keyboard: true, title: pin.city + ", " + pin.state })
+          .bindPopup(`<div class="sight-pop"><b>${esc(String(pin.city).trim())}, ${esc(String(pin.state).trim())}</b><ul>${lines}</ul></div>`, { maxWidth: 280 });
+        marker.addTo(map);
+        sightLayers[key] = marker;
+        bounds.push([lat, lng]);
+      });
+      sightingsBounds = bounds;
+      sightingsHoldFrame = true;
+      frameSightings();
+      setTimeout(frameSightings, 150);
+    }
+    if (!listEl) return;
+    if (!sorted.length) {
+      listEl.innerHTML = '<p class="sight-empty">No sightings logged yet. Be the first!</p>';
+      return;
+    }
+    const shown = sorted.slice(0, 8);
+    const more = sorted.length > shown.length ? `<p class="note">${fmt(shown.length)} newest shown. Every city is on the map.</p>` : "";
+    listEl.innerHTML = `<ul class="sight-list">${shown.map(s => {
+      const key = String(s.city).trim().toLowerCase() + "|" + String(s.state).trim().toLowerCase();
+      const note = String(s.note || "").trim();
+      return `<li><button type="button" class="sight-item" data-city="${esc(key)}"><b>${esc(prettyDay(s.date))}</b><span>${esc(String(s.city).trim())}, ${esc(String(s.state).trim())} · @${esc(xHandle(s.author))}</span>${note ? `<span class="sight-note">${esc(note)}</span>` : ""}</button></li>`;
+    }).join("")}</ul>${more}`;
+    listEl.querySelectorAll(".sight-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const layer = sightLayers[btn.dataset.city];
+        if (!layer || !sightingsMap) return;
+        const ll = layer.getLatLng();
+        sightingsMap.setView(ll, Math.max(sightingsMap.getZoom(), 6), { animate: !reduceMotion });
+        layer.openPopup();
+      });
+    });
+  }
+  async function loadSightings() {
+    try {
+      const data = await getJSON("sightings.json");
+      const rows = Array.isArray(data && data.sightings) ? data.sightings.filter(validSighting) : [];
+      renderSightings(rows);
+    } catch (err) {
+      console.error(err);
+      const countEl = $("sight-count");
+      const listEl = $("sight-list");
+      if (countEl) countEl.textContent = "Sightings unavailable";
+      if (listEl) listEl.innerHTML = '<p class="sight-empty">Sightings could not be loaded.</p>';
+    }
+  }
+
   load().catch(err => {
     console.error(err);
     $("live-label").textContent = "Data unavailable";
@@ -1068,6 +1229,7 @@
   loadZones();
   loadMiles();
   loadNews();
+  loadSightings();
   // refresh every 10 minutes if the tab stays open
   setTimeout(() => location.reload(), 10 * 60e3);
 })();
