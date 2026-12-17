@@ -1,7 +1,61 @@
 {
-  "updated_at": "2026-12-17T05:52:26Z",
+  "updated_at": "2026-12-17T13:05:03Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Driverless Tesla Cybercab Rolls Onto Packed Miami Beach Boardwalk - Cyclist Stops It By Putting His Bike On The Hood",
+      "source": "AutoSpies",
+      "date": "2026-12-17T12:42:19Z",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1FaGNCN1c0Q3k4VG5DS0w2TW9YSE4tTDZtdWxWQWM0QS1LREs5cDRmT3M2M0ZUMG45Qk51YmRYYkl1LWtNNUR3S0VDa09wZU41aERIT3pUQU0yVDczMXA1LTZiSHBnazU5blA4bXF3?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab Drives Onto Miami Beach Beachwalk, Police Ask for Geofence",
+      "source": "Electric Vehicles",
+      "date": "2026-12-17T11:59:00Z",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUHhXNjUycmRYbjJhZmJNMFktQjRqN1RNZkpFR1lxdkdVRnN0RUpvMlVCX1BmOFBVWF9sV01zTWh3b3ZFWTlRVURZd0VHU3hLRERrOC1SN3NkY1BqOExHck44QmJJQW82RDdQS2hvX194N0hmb2pudHhZd0NhQ19jVjFwaDdfdWxKZGw0c0FHeGkxMzczYVBjMFAwOGdFeHptcTRXWnpLSUhJMTBX?oc=5"
+    },
+    {
+      "title": "Cybercab on Beachwalk: 1 Cyclist, 0 Sensor Answers",
+      "source": "shattered.io",
+      "date": "2026-12-17T11:02:06Z",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObEpuWDVzZ21WeWZHdjd2SDc3WGZrby1PSEdhZnI1OTFjN2hYRDlMRUhHQmVaQkc3eFVOaVByQWN0T1NfTFRmQlg1U0tFVWlHWFlWaHFYX0xOWjBmdjlHRDBBRzNSZ1Q1Nms5My0tcFNlN3l5TE05ZXNOekJWM0pfWlIzYVBMdw?oc=5"
+    },
+    {
+      "title": "Cybercab Drives Onto Miami Beach Beachwalk: 0 Injuries",
+      "source": "shattered.io",
+      "date": "2026-12-17T10:17:01Z",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQXhXNkRXOGQ3bU1LLVpUcTFYN3BGX1RvMVI3aENZdGpxekRCUDlxN1ZKNGg4WXVZVktRblluLUhKQlJJY0NTUS0zbG5hQ3lxMkpFeW03d0FDNjh5a1prS3k2d1NQVG16SlNiWE5CZTlUU2E4OGszSW9Kb2ZxekhZNGE0bmdmNVlYYVNWUTB2Q3ZwbjJqZDBZ?oc=5"
+    },
+    {
+      "title": "We Tested Tesla\u2019s Cybercab in Austin and Came Away Mostly Pleased",
+      "source": "Le Guide de l'auto",
+      "date": "2026-12-17T10:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNbW1nVXVmSkNQdHVaNTY2VDhWLW1GYm9xa1RRbDl0VUtSVzlzWUdhMzI3eURnVHRWeWMzeXY1MkJUOENHaVJ5eHJWMHhBNWY3OC1sN0U0X05tYmtKQ3RiMzZCeWhBc2NTOTNrNjRyOHlRVmN5cmxqSllBZC1kYU4yMnNnN0FVaFo4cHpid001eFdVUUtSUWJ2d2hnWEJKUGZmZEMtYzlpOHFtdzBWTVY3UA?oc=5"
+    },
+    {
+      "title": "Tesla robotaxi ends up on Miami Beach promenade",
+      "source": "Yahoo",
+      "date": "2026-12-17T09:48:39Z",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSVBXMGpSdnNiY3RMR0VoLU16S1h6bWE1RnNVSGpGWDVUY1Y4dU5kNFlzS25sTWJrSHZwNmk3OUlXVkdIQlN4Nm84ZjBpU1Z3TE4zNGx3TkREZHloZkRtYTJ6OUxvQkU2dkJYTDVoWmcxdGcyb1F4ZVRyY0JkQnpFdGFmV1FWTnREcGhrS1Jn?oc=5"
+    },
+    {
+      "title": "Watch A Tesla Cybercab Drive Down A Busy Miami Beach Walkway Until A Cyclist Steps In",
+      "source": "HotCars",
+      "date": "2026-12-17T09:41:18Z",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9pVjc2QXBCeW05M21MSmk2OGZST05XQmowSzFrOEZ2djRnMXNoY2pkVkg1aVVIN3hvMHVqX2IzdXpyMUlYamhrN1pkXzhwdTFIOUJzSFJGVDVuVDBtQ0N6bTZnQzVqY3hsN0Ew?oc=5"
+    },
+    {
+      "title": "Tesla opens a private Robotaxi/Cybercab charging station in Austin, Texas, get the fleet growth numbers",
+      "source": "Tesla Oracle",
+      "date": "2026-12-17T08:33:07Z",
+      "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNMVhweURRWVBrcVJ4aDFVZy1xdXp3WHM0TmxzVTE5UWo1Z0xERnBBVzFxU0diQnVCME1mZmdxcjQ3ZXI1MWNnWlFvcUk1YkNNNklDVGRyUmYxWDFKNTltaTM3MGVqaUoxRVZBZmlyS0Y2di1Qb3lDa1ppWmVmQWptWHpqLUxPdmdLekgxc3JsckM4bjB2eEwyRFJoMzl0aTQ2SkN3cXBXdnZpUHBMdndNaUptQnRJTGEzMnRaOUVaUnZkcWhNYnJPYW1tcWwzWHMyQ1JEU0VhZ0M?oc=5"
+    },
+    {
+      "title": "What is it like to ride in Tesla\u2019s new Cybercab?",
+      "source": "NewsNation",
+      "date": "2026-12-17T07:54:41Z",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQb0JFTzhNZ3BqcXBTV25vYzNpaEN0VXVzZWR6RTVmNEVvZXAzS0FUazhZb2VYdUNyYjZPRUVhSklRMkh3Rk8yNkpqelhWLThlYkh6aVpIajJKdzJnNzh3Z1Zla3FnSE5pLWRxazJGaVk3UFl1UFRmRlNMZC1oNjBBYjhobDJRZ3dNelNGc0x0QjhGZ25PZm1KbUFkelA5TS1vWEw2atIBqgFBVV95cUxOUm9vaHJSQVJmZVBzbmQ4SlAwVFc5cFpfcERpSjB6X2J5UTF3ejl6X3lWc21DOW9DNFZfQjBDb2RQcWk5VXVmN1NKVnpmUmRJUWJXWG9uYVBqTjI3emNjTDZUMWU5N2NlVG5acmF2MTcxdUxfeThhUElkdkRRd1gxNGd6SDRuMUxlb1JNeU95YVFJQkFsWXFnYkVrblJ5bElROHVIMzByRjVfdw?oc=5"
+    },
     {
       "title": "Musk: Tesla to Make FSD Trials Start on the Latest Version",
       "source": "Not a Tesla App",
@@ -15,19 +69,13 @@
       "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQV1dqYTRLYXV0NjBEV0FZdHlncmRUYUljR3NzdEdmUDlqOGNXVkFUNnhOa1lYYUFySE1vUFVvYkpBc0M1R0JYU0hjby1jYUNQUEJzMGFqMEJodGNQREV4RmVHU3d0TUw2UHBmY3JOdks1RnVmcndmLVp0ekhxeXlFMjgwRlV6WUNFV09HWVNOU25zdE9Va1BNQg?oc=5"
     },
     {
-      "title": "Let\u2019s get married on BART, and honeymoon in a Cybercab",
-      "source": "New York Post",
-      "date": "2026-12-17T01:43:00Z",
-      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNbnAyT2ZRYmZuZjJKTW9ldWVlSXJ4UUpjWWpkWHNfNzJsckpyVXV4TE5ZVzhTRjBMT2F4aUdrS3BjX2p3TEdtRWpMN0p1MVdkZS1saUhKZElJUWJwbDFDajJCZVAydjZWUk1PYzRENFhIcVU4Q2dhZTdJOW9fbnAxOXc3bnZka3BRazJCU21ObzNrUHMwM2c?oc=5"
-    },
-    {
       "title": "Tesla reportedly pauses Round Rock robotaxis after a Cybercab crash",
       "source": "MLQ.ai",
       "date": "2026-12-17T00:56:07Z",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQb1R5c1JPajdXSTFGSDl2RGptblh4QjlSSHJ6X01pNndjMmN1WVdLWXZJMWJ1STA3czk1SFA0US1aQXB5MGxNYlpDbjVYR2FIc1AxenJSTHA5dWFvdUZEelpkVUhfcEJheVNsaHVOSHQxSUtMcmJMUXQwdkM0djVjRDNRMWpfSzc3WUQxaWlsNThpUQ?oc=5"
     },
     {
-      "title": "Tesla suspends Robotaxi in Round Rock after Cybercab crash",
+      "title": "Tesla suspends Robotaxi service in Texas suburbs after Cybercab hits guardrail",
       "source": "EVs & Beyond",
       "date": "2026-12-16T23:44:20Z",
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOeWZ1TWhIRkFud2dCanRBSXVzLXlMODAzbmZmLUZKM3hTbEZma2pFRGVDVFNKRG9ha3VWT1dXZm4ySmJueUVOcGM4LVRUVzVPVUNYNkI3eE5RQVlsallyYUFtYlBGN2FXeDkwWG1QMzRGdURNNEc5SU5PY19qU0I0QmYxWC13MklXQ3ZvRXJoYjZ5UQ?oc=5"
@@ -39,58 +87,10 @@
       "link": "https://electrek.co/2026/12/16/tesla-suspends-robotaxi-in-round-rock-tx-after-crash-just-2-weeks-into-service/"
     },
     {
-      "title": "What is it like to ride in Tesla's new Cybercab?",
-      "source": "NewsNation",
-      "date": "2026-12-16T22:35:36Z",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPRDB0LXFPSXM3dFZweE5aTzNnd3BmcmFYWk1lSVBrX2NfZE0xMHFYVFROUmd5RlAwdkt3V2txM2xSZkFxSjR6Vi1lLVlPOWlnOHJ3dE84S2MwQkk2LUdvNjM4bGEybWFDYTNvQ3pDb09xYldPM25LM1RHdndSME5aQVBIcFVTV05tbS04b1E3UW9HWWV4emJCbTRXX3RHWWlIRWdtY1lpTnBOejNs?oc=5"
-    },
-    {
-      "title": "What is it like to ride in Tesla's new Cybercab? | NewsNation Live",
-      "source": "Yahoo",
-      "date": "2026-12-16T22:35:36Z",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdmhIa0xyTU84TVJzdml2LVVlRlhOejZCNFpWSGpRX3FSSGdvbHZIWjlGUUMwLTFlTU50UGFnUHFOSXdsWnBFakRWMXBhNF9kQ2lnRHhBX2w1SmlOTlQwSFM5aTN5MnNkWEZlTzVTbkFidkRWZVpVLWtBQ1FjTC1xaHc1VFg0WFN5SkV5Y19R?oc=5"
-    },
-    {
       "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
       "source": "TechCrunch",
       "date": "2026-12-16T22:30:49Z",
       "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVnUzdEVoaW1GbGJGVzdyZnd3emJXNTNWYURWZXZGTlAybDZNenBUSW1IRy1BZEp3TVhtaG16WlFlYTRSaVI4S0J2RmF3NWlvaEhSTWVnTmpTd1ZENnhaekU5b0E4aTFfLWtnenhRdkUxVHY3NDFXcjNmM3o2ZWFuYnhJWElPOUVGdEpseEd0VFhFSVRiZWR1WUNoSjFFN1ZjVUF2VExHQ3dKZw?oc=5"
-    },
-    {
-      "title": "Musk Admits \u201cTraffic Will Get Much Worse With Autonomous Vehicles.\u201d Tesla\u2019s Robotaxi Collects on Every Extra Mile",
-      "source": "Yahoo Finance",
-      "date": "2026-12-16T21:58:33Z",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOajRvemc3Q09UZERjS216VkkxSlBpNHN0eW54NENEM2x5SVpfM0J3STB0NjhNVEJxekppMW52Zk55ME4tRURjcnh2ZHRxUkZlZXpMaGxMWEJkX0xXMkh0V3FrMF9peVR4TlNSRjJmMXJ6RVpYQnVFbW5UM0NGZ3hQNlM0QnNGeFRaWFlXZXBVVWY3d2F3bWdIYTlqSQ?oc=5"
-    },
-    {
-      "title": "A Tesla Cybercab veered off the road and onto the Beachwalk in Miami Beach on Wednesday morning. Miami Beach police said no one was injured in the incident, which happened around 10 a.m. near Ocean Drive and 13th Street. Tom Tarasovic was riding his bicycle when he encountered the vehicle. \u201cPanic, it was sheer panic,\u201d Tarasovic told NBC6. \u201cThere was nowhere to go. You\u2019re hoping it didn\u2019t hit you,\u201d he said. #cybercab #tesla #miamibeach #bike",
-      "source": "Facebook",
-      "date": "2026-12-16T21:45:09Z",
-      "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNVXRYTWlBdjlXem52TXJzVHFnWVUtbWRfN0U0Z2t5ZmgzTDN2ZHc2NUJIZUs5dmE3Qy1iWG1hVzJrRThpYkpDMGFfNFFielRUNTZ6bXFsME52U0RkQklIeUszYndSNmJyMG5hT0hLX0lhWDZ2RXZHWDVKd195MFptSDFQTW5lR0RvWjUwUDA4bG1SdVZfM0dtNjAwQUZTOHNZZEFyRVI0UEJWYXRLbnpkaGU0YmFyVGcwRVJYcGFuZl9JUXRIM3hxZ2JKc205a0JCdVVoM3M2ZktWS0lPel9ldw?oc=5"
-    },
-    {
-      "title": "Tesla Cybercabs With Texas Plates Spotted In Santa Monica",
-      "source": "Canyon News",
-      "date": "2026-12-16T21:35:51Z",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdUdaUHlmVDZiX1lNT2hnNk9LTzdiQ0dPZ3RhV2VPT1hQQk5OcWFfZlduZHBadnVYM1NmVWxCTFl1Q29BY09FVjZYbGJDLV9HOUxmMmJnUFBnNnU4ZlFDQXVLaVFWSXRSQlA0ejNVUGk2Q0U4ZF9yQl9LbnoxaHQ3c0hXaEVTeVRaNVdmRUpNQQ?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab causes scare after going off course",
-      "source": "NBC 6 South Florida",
-      "date": "2026-12-16T21:19:41Z",
-      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPNDk2ZWRFY3ZVQWQxNnJXdVgwbTFxUDZnbVFsV2kwLTc2NzM5Y1FQSFFXajlOVElVUWx2N05wZTJrYkt6eGFIdFJhSmtvQUJaWXFQaUZkeG1KRS1JSmNsTFgwNHpQd3k5Y2JVaVBZQUhqM2pDNnJjLTdTemdqWmFsSnR1WTBLajZjZFB5Z0J0anp3MWUtUzhWMVdUeTI1SXhRMU9F0gGrAUFVX3lxTE81czU0V3h4SE1Tc0VGZ0NIOTlGTTU0V3JJMmtTd0l6TGNUcVp1SWZvSU9RWi1icTNzeU1uemJjNElCX1Z0QUJpYWkwLUZMNGRDWHJteXdEczVhSXotWmlOSFVwczdCeHh0ZmJ0cDA5WkVvbE5vMkxkQTczanRRVFBHT2ZzOUpNUWlaLVFUcHdHVThvalZaLU1NZzl1ZFV6UkFsaEtlYVNhSWZ5Zw?oc=5"
-    },
-    {
-      "title": "Caught on video: Tesla Cybercab drives onto Miami Beach Beachwalk",
-      "source": "NBC 6 South Florida",
-      "date": "2026-12-16T21:01:25Z",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWUV4aWt6NDVIQW9fVlNkUXFkVFFmOExwRFdQRl85M015aFhZdmFjV2RPNGgtRTlxdHZJS2dJelR1cHJ5NmhUdF8wdHNPblhQS2MwR2NnYkJBTGQ0RkFSMUF6aFQ0LVFSc3lEY0pteEt2V3VONXhWZFNBLWhZVkNac0RDWV9PZFZjaXlyZGJQX3XSAZgBQVVfeXFMTVNmT0NTSHg2OHVsU3lkeXRtM2lpUHBYQVJDN1dRWXR5ZHJtTDBsQW1kVmx1UFhQeVg4SXptdkk3VW1GRE5VVlJGX0pCQVJLV0k4MnpIcHdvZHNMeVJsalF1OEhIRWlRTTE5aUprNmtHVEtnNDNWVUpFYkd4c3hZcnZPZTE4VXNBdU9pVzFzN0FNRXFxM2dOc2k?oc=5"
-    },
-    {
-      "title": "Tesla files $2.84M permit for Orlando robotaxi hub",
-      "source": "The Business Journals",
-      "date": "2026-12-16T20:21:00Z",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaEVhRmlFS0xoRnRsWndxRTI1U3hpWVhkeV9seGcya2RZTVQzQUJmNkU3dVFYNEhhV0tPRWh5T2xudFpBbU9sbnRjWUZaU0Zja2QwYkJSYkhLTDZmZk1EbngzRG9JUl9uYUMycmhEYUx5MHBKaUFsNVE4QjhpajYzS2lWMWRnTWxlY2hLNTQxYllzcHA2dFJpWXhYY3RTQVBJNzZTTHJWZ3E?oc=5"
     }
   ]
 }
