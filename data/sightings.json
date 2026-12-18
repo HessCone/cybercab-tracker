@@ -3,6 +3,72 @@
   "updated": "2026-12-18",
   "sightings": [
     {
+      "id": "x-2134025591623995411",
+      "date": "2026-12-18",
+      "city": "Katy",
+      "state": "TX",
+      "lat": 29.786,
+      "lng": -95.824,
+      "source_url": "https://x.com/Novosilicon/status/2134025591623995411",
+      "author": "@Novosilicon",
+      "note": "Saw a Cybercab in Katy"
+    },
+    {
+      "id": "x-2133998144509898808",
+      "date": "2026-12-18",
+      "city": "Pasadena",
+      "state": "CA",
+      "lat": 34.148,
+      "lng": -118.144,
+      "source_url": "https://x.com/oaxa/status/2133998144509898808",
+      "author": "@oaxa",
+      "note": "Posted a Cybercab sighting in Pasadena, California"
+    },
+    {
+      "id": "x-2133981804440993960",
+      "date": "2026-12-18",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.17,
+      "lng": -115.14,
+      "source_url": "https://x.com/sincitytesla/status/2133981804440993960",
+      "author": "@sincitytesla",
+      "note": "Spotted a Cybercab leaving the highway in Las Vegas"
+    },
+    {
+      "id": "x-2133960580700770410",
+      "date": "2026-12-18",
+      "city": "Tempe",
+      "state": "AZ",
+      "lat": 33.426,
+      "lng": -111.94,
+      "source_url": "https://x.com/PhoenixFSD/status/2133960580700770410",
+      "author": "@PhoenixFSD",
+      "note": "Finally saw a Cybercab in Tempe"
+    },
+    {
+      "id": "x-2133956899611787437",
+      "date": "2026-12-18",
+      "city": "Orlando",
+      "state": "FL",
+      "lat": 28.538,
+      "lng": -81.379,
+      "source_url": "https://x.com/Joedefendre/status/2133956899611787437",
+      "author": "@Joedefendre",
+      "note": "Spotted a Cybercab test vehicle in downtown Orlando"
+    },
+    {
+      "id": "x-2133954122340778215",
+      "date": "2026-12-18",
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.448,
+      "lng": -112.074,
+      "source_url": "https://x.com/cosmin_tocaciu/status/2133954122340778215",
+      "author": "@cosmin_tocaciu",
+      "note": "Has seen a few Cybercabs with drivers in Phoenix"
+    },
+    {
       "id": "x-2133916577863286785",
       "date": "2026-12-18",
       "city": "Miami",
