@@ -3,6 +3,72 @@
   "updated": "2026-12-17",
   "sightings": [
     {
+      "id": "x-2133753631513907590",
+      "date": "2026-12-17",
+      "city": "Stafford",
+      "state": "TX",
+      "lat": 29.624,
+      "lng": -95.563,
+      "source_url": "https://x.com/industeq/status/2133753631513907590",
+      "author": "@industeq",
+      "note": "Spotted a golden Cybercab near their office in Stafford"
+    },
+    {
+      "id": "x-2133724827093696795",
+      "date": "2026-12-17",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/danpass/status/2133724827093696795",
+      "author": "@danpass",
+      "note": "Took two Cybercab trips in Miami"
+    },
+    {
+      "id": "x-2133721601711477139",
+      "date": "2026-12-17",
+      "city": "Miami Beach",
+      "state": "FL",
+      "lat": 25.791,
+      "lng": -80.13,
+      "source_url": "https://x.com/nicoleparkerusa/status/2133721601711477139",
+      "author": "@nicoleparkerusa",
+      "note": "First Cybercab experience in Miami Beach"
+    },
+    {
+      "id": "x-2133697490595840155",
+      "date": "2026-12-17",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/0xtechnexus/status/2133697490595840155",
+      "author": "@0xtechnexus",
+      "note": "Saw a Cybercab with a manufacturer plate in NYC"
+    },
+    {
+      "id": "x-2133616085064929306",
+      "date": "2026-12-17",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/javonevansx/status/2133616085064929306",
+      "author": "@javonevansx",
+      "note": "Rode a Cybercab in Austin"
+    },
+    {
+      "id": "x-2133579104381210891",
+      "date": "2026-12-17",
+      "city": "The Woodlands",
+      "state": "TX",
+      "lat": 30.166,
+      "lng": -95.461,
+      "source_url": "https://x.com/mattbrianmiller/status/2133579104381210891",
+      "author": "@mattbrianmiller",
+      "note": "Has been seeing Cybercabs testing in The Woodlands"
+    },
+    {
       "id": "x-2133660235114205464",
       "date": "2026-12-17",
       "city": "Austin",
