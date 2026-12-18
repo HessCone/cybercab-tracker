@@ -1,7 +1,40 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "sightings": [
+    {
+      "id": "x-2133916577863286785",
+      "date": "2026-12-18",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/Lamoosooki/status/2133916577863286785",
+      "author": "@Lamoosooki",
+      "note": "Took a Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2133812816314253695",
+      "date": "2026-12-18",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/MusesandNotes/status/2133812816314253695",
+      "author": "@MusesandNotes",
+      "note": "First nighttime Cybercab ride in Austin"
+    },
+    {
+      "id": "x-2133798973811097979",
+      "date": "2026-12-17",
+      "city": "Chicago",
+      "state": "IL",
+      "lat": 41.85,
+      "lng": -87.65,
+      "source_url": "https://x.com/tnertz/status/2133798973811097979",
+      "author": "@tnertz",
+      "note": "Spotted a Cybercab driving in Chicago"
+    },
     {
       "id": "x-2133753631513907590",
       "date": "2026-12-17",
