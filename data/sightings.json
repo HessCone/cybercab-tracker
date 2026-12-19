@@ -1,7 +1,73 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "sightings": [
+    {
+      "id": "x-2134292632176111733",
+      "date": "2026-12-19",
+      "city": "Stafford",
+      "state": "TX",
+      "lat": 29.624,
+      "lng": -95.563,
+      "source_url": "https://x.com/Chndlerx/status/2134292632176111733",
+      "author": "@Chndlerx",
+      "note": "Spotted a Cybercab in the Stafford area"
+    },
+    {
+      "id": "x-2134245611587485873",
+      "date": "2026-12-19",
+      "city": "Miami Beach",
+      "state": "FL",
+      "lat": 25.791,
+      "lng": -80.13,
+      "source_url": "https://x.com/nice_nick29974/status/2134245611587485873",
+      "author": "@nice_nick29974",
+      "note": "Took a first Cybercab ride to South Beach"
+    },
+    {
+      "id": "x-2134192759443538178",
+      "date": "2026-12-19",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/sebastien_vaval/status/2134192759443538178",
+      "author": "@sebastien_vaval",
+      "note": "Used Cybercab rides all week in Miami"
+    },
+    {
+      "id": "x-2134163561995968551",
+      "date": "2026-12-18",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.17,
+      "lng": -115.14,
+      "source_url": "https://x.com/SenLV/status/2134163561995968551",
+      "author": "@SenLV",
+      "note": "Spotted a Cybercab testing in Las Vegas"
+    },
+    {
+      "id": "x-2134150013966279076",
+      "date": "2026-12-18",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/lawsoncrusade/status/2134150013966279076",
+      "author": "@lawsoncrusade",
+      "note": "Saw a driven Cybercab on a Manhattan highway"
+    },
+    {
+      "id": "x-2134141625706381439",
+      "date": "2026-12-18",
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.448,
+      "lng": -112.074,
+      "source_url": "https://x.com/bacharyzrown/status/2134141625706381439",
+      "author": "@bacharyzrown",
+      "note": "Saw a Cybercab on the highway in Phoenix"
+    },
     {
       "id": "x-2134117750339690890",
       "date": "2026-12-18",
