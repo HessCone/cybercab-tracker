@@ -3,6 +3,105 @@
   "updated": "2026-12-18",
   "sightings": [
     {
+      "id": "x-2134117750339690890",
+      "date": "2026-12-18",
+      "city": "Detroit",
+      "state": "MI",
+      "lat": 42.332,
+      "lng": -83.046,
+      "source_url": "https://x.com/C_ClockRepair/status/2134117750339690890",
+      "author": "@C_ClockRepair",
+      "note": "Spotted a Cybercab on the highway in Detroit"
+    },
+    {
+      "id": "x-2134115660229751099",
+      "date": "2026-12-18",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.777,
+      "lng": -96.797,
+      "source_url": "https://x.com/CryToYoMomma/status/2134115660229751099",
+      "author": "@CryToYoMomma",
+      "note": "Took a first Cybercab ride in Dallas"
+    },
+    {
+      "id": "x-2134110708769984641",
+      "date": "2026-12-18",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/rickster902/status/2134110708769984641",
+      "author": "@rickster902",
+      "note": "Spotted two Cybercabs in New York"
+    },
+    {
+      "id": "x-2134099440348852578",
+      "date": "2026-12-18",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/jarmstrong58/status/2134099440348852578",
+      "author": "@jarmstrong58",
+      "note": "Saw a Cybercab in Manhattan"
+    },
+    {
+      "id": "x-2134074412983046499",
+      "date": "2026-12-18",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/ChudTheCoder/status/2134074412983046499",
+      "author": "@ChudTheCoder",
+      "note": "Saw Cybercabs with drivers on the highway in Austin"
+    },
+    {
+      "id": "x-2134067114000671208",
+      "date": "2026-12-18",
+      "city": "Chandler",
+      "state": "AZ",
+      "lat": 33.3,
+      "lng": -111.833,
+      "source_url": "https://x.com/bernmeister/status/2134067114000671208",
+      "author": "@bernmeister",
+      "note": "Saw a Cybercab in Chandler about four weeks ago"
+    },
+    {
+      "id": "x-2134053438212472856",
+      "date": "2026-12-18",
+      "city": "Santa Ana",
+      "state": "CA",
+      "lat": 33.741,
+      "lng": -117.881,
+      "source_url": "https://x.com/TheOnly_T_Man/status/2134053438212472856",
+      "author": "@TheOnly_T_Man",
+      "note": "Saw a Cybercab being tested in Santa Ana"
+    },
+    {
+      "id": "x-2134046179000451473",
+      "date": "2026-12-18",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.17,
+      "lng": -115.14,
+      "source_url": "https://x.com/TheZacher/status/2134046179000451473",
+      "author": "@TheZacher",
+      "note": "Spotted another Cybercab in Las Vegas"
+    },
+    {
+      "id": "x-2134007675419865274",
+      "date": "2026-12-18",
+      "city": "Baltimore",
+      "state": "MD",
+      "lat": 39.289,
+      "lng": -76.615,
+      "source_url": "https://x.com/devinfowlkes__/status/2134007675419865274",
+      "author": "@devinfowlkes__",
+      "note": "Saw four Cybercabs in Baltimore"
+    },
+    {
       "id": "x-2134025591623995411",
       "date": "2026-12-18",
       "city": "Katy",
