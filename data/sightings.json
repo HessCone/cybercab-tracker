@@ -3,6 +3,61 @@
   "updated": "2026-12-19",
   "sightings": [
     {
+      "id": "x-2134394512378142857",
+      "date": "2026-12-19",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/unlimited_ls/status/2134394512378142857",
+      "author": "@unlimited_ls",
+      "note": "Took a first Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2134394101814665580",
+      "date": "2026-12-19",
+      "city": "Tampa",
+      "state": "FL",
+      "lat": 27.948,
+      "lng": -82.459,
+      "source_url": "https://x.com/StarsStripesbok/status/2134394101814665580",
+      "author": "@StarsStripesbok",
+      "note": "Saw a first Cybercab while driving around Tampa"
+    },
+    {
+      "id": "x-2134356698819142105",
+      "date": "2026-12-19",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/BOCOjetSales/status/2134356698819142105",
+      "author": "@BOCOjetSales",
+      "note": "Took several Cybercab rides in Austin this week"
+    },
+    {
+      "id": "x-2134352360604606612",
+      "date": "2026-12-19",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/OhioTesla216/status/2134352360604606612",
+      "author": "@OhioTesla216",
+      "note": "Took a first Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2134325240729567704",
+      "date": "2026-12-19",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/kurtyaz1/status/2134325240729567704",
+      "author": "@kurtyaz1",
+      "note": "Took a Cybercab ride in Austin"
+    },
+    {
       "id": "x-2134292632176111733",
       "date": "2026-12-19",
       "city": "Stafford",
