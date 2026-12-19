@@ -1,15 +1,709 @@
 {
- "checked_at": "2026-12-18T22:29:45Z",
+ "checked_at": "2026-12-19T01:34:15Z",
  "source": "https://txmccs.txdmv.gov/api/TruckStop/companies/81edcff1-8a6e-4ed0-be1f-60668515e223/automated-motor-vehicles",
- "api_total": 2347,
+ "api_total": 2446,
  "counts": {
-  "cybercab": 1613,
+  "cybercab": 1712,
   "modely": 734,
   "other": 0,
-  "total": 2347
+  "total": 2446
  },
- "added_this_run": [],
+ "added_this_run": [
+  "5YJAJEEUXVA006212",
+  "5YJAJEEUXVA006159",
+  "5YJAJEEUXVA006131",
+  "5YJAJEEUXVA006128",
+  "5YJAJEEUXVA006114",
+  "5YJAJEEUXVA006100",
+  "5YJAJEEUXVA006016",
+  "5YJAJEEUXVA005996",
+  "5YJAJEEUXVA005982",
+  "5YJAJEEUXVA005951",
+  "5YJAJEEUXVA005920",
+  "5YJAJEEUXVA005853",
+  "5YJAJEEUXVA005819",
+  "5YJAJEEUXVA005786",
+  "5YJAJEEU9VA006265",
+  "5YJAJEEU9VA006234",
+  "5YJAJEEU9VA006220",
+  "5YJAJEEU9VA006217",
+  "5YJAJEEU9VA006203",
+  "5YJAJEEU9VA006198",
+  "5YJAJEEU9VA006170",
+  "5YJAJEEU9VA006167",
+  "5YJAJEEU9VA006153",
+  "5YJAJEEU9VA006122",
+  "5YJAJEEU9VA006086",
+  "5YJAJEEU9VA006069",
+  "5YJAJEEU9VA006041",
+  "5YJAJEEU9VA006024",
+  "5YJAJEEU9VA005973",
+  "5YJAJEEU9VA005925",
+  "5YJAJEEU9VA005892",
+  "5YJAJEEU9VA005844",
+  "5YJAJEEU9VA005830",
+  "5YJAJEEU9VA005777",
+  "5YJAJEEU8VA006242",
+  "5YJAJEEU8VA006239",
+  "5YJAJEEU8VA006175",
+  "5YJAJEEU8VA006080",
+  "5YJAJEEU8VA006032",
+  "5YJAJEEU8VA006029",
+  "5YJAJEEU8VA005978",
+  "5YJAJEEU8VA005902",
+  "5YJAJEEU8VA005883",
+  "5YJAJEEU8VA005849",
+  "5YJAJEEU8VA005804",
+  "5YJAJEEU7VA006247",
+  "5YJAJEEU7VA006233",
+  "5YJAJEEU7VA006216",
+  "5YJAJEEU7VA006197",
+  "5YJAJEEU7VA006135",
+  "5YJAJEEU7VA006118",
+  "5YJAJEEU7VA006099",
+  "5YJAJEEU7VA006068",
+  "5YJAJEEU7VA006040",
+  "5YJAJEEU7VA005907",
+  "5YJAJEEU7VA005860",
+  "5YJAJEEU7VA005857",
+  "5YJAJEEU6VA006272",
+  "5YJAJEEU6VA006269",
+  "5YJAJEEU6VA006255",
+  "5YJAJEEU6VA006241",
+  "5YJAJEEU6VA006238",
+  "5YJAJEEU6VA006191",
+  "5YJAJEEU6VA006174",
+  "5YJAJEEU6VA006093",
+  "5YJAJEEU6VA006059",
+  "5YJAJEEU6VA006028",
+  "5YJAJEEU6VA005980",
+  "5YJAJEEU6VA005963",
+  "5YJAJEEU6VA005932",
+  "5YJAJEEU6VA005929",
+  "5YJAJEEU6VA005915",
+  "5YJAJEEU6VA005865",
+  "5YJAJEEU6VA005851",
+  "5YJAJEEU6VA005834",
+  "5YJAJEEU6VA005798",
+  "5YJAJEEU6VA005767",
+  "5YJAJEEU5VA006263",
+  "5YJAJEEU5VA006151",
+  "5YJAJEEU5VA006117",
+  "5YJAJEEU5VA006084",
+  "5YJAJEEU5VA006067",
+  "5YJAJEEU5VA006053",
+  "5YJAJEEU5VA005985",
+  "5YJAJEEU5VA005808",
+  "5YJAJEEU5VA005792",
+  "5YJAJEEU4VA006237",
+  "5YJAJEEU4VA006223",
+  "5YJAJEEU4VA006187",
+  "5YJAJEEU4VA006156",
+  "5YJAJEEU4VA006092",
+  "5YJAJEEU4VA006027",
+  "5YJAJEEU4VA005931",
+  "5YJAJEEU4VA005928",
+  "5YJAJEEU4VA005864",
+  "5YJAJEEU3VA006214",
+  "5YJAJEEU3VA006195",
+  "5YJAJEEU3VA006178",
+  "5YJAJEEU3VA006164"
+ ],
  "vehicles": [
+  {
+   "vin": "5YJAJEEUXVA006212",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006159",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006131",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006128",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006114",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006100",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA006016",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005996",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005982",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005951",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005920",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005853",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005819",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEUXVA005786",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006265",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006234",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006220",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006217",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006203",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006198",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006170",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006167",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006153",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006122",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006086",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006069",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006041",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA006024",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005973",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005925",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005892",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005844",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005830",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU9VA005777",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006242",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006239",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006175",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006080",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006032",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA006029",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA005978",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA005902",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA005883",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA005849",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU8VA005804",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006247",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006233",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006216",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006197",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006135",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006118",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006099",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006068",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA006040",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA005907",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA005860",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU7VA005857",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006272",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006269",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006255",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006241",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006238",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006191",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006174",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006093",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006059",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA006028",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005980",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005963",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005932",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005929",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005915",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005865",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005851",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005834",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005798",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU6VA005767",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006263",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006151",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006117",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006084",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006067",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA006053",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA005985",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA005808",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU5VA005792",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006237",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006223",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006187",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006156",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006092",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA006027",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA005931",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA005928",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU4VA005864",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU3VA006214",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU3VA006195",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU3VA006178",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
+  {
+   "vin": "5YJAJEEU3VA006164",
+   "type": "cybercab",
+   "first_seen": "2026-12-19T01:34:15Z",
+   "initial": false
+  },
   {
    "vin": "5YJAJEEU3VA006147",
    "type": "cybercab",
