@@ -1,18 +1,24 @@
 {
-  "updated_at": "2026-12-19T17:05:16Z",
+  "updated_at": "2026-12-19T21:18:53Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "A Pickup Hit Tesla\u2019s Steering-Wheel-Free Cybercab 3 Days Into Miami Service. Musk Called the Coverage \u2018Fake News\u2019",
+      "source": "Yahoo",
+      "date": "2026-12-19T20:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNcDN1dHdjQ2c4Uk9PeHgyUE5oOGJ0b0tDLVRYN2dMeGRQT3c5M2RiSkxkRElNVkVJb3JzdnZwM29PZXQ2MjV0blAwYUxMWFpQMWZyZWx4MVVZaDBRbjVQeXBOdU82WTV4ZWNYMGR2ZlBlS3lUTjJtTnByaWNIeTJJUndBUmhKQ216WlhRRW13?oc=5"
+    },
+    {
+      "title": "Tesla Robotaxi Trademark Filed in Switzerland: 22893/2026",
+      "source": "shattered.io",
+      "date": "2026-12-19T17:43:23Z",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNUHAzUlpzRUdpNDVyM3Z1bjYxZ2NOa2lTRWluTXVVOGdULUxPNzAxTWdCbldJSnVsWC1TSEljaGEzSWR3NUFzQk1nTEZoRWZaazNpZmdrM3NWTDZFS2tLVU1VTE93aDFwSnBySUhvSjhBblU2N1RuZTMtcmxnN1daVWw2Qjc3VE50SnkzRU8tZzhwdw?oc=5"
+    },
     {
       "title": "Tesla Engineer Hints FSD V15 for Model S/X Coming Before Christmas",
       "source": "Not a Tesla App",
       "date": "2026-12-19T16:22:00Z",
       "link": "https://www.notateslaapp.com/news/5221/tesla-engineer-hints-fsd-v15-for-model-sx-coming-before-christmas"
-    },
-    {
-      "title": "Tesla Files Trademark Application for Robotaxi Service in Switzerland",
-      "source": "Drive Tesla Canada",
-      "date": "2026-12-19T16:15:00Z",
-      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5FVTBTRlFsVlh6aXRUUjZ3bXUxeVBEV3pGanVzT0lfbXhnQkhCN29MeTVrVzFyeFFHWXFkNkdPdFYzRVhtYm5kdG9FT0RPRVFYazZ0Q2dlaXYtWndvR0tGVm5Qc0k2MXExSy05dm10QVdmMGRONDE0N0Zn?oc=5"
     },
     {
       "title": "Tesla Engineer Says Full-Screen Map Improvements Are Coming",
@@ -33,12 +39,6 @@
       "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaXRxNkJNWDhvc01Tc0FHRlRUd0dPM3FZRF95SGQweDJSczd1QUNFQlVMNVVXeG5BbzZERXZ3ektMWGdya2Z1TTZsUzFGVDBNM1p4SzhFdlJOc0t1SlJoTFI0aXNCQy04RTBBTFM3OHBVTkZ1VnVDVGduNzVDMEhlS3NVM3gxSjRielBrM3N4a016WHA2dHVRaFZR?oc=5"
     },
     {
-      "title": "2026 Tesla Holiday Update Features: Santa Mode Driving Visuals, Rearview Camera in FSD, Blind Spot Camera for legacy Model S/X, more",
-      "source": "Tesla Oracle",
-      "date": "2026-12-19T10:33:24Z",
-      "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNV09kSV9wUzd3X0tZZHhyczFvMEFERUJKZHBvYWlvSHp1WWhQLTJJQnVWd2F6aXl2SEg4bmxPdTQtN0hMWEwzUHNzVVJzYTlVdzBfZ3Z6cWd1WjVDSHBaM1dSV1ZOQno0cmNKc3NIanFXMWRHODN0ZDQycEwzLWcyWElaWlFyQ1c4UWktX1JuOUdtamozSVdiZVVwN3BHYkpONWRVQ2ppclBPZkk5UjNPQXFwZFJrYkV4YklxRzRZUGlsLWlKX3JmNFdtYzIwWklaRXJDaUdBMmhHUDYzRzhNaGtEVDFDN2VpMm5iSVVYaURmUVhKQ1JrRFBBVHY?oc=5"
-    },
-    {
       "title": "A $29,990 Car You Don\u2019t Even Drive? Meet Tesla\u2019s First Cybercab Buyers",
       "source": "WSJ",
       "date": "2026-12-19T10:30:00Z",
@@ -49,6 +49,12 @@
       "source": "KEYE",
       "date": "2026-12-19T06:27:12Z",
       "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTkk3ZXdyeTI0MnlWUkpvbnpkQ25acjFmaGh6dERzU09zNzFuYmVEVG8ya24wai1kTk5HRk5POWN1TjV5bGxoZGVtZ1F5andwaHpiMzJsZ1BiemVRRW1VQkNyXzBGTXptTi1QcGpzNHpXMnM2VWlBa3ZlWjhDR0xldTRLSTNTMy1MVTNHN2M0SWNIVTU4c3VabVRJdkkyaUNscEJ3ZlZKc2J3SWVGMkhxdm5hZmdyV01ldjdzazg5bzJDdw?oc=5"
+    },
+    {
+      "title": "Tesla Robotaxi will be a 24/7 service: here\u2019s when",
+      "source": "Teslarati",
+      "date": "2026-12-19T05:41:53Z",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE82cUZpa05VbkFFbnFNb1dRYnVCNER2QUs0S0JyRmVOcE1CLUdNSWJKMmdCTUUxbVltSG85SjYycVdyaXRVcl80TFdfMUp0TlAwWUJqWG1Sa25RR2UzeFRyWThuN3o?oc=5"
     },
     {
       "title": "Tesla Robotaxi app blocks rides in Round Rock and Pflugerville after Cybercab crash",
@@ -85,12 +91,6 @@
       "source": "Not a Tesla App",
       "date": "2026-12-18T16:56:00Z",
       "link": "https://www.notateslaapp.com/news/5216/tesla-releases-fsd-v14-lite-in-australia-new-zealand"
-    },
-    {
-      "title": "Tesla Cybercab Makes 'Evasive' Move, Crashes Into Barrier",
-      "source": "Newser",
-      "date": "2026-12-18T15:43:00Z",
-      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQSmJSc3gxQ3A4dXBaNVJIakwxYzlPVnh4dl8tcEI1MnJPTHdlZklvYWNYdHNmcHJLd0tIMXBOMkxFdDQwR1BwUm9BcDlvcWdVek5CUERJR2xKVGJpRHFnQlo0d3d1NUh2ZzZjYUtMWFUyZjZueGhuODYyeUpCY2s5M3ZQdnlIRWVVVXVnYUdqeG1jWEIwMnJnY3dqRQ?oc=5"
     }
   ]
 }
