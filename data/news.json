@@ -1,30 +1,42 @@
 {
-  "updated_at": "2026-12-18T21:59:08Z",
+  "updated_at": "2026-12-19T05:13:00Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
     {
-      "title": "Why did Tesla halt Cybercab usage in Round Rock, Texas?",
-      "source": "GovTech",
-      "date": "2026-12-18T21:47:46Z",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdUQ2cFQwU18xbWZVMXlBdU1YcFVQSzVLUjh6R1psV2twTkpEX1ZhUEtPYkN5cUt4NFp3TWI0OWg4VkZscm9GN2dtOVotX1BDck1PSVFqYXFtZmVNWjNVclBWdFItT0xTcTFsN0V1ZWlyVWNZa0FlUkRHVjdid2hNLTU4cjNBa3RsWU9DMTFDaVNNMDVqRzI0R29CRVprdw?oc=5"
+      "title": "Driverless Tesla Cybercab crashes on RM 620 in Round Rock; no one hurt",
+      "source": "KEYE",
+      "date": "2026-12-19T05:03:45Z",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTHBnQVdXdFBaU05tNGpJQVY5eTMzQ1dYSVQydmUxNE00ZWlIeGcyaVB1WnFDLUI0X25JY3dQcC1aTTV6eW5mV0hkMGIyaFUzT1A2Vi1VTDNQRWwydkJ1SDZXNllVT0dtekF3X0RxaTJHTkszZlYySXJsQldsMUZ0ZjBkRXFzSllxejF2Nk5BemFiVk5wb2NfN2pRMlNCYW9SZTZiNg?oc=5"
     },
     {
-      "title": "Tesla Robotaxi Hits Barrier While Swerving to Avoid Crash",
-      "source": "Seoul Economic Daily",
-      "date": "2026-12-18T21:00:23Z",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOeHZySW9fd25sRy1tcm9LcU5TU3ZzMjdGcUNHeEE0QlhRUGJuNTRaUE5zMzZMaEc4SWloczFMNENkOEUzSUVJdEt3ODA1d1A4Z1NXTTdFZnhNWG9FUlk3YVRQa3ZuMnVhTjQ0OXhfaEdBV2QxRUpYMHlMZjRjYU9yS1E1UUtkY1dyTTF1aWdPdFV5cDNyTTF1cDNua0pRQQ?oc=5"
+      "title": "Tesla Robotaxi app blocks rides in Round Rock and Pflugerville after Cybercab crash",
+      "source": "KEYE",
+      "date": "2026-12-19T03:55:27Z",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQU9COVFmMFBuWWs5bTVKQUFBWF8wNHRvcGd1ZkJWVjV4alJRUlIxMlRIX3duc1FvWGd4V1BNSFFsclpIRmZNQXZ3V3Y1VFJ4T2ExWG5LakZQdEdRY2pfcnhORjFwejlEMjVvQXZGSGtNTFRFbjVObFhTQmtkVFdBVlY2enpTM0JYUi01eWJyRXZMNk1DYjYyRTlXOGR1RlZwOVMwVE10cW94R0REYnVLSXd2OG1icy1vTERldkNqcE03Zw?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab Crash in Round Rock Blocks Robotaxi Service",
+      "source": "Hoodline",
+      "date": "2026-12-19T02:15:08Z",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQV3VEUEpYX21CSWdSSG1iR1l2RnZaLURBX2xrY3Zvd1BVNHlKcVZ5S3RqbFFLRXl5ODR1T0lJbVpidjhINGxqTFV3eFJCR2NGLS02ems3X0sydExOLUZ5cmNRS3JncWZRdEJsWVRRaGQzMGJQRmw2RGdNOXNBb0FoM3BBbHJEQ2tMTnFFRUV2UVBFdW96eGhFSlp3d09XOVVmS2VXaHRGQngwNkdI?oc=5"
+    },
+    {
+      "title": "Tesla launches Cybercab robotaxi service in Miami",
+      "source": "Mashable",
+      "date": "2026-12-19T00:57:50Z",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqTjdiMktVUnM2WFc5bWxZLTZmaDhkeWRsQ01Hd3N0c2NMV1d3THFoWXcwZ18wMDl2NHA1VTdxV1p4Q2hXWHZFRVFUUmdmYTQ4SExJbUNrQUtYUQ?oc=5"
+    },
+    {
+      "title": "Why did Tesla halt Cybercab usage in Round Rock, Texas?",
+      "source": "GovTech",
+      "date": "2026-12-18T21:53:35Z",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQdUQ2cFQwU18xbWZVMXlBdU1YcFVQSzVLUjh6R1psV2twTkpEX1ZhUEtPYkN5cUt4NFp3TWI0OWg4VkZscm9GN2dtOVotX1BDck1PSVFqYXFtZmVNWjNVclBWdFItT0xTcTFsN0V1ZWlyVWNZa0FlUkRHVjdid2hNLTU4cjNBa3RsWU9DMTFDaVNNMDVqRzI0R29CRVprdw?oc=5"
     },
     {
       "title": "Tesla Cybercabs Edge Past Waymo on Texas\u2019 Driverless Vehicle List",
       "source": "Tesla North",
       "date": "2026-12-18T20:09:49Z",
       "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPUzBSb2ZjLVZmNlBBTUpZakxwNlRFeDQyRDN3TnVEazlZcDhaMVdPLTV5Q2ctdkNsaG0tSTBjQ0FCLVpHX190YWgxR3BOZ3BxRWxpN0d6U29TY2l3NlFYb1d5WWNCV0lFaExaUWJWRncyZW9KTDEzbVNtT1I5X2J0V0Fjc1Q2VlRQaHc?oc=5"
-    },
-    {
-      "title": "Driverless Tesla Cybercab crashes on RM 620 in Round Rock; no one hurt",
-      "source": "KEYE",
-      "date": "2026-12-18T19:58:28Z",
-      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOTHBnQVdXdFBaU05tNGpJQVY5eTMzQ1dYSVQydmUxNE00ZWlIeGcyaVB1WnFDLUI0X25JY3dQcC1aTTV6eW5mV0hkMGIyaFUzT1A2Vi1VTDNQRWwydkJ1SDZXNllVT0dtekF3X0RxaTJHTkszZlYySXJsQldsMUZ0ZjBkRXFzSllxejF2Nk5BemFiVk5wb2NfN2pRMlNCYW9SZTZiNg?oc=5"
     },
     {
       "title": "Elon Musk Has a Blunt Reponse to Cyclists Circling a Tesla Cybercab Like Sharks: \u2018They Will Get Bored a Lot Faster\u2026\u2019",
@@ -79,18 +91,6 @@
       "source": "Yahoo",
       "date": "2026-12-18T15:31:25Z",
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxORU1QNVlNd1JrNVFKUUh5MlBvblZKZjdKM2hLZU9lZlJuZG1TOTNnUHJRVkoydGNrOEd1QjlFSXF6ZDBvYkxJZHFYZHJObDNEUkIzcE5fZTN2WWxuS0VsWXJwMktoVHd0dW9xS3M0MWI1LWlERDJRZF85UHV5N214QU9GWU40aGdjRGxLWnFn?oc=5"
-    },
-    {
-      "title": "Elon Musk Wants Tesla Robotaxis Nationwide, but a Texas Crash Has Disrupted Expansion",
-      "source": "Benzinga",
-      "date": "2026-12-18T14:40:09Z",
-      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQUV9hbjZfbVJPaFJ2cm1ib3k5YVQxSGNVQWsyU19zdzJWLTdVR3I5T0t4Y3owaWpqRTUzX1lsUjZsVHlEbHdLcEJBdUJBZnlMWTcwWG5HSndLNWM5ZUJ3YTFZdGJXaDd1dktIcE9Jc2RidnVWZEpzU1RIQW93XzV1WG9SRjlaWnlUdWhEZ042TlZ2V09kOHdhcEM2UEN3Rl9LeWhJTmVn?oc=5"
-    },
-    {
-      "title": "The Tesla Cybercab is causing chaos already",
-      "source": "Creative Bloq",
-      "date": "2026-12-18T14:00:00Z",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNc2Zod0FPNnpTT3oxRklZRmxWQ0VXQ19hbTRack9pT2dWQzlSeXJtTWtyMXRKVzhEQ0FOUm5IbkQ0QmpOVW45X0gzcl9UQmtOa25vUWhlX0hPNm5lUWxIWUdwOTJwX1dpOHlVaHR3TTMxYlZ0dUhZN0pkMzN2RFZKX0pSYw?oc=5"
     }
   ]
 }
