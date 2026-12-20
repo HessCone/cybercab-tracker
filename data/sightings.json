@@ -1,7 +1,84 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "sightings": [
+    {
+      "id": "x-2134665751671767266",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/nkozyra/status/2134665751671767266",
+      "author": "@nkozyra",
+      "note": "Saw a Cybercab with passengers in Austin"
+    },
+    {
+      "id": "x-2134665127081213973",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/ShaneRamseyRecs/status/2134665127081213973",
+      "author": "@ShaneRamseyRecs",
+      "note": "Rode in a Cybercab in Austin"
+    },
+    {
+      "id": "x-2134656289087078666",
+      "date": "2026-12-20",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.777,
+      "lng": -96.797,
+      "source_url": "https://x.com/BMEastwood/status/2134656289087078666",
+      "author": "@BMEastwood",
+      "note": "Spotted a Cybercab in Dallas"
+    },
+    {
+      "id": "x-2134646238775849322",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/LeonardCampagna/status/2134646238775849322",
+      "author": "@LeonardCampagna",
+      "note": "Rode Cybercabs in Austin"
+    },
+    {
+      "id": "x-2134585221668339876",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/AT1109111081174/status/2134585221668339876",
+      "author": "@AT1109111081174",
+      "note": "Rode a Cybercab in Austin"
+    },
+    {
+      "id": "x-2134518155158716898",
+      "date": "2026-12-19",
+      "city": "San Antonio",
+      "state": "TX",
+      "lat": 29.424,
+      "lng": -98.494,
+      "source_url": "https://x.com/bauminater/status/2134518155158716898",
+      "author": "@bauminater",
+      "note": "Spotted a Cybercab in San Antonio"
+    },
+    {
+      "id": "x-2134504421073502328",
+      "date": "2026-12-19",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.777,
+      "lng": -96.797,
+      "source_url": "https://x.com/jackst96/status/2134504421073502328",
+      "author": "@jackst96",
+      "note": "Took a first Cybercab ride in Dallas"
+    },
     {
       "id": "x-2134483771835498977",
       "date": "2026-12-19",
