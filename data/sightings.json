@@ -3,6 +3,28 @@
   "updated": "2026-12-20",
   "sightings": [
     {
+      "id": "x-2134696011725721702",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/MaverickGrandpa/status/2134696011725721702",
+      "author": "@MaverickGrandpa",
+      "note": "Tried a Cybercab in Austin"
+    },
+    {
+      "id": "x-2134621371078729968",
+      "date": "2026-12-20",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/Matt__Travels/status/2134621371078729968",
+      "author": "@Matt__Travels",
+      "note": "Rode a Cybercab in Miami"
+    },
+    {
       "id": "x-2134665751671767266",
       "date": "2026-12-20",
       "city": "Austin",
