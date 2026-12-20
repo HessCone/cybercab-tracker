@@ -3,6 +3,28 @@
   "updated": "2026-12-19",
   "sightings": [
     {
+      "id": "x-2134483771835498977",
+      "date": "2026-12-19",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/jklocascio/status/2134483771835498977",
+      "author": "@jklocascio",
+      "note": "Rode a Cybercab in Miami"
+    },
+    {
+      "id": "x-2134407072662094329",
+      "date": "2026-12-19",
+      "city": "Costa Mesa",
+      "state": "CA",
+      "lat": 33.665,
+      "lng": -117.912,
+      "source_url": "https://x.com/KeiShirai2024/status/2134407072662094329",
+      "author": "@KeiShirai2024",
+      "note": "Spotted a Cybercab at a Tesla service center in Costa Mesa"
+    },
+    {
       "id": "x-2134394512378142857",
       "date": "2026-12-19",
       "city": "Miami",
