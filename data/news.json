@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-20T17:21:55Z",
+  "updated_at": "2026-12-20T21:37:06Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Bicyclist Stops Tesla Cybercab From Driving On Crowded Beachwalk: 'It Almost Hit A Young Mom With A Baby In A Stroller'",
+      "source": "Jalopnik",
+      "date": "2026-12-20T19:25:00Z",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQVEyYmtSR1d2a2FPN3pBbEp1NGdKd3BFMUs2NUFEdGU3QWg5UUt0UDVXS0kzRk9BSUowT3AwSGhCZ3VUT3dKdUxxMEg1RExaNHRTMW90UDhZTDJrX0N4Y1M0N1E4WUEwdW5FRGk2NTF1N1Vfc0QzV1ZJZnc4UkhZYTZfczk4TVdwRjlEMFllNkRYeHBRM3lIaXNEU3dyS0dD?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab riders recount police chase during their \"robo-date\"",
+      "source": "Teslarati",
+      "date": "2026-12-20T18:55:04Z",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9sbnFNSnpwTGVCRGJuaDRXNWtiTF9FV0tjeDMzbG5mdnRjcHZZV0RfV0RGWnNFcXBLYUlLd3Jld196b3NpNFpOR1U5ZjdOX05mcHBfc3g2UmthMzdGLWFSWFJ1NDgwRi1ZMTcyUEJB?oc=5"
+    },
+    {
+      "title": "Tesla Robotaxi vs. Waymo: What 339 Million Driverless Miles Reveal",
+      "source": "Coinpaper",
+      "date": "2026-12-20T18:35:43Z",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdWVrTUtkbC12azdSb0ZNTTh6WTFrQWhnWGdjNFNOZ3ZSMTdweE1RV0haRjZoTTdnaExyLS0zeWo2YWVGekhXcUtXZ2x1UW9UaDZZRU4wd1lfWUtQWkpvUWtwSDNCeVZxMENSMDdYajRJbldnYVhQZnRBX09BUHQ1VlF4d1RadGtCcjRRLW5XcHlFVkJnQU5v?oc=5"
+    },
     {
       "title": "Tesla App Update Adds Cybercab Support Ahead of Deliveries",
       "source": "Not a Tesla App",
@@ -33,12 +51,6 @@
       "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOHhuVGM4MFpoQ2FYSzZOWVUyM2plZ0NCRzBYRVZmY3ZVczljSDNDVDdyOWd4OWVSbTM2WVRiaGd6dmt4NmxwbWRjZmZwVTVoZVRNNWEySVZ6c1U0aVNSaFFRSWRwbDR4ZEFkMEx4c1p5U3FOdk5uaGZWdXJ2VTJicA?oc=5"
     },
     {
-      "title": "TSLA Stock Jumps 4.6% to $393 as California Reviews Its Driverless Permit After a Cybercab Crash",
-      "source": "FinanceFeeds",
-      "date": "2026-12-20T14:20:21Z",
-      "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPUG5FYnluNXRBN3NMWFVGRkpaeWprMzNILUlxMXh6QkNmM1NwMDFrYUNVY1l5d3UxM2ZTdXFoQUltRzQwRGZpNVdWclZSNHREMVY0N2VtMUl6WFNQLWdpZV8zdk5FM21vYTlEUmVYcHY5dldhZkt3VTdTY1Faa19YOEpUU0luM050OUtDZTRXQ1RmcUs5Z2gzMGgyU3hrYndneF9ROTVwS3A0NklfZ2x5YzVVYWJkb3dsSnhuRA?oc=5"
-    },
-    {
       "title": "Giga Berlin Needs 4-Digit Hires for 2029 Cybercab Line",
       "source": "shattered.io",
       "date": "2026-12-20T12:33:18Z",
@@ -63,12 +75,6 @@
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1TM1dPVWRITGlqa1FtX2NaeFFwNmlLS0RXek1QOHNhU2psSklBVkV4aVI2Q2tKTzlDbkRTc0tnS2V1ZnBxbFZxZmhUWElUX3dVYk9JNXlvYnFVUktZWDhtR1RDSE5zeGxMYUNKUWlING9HVTJzTGRn?oc=5"
     },
     {
-      "title": "Tesla app gives Cybercab owners a Banish style drop off",
-      "source": "Teslarati",
-      "date": "2026-12-20T11:58:41Z",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SQTdzdlMzMDlNZ3d6NEJsOHExci1JQnN0VEJUdWFhNTJfNUEydUxvUl9RaG5VaE1LV09uU3lYZmphRHRMU0g1ZXdMTDFtSHVwaGFFSmRZRUZvMjEyZExLU09ydVFHZXp4LUFTWENn?oc=5"
-    },
-    {
       "title": "Tesla App 4.64.0: 4 Cybercab Drop-Off Options, 0 Dates",
       "source": "shattered.io",
       "date": "2026-12-20T11:08:18Z",
@@ -83,14 +89,8 @@
     {
       "title": "Driverless Tesla Cybercab Crashes Into Barrier Near Austin With No Injuries",
       "source": "NewsBreak: Local News & Alerts",
-      "date": "2026-12-20T10:24:22Z",
+      "date": "2026-12-20T10:21:45Z",
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ1lIRE9qS0FuX3V3c0wyajNjQUlGZ2wyLUppRmNJM3Fnam5BWlRLZmx2NWJxOXpaeFhkY2hfSHE4UHIxRV9xb0V0eFlNQ0tVbTFFQkdqWFIxWmViZ0JDWHBaLWNER2tURGZvUGN3Wjl2V1ZIM0kxaWttMEJUVkQzYkUxVDFNNFd5MEQ0a1V6WXRUVnJrYU91VVR6UDk0MnhBUlQzVU44OFBuY3o5N1N6dExDUkZwdUQyeGhZaC1uaC15T2Q5Y25Jc1RMdWlZT00?oc=5"
-    },
-    {
-      "title": "Tesla Invites Select Buyers To Purchase $29,990 Cybercab Amid Crash Concerns",
-      "source": "NDTV",
-      "date": "2026-12-20T07:29:21Z",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOWZxZmZqMmROUmlWWVJfZ1ZTdjhSUkxreVloV0xacnlQVkRtOVlmYkVaT25NVzNXV0l0dk9Pb21VNGh2eWJYQ3JiSjJEdm94ZEpOZ0pDdUNLUXYxZmZEeHY4cndvcTFtem1rWkVRNkg4VEJWN0ViZXFNVDhLNnVUTEd2SEI4TEYxUk1mYnhOMjJiVkVxOEhCRjFzT3NkQTJOOWh1eXZCSjFyWi0xSEY1dkE3Z9IBuwFBVV95cUxNYkFEVlFwdDdzUTR5bDd0MnBXQ3ZTX25lX0xJQUZfcE9HQ0hBSXR1NGdfUlUwYUVmQ2pvWHV5LTVrM09pYmpUWmQ3V3A0QTZXV0Y5NUpuYy1HRDN5d19XLXROcmpNVTR3aWR4c3ZXczhUSEI0ZkdjLUk5VXhXOFd4U2JqRERIV18zQ1cwUzdEWlJqR3FSTXVoamkyLTV2N01kX29IR05Ed2lpSHJBSnF6QTc0VEtIQ09BU0Fj?oc=5"
     }
   ]
 }
