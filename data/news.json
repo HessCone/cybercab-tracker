@@ -1,11 +1,41 @@
 {
-  "updated_at": "2026-12-20T05:00:09Z",
+  "updated_at": "2026-12-20T12:16:59Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
     {
+      "title": "Tesla to Add Thousands of Workers at Giga Berlin for Cybercab Production",
+      "source": "eletric-vehicles.com",
+      "date": "2026-12-20T12:08:00Z",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVFM0TzI0SUJWNzVKbTJzQmhFR00yWUVyR0tzaDN6eDJxZ2JaUlhMMWhyeTY1MU9TWk1OaWV6cVkyWEhoNThFakxGRVFqXy1uUXV3bll0dko5N3pBeXRpcm5OSlhMTExOTnB1b2lrcnBKLW56MW9vNGZzRmVWNGlsNWMzUmhQakVZRVk1eXg4YnNMRTF3aWY4TGNZQjhFX1pRUndDbzRIN0hhdmtJ?oc=5"
+    },
+    {
+      "title": "Tesla App Adds Cybercab Support on iPhone",
+      "source": "Tesla North",
+      "date": "2026-12-20T12:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1TM1dPVWRITGlqa1FtX2NaeFFwNmlLS0RXek1QOHNhU2psSklBVkV4aVI2Q2tKTzlDbkRTc0tnS2V1ZnBxbFZxZmhUWElUX3dVYk9JNXlvYnFVUktZWDhtR1RDSE5zeGxMYUNKUWlING9HVTJzTGRn?oc=5"
+    },
+    {
+      "title": "Tesla App 4.64.0: 4 Cybercab Drop-Off Options, 0 Dates",
+      "source": "shattered.io",
+      "date": "2026-12-20T11:08:18Z",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbFBEc3h4dGQyRnFsNDJjSWJ3UGVhLU5qdUNrS2ZnZndDLTI2QXVLbXRib3ZOZ2Q4SGtKTmpsNVJiQjBDN2hZU0RCdlkwcmlQTkttcGstcnpaZWFzT0VzQ3hXYi14Ym14b1JySFpsZndSUDZlWlNQUGdmYkl6bURmb2xocGM0WDQ2T2hmUzRPbm0?oc=5"
+    },
+    {
+      "title": "Tesla App Update Shows Personal Cybercabs Parking Themselves After Drop-Off",
+      "source": "Electric Vehicles",
+      "date": "2026-12-20T10:28:00Z",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPU2ZVVG1qVEtPT3llNFF0SlJTWk9zN1Izd3RWbmdMNFpIX0U0MEY2OFVXZjdSSzhlVnl2bV9FZnVUeFVxZzdhcDFIcmdwcmxBUFdEdndDYk9TYl9OZy15YU9KYlVVbjlyNlI5bTJlTzhGdWliT3ZvNXNCSTZrb3AzSnp4SzMtaU1rQTJ6YVNjMmZrbXpfQ2hMWVQ1bnhGb2ppTC1RS3J5eHRBN0VhS3J3UQ?oc=5"
+    },
+    {
+      "title": "Tesla Invites Select Buyers To Purchase $29,990 Cybercab Amid Crash Concerns",
+      "source": "NDTV",
+      "date": "2026-12-20T07:29:21Z",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOOWZxZmZqMmROUmlWWVJfZ1ZTdjhSUkxreVloV0xacnlQVkRtOVlmYkVaT25NVzNXV0l0dk9Pb21VNGh2eWJYQ3JiSjJEdm94ZEpOZ0pDdUNLUXYxZmZEeHY4cndvcTFtem1rWkVRNkg4VEJWN0ViZXFNVDhLNnVUTEd2SEI4TEYxUk1mYnhOMjJiVkVxOEhCRjFzT3NkQTJOOWh1eXZCSjFyWi0xSEY1dkE3Z9IBuwFBVV95cUxNYkFEVlFwdDdzUTR5bDd0MnBXQ3ZTX25lX0xJQUZfcE9HQ0hBSXR1NGdfUlUwYUVmQ2pvWHV5LTVrM09pYmpUWmQ3V3A0QTZXV0Y5NUpuYy1HRDN5d19XLXROcmpNVTR3aWR4c3ZXczhUSEI0ZkdjLUk5VXhXOFd4U2JqRERIV18zQ1cwUzdEWlJqR3FSTXVoamkyLTV2N01kX29IR05Ed2lpSHJBSnF6QTc0VEtIQ09BU0Fj?oc=5"
+    },
+    {
       "title": "Tesla app gives Cybercab owners a Banish style drop off",
       "source": "Teslarati",
-      "date": "2026-12-20T04:32:41Z",
+      "date": "2026-12-20T06:53:02Z",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1SQTdzdlMzMDlNZ3d6NEJsOHExci1JQnN0VEJUdWFhNTJfNUEydUxvUl9RaG5VaE1LV09uU3lYZmphRHRMU0g1ZXdMTDFtSHVwaGFFSmRZRUZvMjEyZExLU09ydVFHZXp4LUFTWENn?oc=5"
     },
     {
@@ -33,6 +63,12 @@
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBYbExqWXFYUXd5WjdjUnAxbXZnemJQU3JNbFZLejAxZ2dDQkR3aVVmOVVuaHlMdXlQcXFDZ1V5dE9BR3ZpTW5jUU5PNWQtaFltNlFhSGxLRS1CZEwzV0huTkVqNXNDemROQW15VHVB?oc=5"
     },
     {
+      "title": "Tesla Cybercab Crashes Into Road Barrier in Texas as Robotaxi Safety Faces Scrutiny",
+      "source": "NewsBreak: Local News & Alerts",
+      "date": "2026-12-20T00:19:49Z",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQeDhST2t1Nk1Vb05Vc0c4ejdNWFQ4UjhIRTVMMGFMVWxReVVObk5DODZpUmV6ZUVqNFFsY0c4MEs2aERpUHFaSW5paHVPMVRienRlSWRHZ0cyeDhDSVRZZlN5REd0RG9XaXpfOU9wWnMwV3d5SnMtUW11UHFtLU5KdjBBREFOa1poUkc5d3hXLS1mT0VFdTlLQXp5eGI0Vmt2aXY0Z0RZVHh2UzNBU3FtT1lPdVFqWHFlcThCVVZpV093SVdBTVdxT0ZpcWtqdzByM1lsZUpUbTRUckk?oc=5"
+    },
+    {
       "title": "Cyclist Spots A Driverless Tesla Cybercab Rolling Down A Pedestrian Only Beach Path With People Hiding Behind Trees, Then Parks His Bike Against Its Hood And Says I Stopped And Prayed That It Stopped And It Did",
       "source": "NewsBreak: Local News & Alerts",
       "date": "2026-12-19T20:31:01Z",
@@ -55,42 +91,6 @@
       "source": "Not a Tesla App",
       "date": "2026-12-19T16:22:00Z",
       "link": "https://www.notateslaapp.com/news/5221/tesla-engineer-hints-fsd-v15-for-model-sx-coming-before-christmas"
-    },
-    {
-      "title": "Tesla Engineer Says Full-Screen Map Improvements Are Coming",
-      "source": "Not a Tesla App",
-      "date": "2026-12-19T14:39:00Z",
-      "link": "https://www.notateslaapp.com/news/5218/tesla-engineer-says-full-screen-map-improvements-are-coming"
-    },
-    {
-      "title": "Tesla Earns 9X Waymo\u2019s Profit Per Ride, Says Wells Fargo. Alphabet Has a Robotaxi Problem",
-      "source": "Yahoo Finance",
-      "date": "2026-12-19T13:50:51Z",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObWluZ3lReFRfR21SeUw3bmNJS05LQXpYMl9KVGdBT280UGNzWFN1X2dwUVZtZUk1UzBxSDZUS240dDVmMi1fVGpCNWZ0Slp2R2pHdy02ZHhxMTBWQlE1MVc5Sl9rQTRoOTRVZzBmVHZjTW05Y19mOG9fQ0NEV1FSWThXakJwUy1sNzBYaFB6dmFOalRmdlpZ?oc=5"
-    },
-    {
-      "title": "Tesla passes Waymo in Texas fleet size, but miles tell another story",
-      "source": "San Antonio Express-News",
-      "date": "2026-12-19T13:12:38Z",
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZHAyNlNSUjllTlR0RDVpamhfTGZFWVdQc01TYTNGeVFOX191M25NRkFvZ3pTVVA0NUhtdFNlZFBPRUZOOHVrMncyN3pjU2lESHZRTGd2WFNsbHN0VGZtUkJWRWw5ZjZMVElhMUc4Vm9KTGtYbzdGM0RGRi1PRTBwVEhGbGlTUThZR3Q5WVN3?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab Rollout Hits an Early Roadblock After Texas Crash",
-      "source": "Autoblog",
-      "date": "2026-12-19T12:45:00Z",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaXRxNkJNWDhvc01Tc0FHRlRUd0dPM3FZRF95SGQweDJSczd1QUNFQlVMNVVXeG5BbzZERXZ3ektMWGdya2Z1TTZsUzFGVDBNM1p4SzhFdlJOc0t1SlJoTFI0aXNCQy04RTBBTFM3OHBVTkZ1VnVDVGduNzVDMEhlS3NVM3gxSjRielBrM3N4a016WHA2dHVRaFZR?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab Gets Stumped By A Cat In Miami, Elon Musk Responds",
-      "source": "Motor1.com",
-      "date": "2026-12-19T12:19:09Z",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbjVtakhWa2RWLW9ZRHBZR2R4SGtEWUNvbkxJUXU2eXlRb3R2ODlGa0pacUZUYTU1dzRGaXFhT2lFZ0dIcGoxZlJWMzB3M3FQc3M5QmN1bDR6eThDWlF2eF9GSS1UcFlNSi1HUQ?oc=5"
-    },
-    {
-      "title": "A $29,990 Car You Don\u2019t Even Drive? Meet Tesla\u2019s First Cybercab Buyers",
-      "source": "WSJ",
-      "date": "2026-12-19T10:30:00Z",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9ycHl4NUpwNDVsekhNc1pMXzFNeW52bURLU1Q1OGlibFFTREtQODhYaFNEVjQ0eUpTdktjY2dDLU1UU19RUUdZRWQwRDBscGoybS1QMUVxRTBCZkNLMWZEWG1pUHUzMUstUWJ2YVhSMlhiclAyaUtKZTNabw?oc=5"
     }
   ]
 }
