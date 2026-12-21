@@ -1,7 +1,128 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "sightings": [
+    {
+      "id": "x-2135025217777160518",
+      "date": "2026-12-21",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/GregGriffing2/status/2135025217777160518",
+      "author": "@GregGriffing2",
+      "note": "Rode a Cybercab while visiting Austin"
+    },
+    {
+      "id": "x-2135021292461895947",
+      "date": "2026-12-21",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/Chris_LaPenta/status/2135021292461895947",
+      "author": "@Chris_LaPenta",
+      "note": "Took a Cybercab ride in Miami rush hour"
+    },
+    {
+      "id": "x-2135015966975090789",
+      "date": "2026-12-21",
+      "city": "Dallas",
+      "state": "TX",
+      "lat": 32.777,
+      "lng": -96.797,
+      "source_url": "https://x.com/djminkster/status/2135015966975090789",
+      "author": "@djminkster",
+      "note": "Took a Cybercab round trip in Dallas"
+    },
+    {
+      "id": "x-2135014339539095994",
+      "date": "2026-12-21",
+      "city": "Houston",
+      "state": "TX",
+      "lat": 29.76,
+      "lng": -95.37,
+      "source_url": "https://x.com/cpickett101/status/2135014339539095994",
+      "author": "@cpickett101",
+      "note": "Saw a Cybercab testing in Houston rain"
+    },
+    {
+      "id": "x-2134993457231937942",
+      "date": "2026-12-21",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/DaveWaggy/status/2134993457231937942",
+      "author": "@DaveWaggy",
+      "note": "Took a Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2134989547943366985",
+      "date": "2026-12-21",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/NotDrivingDrew/status/2134989547943366985",
+      "author": "@NotDrivingDrew",
+      "note": "Tried a Cybercab in Miami"
+    },
+    {
+      "id": "x-2134873373419118904",
+      "date": "2026-12-20",
+      "city": "Atlanta",
+      "state": "GA",
+      "lat": 33.749,
+      "lng": -84.388,
+      "source_url": "https://x.com/KingDe51/status/2134873373419118904",
+      "author": "@KingDe51",
+      "note": "Spotted a Cybercab charging in Atlanta"
+    },
+    {
+      "id": "x-2134871998761488448",
+      "date": "2026-12-20",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/DaveWaggy/status/2134871998761488448",
+      "author": "@DaveWaggy",
+      "note": "Took a Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2134853264269340963",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/brandur/status/2134853264269340963",
+      "author": "@brandur",
+      "note": "Took a first Cybercab ride in Austin"
+    },
+    {
+      "id": "x-2134806725664379021",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/rhensing/status/2134806725664379021",
+      "author": "@rhensing",
+      "note": "Rode a Cybercab in Austin"
+    },
+    {
+      "id": "x-2134801021058572681",
+      "date": "2026-12-20",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/ShaneRamseyRecs/status/2134801021058572681",
+      "author": "@ShaneRamseyRecs",
+      "note": "Took a first Cybercab ride in Austin"
+    },
     {
       "id": "x-2134845424993477111",
       "date": "2026-12-20",
