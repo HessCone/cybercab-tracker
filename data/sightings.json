@@ -3,6 +3,39 @@
   "updated": "2026-12-21",
   "sightings": [
     {
+      "id": "x-2135118595491307690",
+      "date": "2026-12-21",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/BandDBushL41712/status/2135118595491307690",
+      "author": "@BandDBushL41712",
+      "note": "Rode a Cybercab in Austin"
+    },
+    {
+      "id": "x-2135067115564806465",
+      "date": "2026-12-21",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/exxfive/status/2135067115564806465",
+      "author": "@exxfive",
+      "note": "Saw Cybercabs and took a ride in Miami"
+    },
+    {
+      "id": "x-2135038480367649160",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/AcoineY/status/2135038480367649160",
+      "author": "@AcoineY",
+      "note": "Saw a first Cybercab in New York"
+    },
+    {
       "id": "x-2135025217777160518",
       "date": "2026-12-21",
       "city": "Austin",
