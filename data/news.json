@@ -1,7 +1,31 @@
 {
-  "updated_at": "2026-12-20T21:37:06Z",
+  "updated_at": "2026-12-21T05:40:32Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Tesla app Cybercab Banish drop off flow",
+      "source": "Teslarati",
+      "date": "2026-12-21T04:17:45Z",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQVRQZ1k2cEltUTJJY2M0TkZmOXl1QW80U0FVOTFUSnlULVFFcEE1cE9fWFp0RnE0QkNGbzJNdDNYZVVvRDB2bGlkSExjMHl5MUlVX3Q4T1dNUG5EWjRDazZKdGJ0aUFYVG5qaWtNMlNmQll2OUNYOW9wT2VVdnI3a1pVcHpJYlgtQVpmeWRHbWUyUE1pNmR3cERUVW1xSEE?oc=5"
+    },
+    {
+      "title": "Tesla App Hints Your Cybercab Could Drop You Off and Park Itself",
+      "source": "Tesla North",
+      "date": "2026-12-20T22:29:44Z",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5Mb284ellEVklZcGhsUXE2eHdPWVAwZ25kUGV6N216QjZjbzIzTUljY1lPZHQ4a1JJUzZPM1dKaEI4WUlsLXgzMEdOdG0ydFVzNEpnWHVFMzlLZW4wQXVWOUd4SjJBX0t0RUQ1eVJrUVlEb3R4c3dyUDUxdHVYUQ?oc=5"
+    },
+    {
+      "title": "Tesla launches Cybercab robotaxi service in Miami",
+      "source": "Mashable",
+      "date": "2026-12-20T20:28:31Z",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqTjdiMktVUnM2WFc5bWxZLTZmaDhkeWRsQ01Hd3N0c2NMV1d3THFoWXcwZ18wMDl2NHA1VTdxV1p4Q2hXWHZFRVFUUmdmYTQ4SExJbUNrQUtYUQ?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab Gets Stumped By A Cat In Miami, Elon Musk Responds",
+      "source": "Motor1.com",
+      "date": "2026-12-20T19:39:09Z",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbjVtakhWa2RWLW9ZRHBZR2R4SGtEWUNvbkxJUXU2eXlRb3R2ODlGa0pacUZUYTU1dzRGaXFhT2lFZ0dIcGoxZlJWMzB3M3FQc3M5QmN1bDR6eThDWlF2eF9GSS1UcFlNSi1HUQ?oc=5"
+    },
     {
       "title": "Bicyclist Stops Tesla Cybercab From Driving On Crowded Beachwalk: 'It Almost Hit A Young Mom With A Baby In A Stroller'",
       "source": "Jalopnik",
@@ -13,6 +37,12 @@
       "source": "Teslarati",
       "date": "2026-12-20T18:55:04Z",
       "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9sbnFNSnpwTGVCRGJuaDRXNWtiTF9FV0tjeDMzbG5mdnRjcHZZV0RfV0RGWnNFcXBLYUlLd3Jld196b3NpNFpOR1U5ZjdOX05mcHBfc3g2UmthMzdGLWFSWFJ1NDgwRi1ZMTcyUEJB?oc=5"
+    },
+    {
+      "title": "Tesla app update adds Cybercab support ahead of deliveries: what to know",
+      "source": "The News International",
+      "date": "2026-12-20T18:53:00Z",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVTZJTTYybVhKbVpNYXlscEszSlBYRGR5RGFHRWxCQkhnaE5OQ0pRS0R5a21aM0RQMGdzMkVIa19VbTM2SGZDWHZyNGdYWV9uNjVHdXBhWjh6VEdSSDhoX3ZPQ3lUWGpNZmlBWmwyQmxaYjJVV1htYUtHQ1YydFNhYUgtUnM2RW1ldFJReG9NWDZCb0NONVBlVnlubHliRk0xXy1TY2VSbTBVZEdUeVV5U2pTY9IBrwFBVV95cUxNWWhDN2JIOXN5cXJXTVJwclVqU0hrd2w3YlBWSldIQ0pZMWRBM1NjMlRyeXZoSkR3QWRRWl9ueXhUSWs3WFcxaXlCQUg5aml4X1VHaGtXdktKbERJcnU3cDgwV3YxMDFiU0dOZ3Btdkh2Yl81dXJHM19XaWpuZHRUY2xrSkN4eHVlQmxkcVUyNjJ2bkF2RllzMnltTEE1bW9mNWdxNXhtTzdZTGVoX2M0?oc=5"
     },
     {
       "title": "Tesla Robotaxi vs. Waymo: What 339 Million Driverless Miles Reveal",
@@ -61,36 +91,6 @@
       "source": "Electric Vehicles",
       "date": "2026-12-20T12:08:00Z",
       "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVFM0TzI0SUJWNzVKbTJzQmhFR00yWUVyR0tzaDN6eDJxZ2JaUlhMMWhyeTY1MU9TWk1OaWV6cVkyWEhoNThFakxGRVFqXy1uUXV3bll0dko5N3pBeXRpcm5OSlhMTExOTnB1b2lrcnBKLW56MW9vNGZzRmVWNGlsNWMzUmhQakVZRVk1eXg4YnNMRTF3aWY4TGNZQjhFX1pRUndDbzRIN0hhdmtJ?oc=5"
-    },
-    {
-      "title": "Tesla launches Cybercab robotaxi service in Miami",
-      "source": "Mashable",
-      "date": "2026-12-20T12:05:57Z",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqTjdiMktVUnM2WFc5bWxZLTZmaDhkeWRsQ01Hd3N0c2NMV1d3THFoWXcwZ18wMDl2NHA1VTdxV1p4Q2hXWHZFRVFUUmdmYTQ4SExJbUNrQUtYUQ?oc=5"
-    },
-    {
-      "title": "Tesla App Adds Cybercab Support on iPhone",
-      "source": "Tesla North",
-      "date": "2026-12-20T12:00:00Z",
-      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1TM1dPVWRITGlqa1FtX2NaeFFwNmlLS0RXek1QOHNhU2psSklBVkV4aVI2Q2tKTzlDbkRTc0tnS2V1ZnBxbFZxZmhUWElUX3dVYk9JNXlvYnFVUktZWDhtR1RDSE5zeGxMYUNKUWlING9HVTJzTGRn?oc=5"
-    },
-    {
-      "title": "Tesla App 4.64.0: 4 Cybercab Drop-Off Options, 0 Dates",
-      "source": "shattered.io",
-      "date": "2026-12-20T11:08:18Z",
-      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbFBEc3h4dGQyRnFsNDJjSWJ3UGVhLU5qdUNrS2ZnZndDLTI2QXVLbXRib3ZOZ2Q4SGtKTmpsNVJiQjBDN2hZU0RCdlkwcmlQTkttcGstcnpaZWFzT0VzQ3hXYi14Ym14b1JySFpsZndSUDZlWlNQUGdmYkl6bURmb2xocGM0WDQ2T2hmUzRPbm0?oc=5"
-    },
-    {
-      "title": "Tesla App Update Shows Personal Cybercabs Parking Themselves After Drop-Off",
-      "source": "Electric Vehicles",
-      "date": "2026-12-20T10:28:00Z",
-      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPU2ZVVG1qVEtPT3llNFF0SlJTWk9zN1Izd3RWbmdMNFpIX0U0MEY2OFVXZjdSSzhlVnl2bV9FZnVUeFVxZzdhcDFIcmdwcmxBUFdEdndDYk9TYl9OZy15YU9KYlVVbjlyNlI5bTJlTzhGdWliT3ZvNXNCSTZrb3AzSnp4SzMtaU1rQTJ6YVNjMmZrbXpfQ2hMWVQ1bnhGb2ppTC1RS3J5eHRBN0VhS3J3UQ?oc=5"
-    },
-    {
-      "title": "Driverless Tesla Cybercab Crashes Into Barrier Near Austin With No Injuries",
-      "source": "NewsBreak: Local News & Alerts",
-      "date": "2026-12-20T10:21:45Z",
-      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZ1lIRE9qS0FuX3V3c0wyajNjQUlGZ2wyLUppRmNJM3Fnam5BWlRLZmx2NWJxOXpaeFhkY2hfSHE4UHIxRV9xb0V0eFlNQ0tVbTFFQkdqWFIxWmViZ0JDWHBaLWNER2tURGZvUGN3Wjl2V1ZIM0kxaWttMEJUVkQzYkUxVDFNNFd5MEQ0a1V6WXRUVnJrYU91VVR6UDk0MnhBUlQzVU44OFBuY3o5N1N6dExDUkZwdUQyeGhZaC1uaC15T2Q5Y25Jc1RMdWlZT00?oc=5"
     }
   ]
 }
