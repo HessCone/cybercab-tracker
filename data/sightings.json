@@ -3,6 +3,50 @@
   "updated": "2026-12-20",
   "sightings": [
     {
+      "id": "x-2134845424993477111",
+      "date": "2026-12-20",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.17,
+      "lng": -115.14,
+      "source_url": "https://x.com/VegasChrisX/status/2134845424993477111",
+      "author": "@VegasChrisX",
+      "note": "Spotted a Cybercab in Las Vegas"
+    },
+    {
+      "id": "x-2134823980829716888",
+      "date": "2026-12-20",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/JSwagnon/status/2134823980829716888",
+      "author": "@JSwagnon",
+      "note": "Took a Cybercab ride in Miami"
+    },
+    {
+      "id": "x-2134797093244129341",
+      "date": "2026-12-20",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/mindfullmoods24/status/2134797093244129341",
+      "author": "@mindfullmoods24",
+      "note": "Took three Cybercab rides in Miami"
+    },
+    {
+      "id": "x-2134793658872320217",
+      "date": "2026-12-20",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/x_mahesh0903/status/2134793658872320217",
+      "author": "@x_mahesh0903",
+      "note": "Saw Cybercabs operating in Miami"
+    },
+    {
       "id": "x-2134696011725721702",
       "date": "2026-12-20",
       "city": "Austin",
