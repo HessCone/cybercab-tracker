@@ -1,7 +1,79 @@
 {
-  "updated_at": "2026-12-21T05:40:32Z",
+  "updated_at": "2026-12-21T15:21:38Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Tesla\u2019s Cybercab deal is so bad, even a Tesla club president hesitated",
+      "source": "Electrek",
+      "date": "2026-12-21T15:10:38Z",
+      "link": "https://electrek.co/2026/12/21/tesla-first-cybercab-buyer-commercial-use-ban/"
+    },
+    {
+      "title": "2027 Tesla Cars: What\u2019s New, What\u2019s Next, What\u2019s Gone",
+      "source": "MotorTrend",
+      "date": "2026-12-21T15:01:57Z",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRUoyeGY4Mnk5akVCYUx5b2FZRWlCczJya1NycC1kWXhEb21RVHJ0QWNDZ01fTGFfd1UxaDIxWWRzUG9vU2toaTRtZEUyc2RIUnAxNXljSU5QSTBNMlNja0xUMzRmT3FOWWROdDBlWGJsX3FVQTc3d0IteEktSy1rcGtRMlUtX21iNWV3?oc=5"
+    },
+    {
+      "title": "Tesla Plans to Add Thousands of Workers at Giga Berlin for Cybercab Production as Plant Manager Details EUR3 Billion Expansion - AutoSpies Auto News",
+      "source": "Auto Spies",
+      "date": "2026-12-21T14:44:09Z",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hdTNHWWFTTUF0N0ZKYTlxS19rS0VILW9NOFFlWjV6TldyRGgxaG94Rm4wclFMR3lHWVhYM0N5cnpKb05RZzhEaERkU0tvTlJlcE9Md28zdnU4c0JsY0lLcHplTUdJYlFuaFNpQ0JB?oc=5"
+    },
+    {
+      "title": "Meet the First Buyer of Tesla\u2019s Cybercab | The Wall Street Journal - newspaper",
+      "source": "Magzter",
+      "date": "2026-12-21T11:35:58Z",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVTd5eGc3c0Nsc0dJSHlvS0JOamtja1FXSFByTWFFTnc4YnpPMkpCc1ozanMwS3FMbnJSQ0R1NFhTYTZYRzZ5VURBTVBDaWlVMUVxSkhtYjNWVTZkWXBWeTl2am90aFF5ZTBwNVQ5MlFJY2ZUTHo2cnZOUjdWZ0hIRUIzZEtCLVVoZ3FvMUdxT0F4d1QzbVc4bmRoakpqdmFxTFFqYlpvaEQ?oc=5"
+    },
+    {
+      "title": "Inside the $29,990 Tesla Cybercab as the first U.S. customers await delivery",
+      "source": "TopElectricSUV",
+      "date": "2026-12-21T11:35:35Z",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1DOG1xeG9TLXNmdG5qbVJkUkdiNzFDZ2ZoNktQR0xCaFRQZVl4QVBIWm1LczhqM0czWHVvUlc5a1RpNTRUVFFkdG93NUhuc0VNWE9nUjM1MG9WSXNGQVBJcmVtSEJPUHRnYUlrdk14UE41dw?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab Parking: 4 Options, 1 Empty-Miles Catch",
+      "source": "shattered.io",
+      "date": "2026-12-21T10:46:53Z",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeXBXbkx5RndGUHI1akNRa19JbVZsM2QtX19TdV9GQTRmVUZ2cEhSelpjQXVhNFAzYWEzdldBSDM3SzlOY0xDbmNYNWJSdks5YVd4UG1wR3U5NEpVZnRTZGVfWm1vaDdnRC1FMTVaMDRfSGdJalllaVFqX0J4cU9zYU9DNG95WExvOFJ4Ukc3bFpfMnc5MHFacHpUdW0?oc=5"
+    },
+    {
+      "title": "Tesla\u2019s Cybercab Has A Clever Parking Trick With An Obvious Downside",
+      "source": "InsideEVs",
+      "date": "2026-12-21T10:27:00Z",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5QN0JwaDFreGF1MGJFWlJOSm45cDdkcmFTT1l0N0poQVJ3YTJTcmlnTXptcGt0QzZOZjdILVZORnQ5eVVWT1JzdjZENHhMWHBZSlpzR1Q0R0xoTGF6eFRZYnpKSm4xWnZjRm9ibUpqN2hDNWlOejFvT05aT0cwdw?oc=5"
+    },
+    {
+      "title": "Tesla (TSLA) Plans Thousands of Berlin Hires for Cybercab",
+      "source": "GuruFocus",
+      "date": "2026-12-21T10:03:28Z",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQZjVXanl1Q3BBMXFGRVBvTC0zcUxfWnhaM1BxakUwTnU2Umd2OVNIbEEyV250TWpmRk5mZXRwTjYxajlYa2lNeDBoNFpDX1hSbENud2p4U1FGbmVMMl94Q0pkWDJyU0t5MUNtVFd4YVBvaEtNSzh1Zm9HaVROT3AzSWN4REkxVG16aUlQWnVTSEVBZndKV3VDcVNR?oc=5"
+    },
+    {
+      "title": "Tesla to Expand Berlin Plant for Cybercab, Plans Thousands of New Hires and \u20ac3 Billion Investment",
+      "source": "BigGo Finance",
+      "date": "2026-12-21T08:56:00Z",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0yTV9UVVRtOURRdWRwanZrdGpWSW4tNFZLM1lRS0tDQ0RXU3ZVTEJfUmRMZVdqSndaZDJKZ3JOUWh2Z0pWRURBWG13RF8yQTNHbHFTRFVWY0d2cTB6UndHTDVySXRwaHBmSF9nVHpRbGhoa3diU0E?oc=5"
+    },
+    {
+      "title": "Giga Berlin Cybercab Hall: \u20ac3B for 1M Units a Year",
+      "source": "shattered.io",
+      "date": "2026-12-21T08:34:32Z",
+      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaEJScGVwN3dQckFZai1Vd2NER0todUVxRGJIcFh4X21sYmpCdUxMb0NGdDdnT2UtRHE3Q0R2RE5uZ1RpdHhveUdBRF9RMXFLT2xVV0huRk0zMWRjWUp0N2MtcUg4dDU4b0ttaGp6d196WEliNTdVdUFqZUpfV01aaGJxc2JjTkZEeDRCT3Axa2RFdDFyUGE5QmNBeS1vT2J2NElTZlBHMnA?oc=5"
+    },
+    {
+      "title": "Key facts: Tesla's system gets EU backing; plans about \u20ac3B Cybercab hall; Seaport lifts target to $483",
+      "source": "TradingView",
+      "date": "2026-12-21T08:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNN1Exc2gtLTRFaWZBMHFkOEFmbFJPNzdYUXU2MlUtcmphUHpfYXBBeHR3TE1rSGNBMjIxeUo5TDhUc2pmNlZyUVJkczZpVFFqOTB0SGQ2S256amdsbjZNZUFaN3dVOXJLUFA5QlB2eGVPYXpPeGZoQ2RrZUpxcmVCeGR3Y3dDNkxUR0ROT1NlQTBpM0NzTUcySkh1Zk9Gamh2VlhnX1ctU3NsQ2N0MFdvY0dmdmdmeWhnY2EwYjQwYno3NTZmRkJzWU4yM01VUTU5eW15Q0VJMkp6SllSQjBKQkMzak1IN1dERGg1ZWhOWHA?oc=5"
+    },
+    {
+      "title": "Tesla Plans Thousands of New Jobs in Germany\u2019s Giga Berlin Facility as Elon Musk Ramps Up Cybercab Ambiti",
+      "source": "Benzinga",
+      "date": "2026-12-21T07:29:39Z",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQNkZBemdOcFRzMzI0dVYtbnl6elF6RUs4MV8wcnp3ZkRnYmtscHJGSnFzRVZYNDBYWnR3b3NINkpramtFaFF3Uk9hOGJJWFJEXzROaWJVSW14WlBWYmhCSG9PZ21DOFVXX29QeXMxUkZtWjVTbHBTUkpJUFI3bUpHUzRzVTc1T0I4dnRWTjRDLVByMlNlMGVSQ3lscHhZV3VjNENYX3E0cDRPRDRXYUxSdWgxbkpMU0lzemVtY09nNnBHT3NWQ3VqLU0zeU9icWFTS1dLczVybDBQNDFOcjRhOVp3VlVPRzhxSUxXdWdKU2ZFRG1JSzlv?oc=5"
+    },
     {
       "title": "Tesla app Cybercab Banish drop off flow",
       "source": "Teslarati",
@@ -9,88 +81,16 @@
       "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPQVRQZ1k2cEltUTJJY2M0TkZmOXl1QW80U0FVOTFUSnlULVFFcEE1cE9fWFp0RnE0QkNGbzJNdDNYZVVvRDB2bGlkSExjMHl5MUlVX3Q4T1dNUG5EWjRDazZKdGJ0aUFYVG5qaWtNMlNmQll2OUNYOW9wT2VVdnI3a1pVcHpJYlgtQVpmeWRHbWUyUE1pNmR3cERUVW1xSEE?oc=5"
     },
     {
+      "title": "Tesla Robotaxi Market Share: 17% by 2030, Uber at 54%",
+      "source": "shattered.io",
+      "date": "2026-12-21T02:18:52Z",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNN2xVeThvbDRWaG1tU0F3R2JMRXRsRXdBYXVwYW13bkg5SVNoR08xZUp4cFVhTkRUcVdJejAtTFNsZmRPbzFZVl9Eb2FWSFRPajNUUG94UllvN1ZteS1rZzFMVkJ0M1ZnT0lxajZld0VQdnZtTlNLd05Ja0lLSFlZczEtVjVHWkFVSWo5NDctOGJteXdQbjE4?oc=5"
+    },
+    {
       "title": "Tesla App Hints Your Cybercab Could Drop You Off and Park Itself",
       "source": "Tesla North",
       "date": "2026-12-20T22:29:44Z",
       "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5Mb284ellEVklZcGhsUXE2eHdPWVAwZ25kUGV6N216QjZjbzIzTUljY1lPZHQ4a1JJUzZPM1dKaEI4WUlsLXgzMEdOdG0ydFVzNEpnWHVFMzlLZW4wQXVWOUd4SjJBX0t0RUQ1eVJrUVlEb3R4c3dyUDUxdHVYUQ?oc=5"
-    },
-    {
-      "title": "Tesla launches Cybercab robotaxi service in Miami",
-      "source": "Mashable",
-      "date": "2026-12-20T20:28:31Z",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBqTjdiMktVUnM2WFc5bWxZLTZmaDhkeWRsQ01Hd3N0c2NMV1d3THFoWXcwZ18wMDl2NHA1VTdxV1p4Q2hXWHZFRVFUUmdmYTQ4SExJbUNrQUtYUQ?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab Gets Stumped By A Cat In Miami, Elon Musk Responds",
-      "source": "Motor1.com",
-      "date": "2026-12-20T19:39:09Z",
-      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbjVtakhWa2RWLW9ZRHBZR2R4SGtEWUNvbkxJUXU2eXlRb3R2ODlGa0pacUZUYTU1dzRGaXFhT2lFZ0dIcGoxZlJWMzB3M3FQc3M5QmN1bDR6eThDWlF2eF9GSS1UcFlNSi1HUQ?oc=5"
-    },
-    {
-      "title": "Bicyclist Stops Tesla Cybercab From Driving On Crowded Beachwalk: 'It Almost Hit A Young Mom With A Baby In A Stroller'",
-      "source": "Jalopnik",
-      "date": "2026-12-20T19:25:00Z",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPQVEyYmtSR1d2a2FPN3pBbEp1NGdKd3BFMUs2NUFEdGU3QWg5UUt0UDVXS0kzRk9BSUowT3AwSGhCZ3VUT3dKdUxxMEg1RExaNHRTMW90UDhZTDJrX0N4Y1M0N1E4WUEwdW5FRGk2NTF1N1Vfc0QzV1ZJZnc4UkhZYTZfczk4TVdwRjlEMFllNkRYeHBRM3lIaXNEU3dyS0dD?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab riders recount police chase during their \"robo-date\"",
-      "source": "Teslarati",
-      "date": "2026-12-20T18:55:04Z",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9sbnFNSnpwTGVCRGJuaDRXNWtiTF9FV0tjeDMzbG5mdnRjcHZZV0RfV0RGWnNFcXBLYUlLd3Jld196b3NpNFpOR1U5ZjdOX05mcHBfc3g2UmthMzdGLWFSWFJ1NDgwRi1ZMTcyUEJB?oc=5"
-    },
-    {
-      "title": "Tesla app update adds Cybercab support ahead of deliveries: what to know",
-      "source": "The News International",
-      "date": "2026-12-20T18:53:00Z",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVTZJTTYybVhKbVpNYXlscEszSlBYRGR5RGFHRWxCQkhnaE5OQ0pRS0R5a21aM0RQMGdzMkVIa19VbTM2SGZDWHZyNGdYWV9uNjVHdXBhWjh6VEdSSDhoX3ZPQ3lUWGpNZmlBWmwyQmxaYjJVV1htYUtHQ1YydFNhYUgtUnM2RW1ldFJReG9NWDZCb0NONVBlVnlubHliRk0xXy1TY2VSbTBVZEdUeVV5U2pTY9IBrwFBVV95cUxNWWhDN2JIOXN5cXJXTVJwclVqU0hrd2w3YlBWSldIQ0pZMWRBM1NjMlRyeXZoSkR3QWRRWl9ueXhUSWs3WFcxaXlCQUg5aml4X1VHaGtXdktKbERJcnU3cDgwV3YxMDFiU0dOZ3Btdkh2Yl81dXJHM19XaWpuZHRUY2xrSkN4eHVlQmxkcVUyNjJ2bkF2RllzMnltTEE1bW9mNWdxNXhtTzdZTGVoX2M0?oc=5"
-    },
-    {
-      "title": "Tesla Robotaxi vs. Waymo: What 339 Million Driverless Miles Reveal",
-      "source": "Coinpaper",
-      "date": "2026-12-20T18:35:43Z",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOdWVrTUtkbC12azdSb0ZNTTh6WTFrQWhnWGdjNFNOZ3ZSMTdweE1RV0haRjZoTTdnaExyLS0zeWo2YWVGekhXcUtXZ2x1UW9UaDZZRU4wd1lfWUtQWkpvUWtwSDNCeVZxMENSMDdYajRJbldnYVhQZnRBX09BUHQ1VlF4d1RadGtCcjRRLW5XcHlFVkJnQU5v?oc=5"
-    },
-    {
-      "title": "Tesla App Update Adds Cybercab Support Ahead of Deliveries",
-      "source": "Not a Tesla App",
-      "date": "2026-12-20T16:30:00Z",
-      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPQ1B6MUFJU1oxdXowc1FOam5VME9MMWxjRkVIcUdVZkE0NDhvZFhHNmNpOFoyQ05uX1FtbGdRNEZNbE02aHVTdmk0N2VjM3dzR1Fxakt1Q25MR2w1SnN5LTFoNHlEUTlHVDgwRkNnNnpOdmo2V0JZeFNGN2lZczdndHQ0TUZoR2tqd0pxZGx1YVRoUUphZ25mVjFEdEJoUQ?oc=5"
-    },
-    {
-      "title": "Tesla plans thousands of additional Giga Berlin hires for Cybercab production",
-      "source": "Drive Tesla Canada",
-      "date": "2026-12-20T16:19:00Z",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNcUNjSHRtb2RLb3pyLUpMTVBGUlg2Nlh5OEg1cjlZX0x1MkxHV0ZjRkY0RDUyb0JGYlhTcFRHMm9nVlR5amFZQjRwODJjeTBSTEoycHBzNm03cTJSb3Nsa0ZZdENwNzlDZzE2dFBoYWVVUlVQckxFZ1NULWFMd0o4RWk1ZTR1RDA?oc=5"
-    },
-    {
-      "title": "Tesla Robotaxi Rides Return to Parts of Round Rock After Cybercab Crash",
-      "source": "Drive Tesla Canada",
-      "date": "2026-12-20T15:41:32Z",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBkblF3bmNaU29PTG5WY1p6dGRTOWVLRHVHZjBJM21wbXgtUy1hcS04N21pdi1ZLW4tQlNyMDZpc0NLQU5yNlo1dUNsRTFkVjlSOTFxRnkzRk9FbzJnRVZUd3RPT2lDRjM5Y2R3bVVydmxsaVFpRVQtRkljcXZYS0k?oc=5"
-    },
-    {
-      "title": "Tesla\u2019s Robotaxi Counter Passes 16 Million Estimated Miles",
-      "source": "Tesla North",
-      "date": "2026-12-20T15:41:31Z",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNSDN5eDFwQnRqc0pqX3loWXhOYjlFRnREUjdfdkxTRUZQM0ZWRXFnOWVLVndIelVkWVNBMjZadEVMcWR4VlctXzUtSEZNRXhWVUxnQ0tFLVE4SVZsOXo0Nmg3ejBUYS04QzdEQUNNcjJycEtRU05mZERfYlhCQ3MxbkVBWW9hNWVSRUVfbQ?oc=5"
-    },
-    {
-      "title": "Tesla app update shows how personal Cybercabs will park, charge, and get serviced",
-      "source": "Drive Tesla Canada",
-      "date": "2026-12-20T15:08:00Z",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOHhuVGM4MFpoQ2FYSzZOWVUyM2plZ0NCRzBYRVZmY3ZVczljSDNDVDdyOWd4OWVSbTM2WVRiaGd6dmt4NmxwbWRjZmZwVTVoZVRNNWEySVZ6c1U0aVNSaFFRSWRwbDR4ZEFkMEx4c1p5U3FOdk5uaGZWdXJ2VTJicA?oc=5"
-    },
-    {
-      "title": "Giga Berlin Needs 4-Digit Hires for 2029 Cybercab Line",
-      "source": "shattered.io",
-      "date": "2026-12-20T12:33:18Z",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPZjRYZkZYYi1wXzk0cTRKWjNuZGx3SFhPRVp2ZlNVcGNUNXJQVnRUb1RmZEdpM3VvR0IyeURUeVI1cUNuNW1UMzdkeFZLaDhVNVdzNTdPckp5ZXVUdzUwOEdLOXRnZUFjamJTTDcwQ2ViV1Y4V0pLdjlfcU9GOS1EYU9LQVJycUF5bVlwQWZlenRLUlZ6NHU4SUV3?oc=5"
-    },
-    {
-      "title": "Tesla to Add Thousands of Workers at Giga Berlin for Cybercab Production",
-      "source": "Electric Vehicles",
-      "date": "2026-12-20T12:08:00Z",
-      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVFM0TzI0SUJWNzVKbTJzQmhFR00yWUVyR0tzaDN6eDJxZ2JaUlhMMWhyeTY1MU9TWk1OaWV6cVkyWEhoNThFakxGRVFqXy1uUXV3bll0dko5N3pBeXRpcm5OSlhMTExOTnB1b2lrcnBKLW56MW9vNGZzRmVWNGlsNWMzUmhQakVZRVk1eXg4YnNMRTF3aWY4TGNZQjhFX1pRUndDbzRIN0hhdmtJ?oc=5"
     }
   ]
 }
