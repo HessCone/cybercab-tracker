@@ -1,7 +1,73 @@
 {
   "about": "Cybercab sightings posted publicly on X. City-level only; each entry links to its source post.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "sightings": [
+    {
+      "id": "x-2135395294858621232",
+      "date": "2026-12-22",
+      "city": "Katy",
+      "state": "TX",
+      "lat": 29.786,
+      "lng": -95.824,
+      "source_url": "https://x.com/Lilian_Tsou/status/2135395294858621232",
+      "author": "@Lilian_Tsou",
+      "note": "Saw a Cybercab testing in Katy"
+    },
+    {
+      "id": "x-2135391027703750784",
+      "date": "2026-12-22",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/JosephHolguin/status/2135391027703750784",
+      "author": "@JosephHolguin",
+      "note": "Saw a Cybercab avoid a cut-in in Miami"
+    },
+    {
+      "id": "x-2135352050196062300",
+      "date": "2026-12-22",
+      "city": "Austin",
+      "state": "TX",
+      "lat": 30.267,
+      "lng": -97.743,
+      "source_url": "https://x.com/LorenzoValla16/status/2135352050196062300",
+      "author": "@LorenzoValla16",
+      "note": "Took a Cybercab ride in Austin"
+    },
+    {
+      "id": "x-2135257205209252169",
+      "date": "2026-12-22",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/TampaTerpy/status/2135257205209252169",
+      "author": "@TampaTerpy",
+      "note": "Rode a Cybercab to the Miami airport"
+    },
+    {
+      "id": "x-2135227357061423397",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/sodajunkie/status/2135227357061423397",
+      "author": "@sodajunkie",
+      "note": "Saw a Cybercab on a highway near New York City"
+    },
+    {
+      "id": "x-2135222219303252245",
+      "date": "2026-12-21",
+      "city": "Katy",
+      "state": "TX",
+      "lat": 29.786,
+      "lng": -95.824,
+      "source_url": "https://x.com/HanselRivera171/status/2135222219303252245",
+      "author": "@HanselRivera171",
+      "note": "Spotted a Cybercab training near Katy"
+    },
     {
       "id": "x-2135171986578194568",
       "date": "2026-12-21",
