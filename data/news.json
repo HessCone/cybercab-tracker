@@ -1,96 +1,96 @@
 {
-  "updated_at": "2026-12-22T14:00:13Z",
+  "updated_at": "2026-12-22T23:06:40Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
     {
-      "title": "Tesla could have its first Cybercab police vehicle in Texas",
+      "title": "Privately owned Tesla Cybercabs could circle the block while you shop, according to the latest app teardown",
+      "source": "TechRadar",
+      "date": "2026-12-22T23:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPYy0yMkdXcUstU3VjRi0wbWoxa1BmY1Q5ZzFjRGQtb2FXVlhXLXdJcjcxeERjZTBBZmljTXF4dFhTcXUtWDUzd0ZydjR3VXlVWWZjcTNfdnBjVjNBZktPZHNYallmNDh6eE9KclBrRE5FbmVVSXJuWjlITDE3Xy02UTJPUW53MzZuV2N3OXpyMHhYSE5DTDlUV2FpY3JFYUxXU2xkN1ozc3VrN1ZOMXBFckFJWDF3Q09PQVUzM2l6M0toZGxoUFIzbmhnY2ZGbFNaeXlSV1pOaGdaSVFNbWZaLWJaaTdVdE1qZDNzMGR1a0JmOWtNYTdV?oc=5"
+    },
+    {
+      "title": "Tesla Launches Robotaxi Referrals With Up to $150 in Monthly Ride Credits",
+      "source": "Tesla North",
+      "date": "2026-12-22T21:47:34Z",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQOVhrNElCUXFzN1oxMjVDVEczeWlmUjRBUThCel9LQlBlbHdkUkhtdEl1eDY4WjBBMl96amdKRGxkc2RVVU1ELUk0bU5ZMWlJQVRseFdpcl81TXBELTczMmJsQ3d6T29PclBUb0hmWHhSNFA3WHNFOHRxMnFHTFVKQXlCZTN0dw?oc=5"
+    },
+    {
+      "title": "The holy grail of rocketry: SpaceX recovers both Starship stages in Flight 16 (first time in aerospace history)",
+      "source": "Tesla Oracle",
+      "date": "2026-12-22T21:20:10Z",
+      "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNNmhFUWpvWFlublBsZExFM3h0OE1PVEJZSExJT1RDLW9fdG05eVl1VGpoa0paaGstbTluUDNrLXVsemdrR0hLUWJ4bkY4Y2NPOUI3dE1lSFRaaFlGTWUyN3VLeFlWWlBraTNRVTNpRm53cVlqWUxjeTlMWGR4eGUtMTJheHFGcGpNcEEtSXIwdVNYREhYUTJha0o4Mm8takVFRld3OXZreEhfekVDdDhVazhFVW5xd3ZpR0RPQVFZWHp2amVGUHlfdFpwU3U5NkZIMk52N3UtS2dPUFBiT28zbGpB?oc=5"
+    },
+    {
+      "title": "Tesla Used Prices Defy the Market Trends, Have They Already Become \"Appreciating Assets\"?",
+      "source": "autoevolution",
+      "date": "2026-12-22T21:05:52Z",
+      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPQ3lTNC1BTTNwLW1zV2UwTWxfbl92ODdZWmNBOUtvWGdBUl9PQ1FybnNFUnVNZDllLWoxVHQtSFZ3S3pHNGhHZFZCY2JuUHk3ZzFjcC1qQnBkbWw0amVlTGVFTTN5QVoxWXVFbzdiR1ZBN2V2Tk84TGJwVzBoMHVsVjhFX3RaZGhiMFdDWjhlVnRhMkIxeENnNUJOcF92bTUxbDNLMTZLdHRuWkJMenFVSm1EdkdiazBqR3RXcV9ZY25qSVZTNEhuX2hWOUQ?oc=5"
+    },
+    {
+      "title": "Tesla Launches Robotaxi Referrals: Here\u2019s What You Get",
+      "source": "Not a Tesla App",
+      "date": "2026-12-22T20:26:00Z",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPUGpUYzNVTXNvRXBiTC1JSS1pajZLSkxZRVNHMGtCX09YN2x5SFIyTTJLbGhjZTRmb0lPLVRDLThXM2FiVmtqS2NJN2RyOWpKUDBwc2NGVFYyVk02cFlpQnYyWV9iMGxoYndSbUVHNDdJdEdvaTlOSElLV2hNSUt1Mm5oYTlnaW1oUnY1OGFCZUphcXRIb3c?oc=5"
+    },
+    {
+      "title": "Tesla FSD V15.1.4 Release Notes (2026.44.25.11)",
+      "source": "Not a Tesla App",
+      "date": "2026-12-22T19:30:06Z",
+      "link": "https://www.notateslaapp.com/software-updates/version/2026.44.25.11/release-notes"
+    },
+    {
+      "title": "Tesla Model S/X Rumored to Get Reality View on Center Screen With FSD V15",
+      "source": "Not a Tesla App",
+      "date": "2026-12-22T18:32:00Z",
+      "link": "https://www.notateslaapp.com/news/5240/tesla-model-sx-rumored-to-get-fsd-v15-with-reality-view-on-center-screen"
+    },
+    {
+      "title": "Tesla Robotaxi Referral Program Launches With $10 Credits Per Friend",
+      "source": "BASENOR",
+      "date": "2026-12-22T18:04:31Z",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPMFVLZnZ5UXhDclB2ZWViaDVpcndJNzdyQ1hFZTg4S2NyLXVTS3JnWXFmWmZ4VGtvTUQ2SjF1ck52NVlISzhyMjIweFhPbDNVbUlfUEZaUF9iWWlvQ3pRdW5Mdmt3WnM2dmc2eHVwWnVkQ0FyMld4Q2x4Zk5UVE9qYXNxLXhIOE9QWEFxUDhXUmxvOFQ1aTh1cXFnZndfMEVCUWNVOQ?oc=5"
+    },
+    {
+      "title": "Tesla App Update 4.64 Adds Zoom Support for Visualizations, Improves Swipe Gestures and Adds Cybercab Support",
+      "source": "Not a Tesla App",
+      "date": "2026-12-22T16:33:03Z",
+      "link": "https://www.notateslaapp.com/tesla-app-updates/version/4.64.0/release-notes"
+    },
+    {
+      "title": "Tesla FSD Launches in Germany Ahead of EU-Wide Rollout",
+      "source": "Not a Tesla App",
+      "date": "2026-12-22T16:25:00Z",
+      "link": "https://www.notateslaapp.com/news/5237/tesla-fsd-launches-in-germany-ahead-of-eu-wide-rollout"
+    },
+    {
+      "title": "Tesla Assisted Driving gets first EU approval following bloc-wide green light",
       "source": "Teslarati",
-      "date": "2026-12-22T11:46:38Z",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNR01KMTIyU3hoOG0xZ0xsdW5sVlllYWFxMkFEMWFERXExWVAwNDFEQngzZVhFdmNyOUo5eWR0RVppNGdfb3Voa242T2FfbWNCYkV5eU5lQng1bFlieEhGQ1JwMU9wWlo2eWlrUE5oQlN1Y24yRWVqcEotZGp6SGZMeTJWdE9jdw?oc=5"
+      "date": "2026-12-22T16:05:56Z",
+      "link": "https://www.teslarati.com/tesla-assisted-driving-gets-first-approval-following-eu-wide-green-light-germany/"
+    },
+    {
+      "title": "Lyft Is the Real Loser in Wells Fargo\u2019s Tesla Robotaxi Math",
+      "source": "TIKR.com",
+      "date": "2026-12-22T15:37:14Z",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQTUttRWFWck95RkZHYlBqaW5kV21QTmx4MzFhUHVyWDZNWXJBVnBnVm45ei14Y1pPVXFhSXB6MWlRakYyTXpYX19ZSk1jaGlFZk9FRW1UU3dZR2E3QXd4TC02ZkJ1cnBhVi1qSndJeC1uRzJuV2hOc2NYM0lyYnVpWHNGV0VmVF9QcHZZTUJsV3FYOGVHaU44VGx3c2o3cW8xNEk2emc3Nk5oTGZSNk5lMS0zX2VLSkI4WnpDVGhRY3RNSXM?oc=5"
+    },
+    {
+      "title": "Tesla FSD (Supervised) \u2014 Rollout Starts in Germany",
+      "source": "Electric Vehicles",
+      "date": "2026-12-22T15:00:08Z",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQ2hhSktaNDhXOXNFZFhsRjF1Y3JTLUMyMU5xRmlmSGxHSlhZU1YtVjRKMGZ2dHhOQ2drWU9DMklJU1QwV1Rma1ZWaVdpak1rTjRaQ1lIWUFXVEdhZ3BEdW5BdHBUMVl4aGl3YmtkeWNwR0xDb1Q5N0E3bnpETDJrRFdLMFZiQjQySElCdkdLUEd2VEdBVy1uald2NDNiXzA?oc=5"
+    },
+    {
+      "title": "Is The Tesla Cybercab The Uber Eats Of Commuting?",
+      "source": "Transport Evolved",
+      "date": "2026-12-22T14:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUExTdUxRVGdTWDFZbFNWeFRpYjdxc2VhNWRQSm5JUjZ1RGFSb25Tc1pUYlYyWEpBZjh1Z1lPNUxUS216eWo5cGEya2U5NGhUb19oTkY4cC1JY1MxMW1hNlZtWUtwbGtRZnNTTk1wc1YtQTk1VE41TnNqb1FYblNiQUk2anN4dGRfTVAtelB0d0p3QlRGanhxMQ?oc=5"
     },
     {
       "title": "Tesla Cybercab hits the beach in Miami, where cyclist stops it on pedestrian-only walkway",
       "source": "Automotive News",
       "date": "2026-12-22T11:00:00Z",
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9NTXQtU1oxLWhCcTJ2TVN5SHQtWGpQT3JnanFIXzhSS0lTZlJVelpHczdvMFVCcDJ3cDM2VzNPOGFrMVNBdEZEWDBBM2d5cjZUcUxoXzdDSUZGQnlJeUlyTEVtUU83bzhvc0JOd1VxWVd6WDZMQzdWMnFB?oc=5"
-    },
-    {
-      "title": "Starship Flight 16: Starlink V3 satellites, booster catch, ship return to Starbase is a go, latest updates and videos",
-      "source": "Tesla Oracle",
-      "date": "2026-12-22T10:19:03Z",
-      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQOF9oZE5teVFzNDFYQXdfVFY2T1dOQXhuR0YxOTUwYkxKUE1KUUEwOE9JZ1N3RUFWOHVJRFVPa1BfVC16eEFVOW1wUGIyVF9jSEoteEtOQnV2dWNyeVZGSDVMMTliOE9uZ1VIa2ZheWZUVkRQWnRYbkROYUh5TlEwOHRiUXpNRDJISDA1MXJHQmh3b29mYWIxS0JCUzdGQUJCemtDT3dlQ292QTNFdU42MXFncWtoZjFHNmdvY2FoM21DUThJQTg4ejhKeFBlbXdhTTdhQ3YyZGY0OXdWRl9UNmNuVkZ4WHZE?oc=5"
-    },
-    {
-      "title": "Tesla Robotaxi Fleet Surpasses 17 Million Autonomous Miles",
-      "source": "BASENOR",
-      "date": "2026-12-22T08:04:17Z",
-      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaENDUW40NlItVzdLTVJaVk5nMC1iUWFFaDM3ZkR2Z1lFYVJPUDRkTGFHOG5TWThmdXktcFplWWtodEVEVDlwQ3ZjeUtpcGszQ0N3bEUxU2tyYmFfZFcyMWQ0cFhUV1NsT2pHR2lDQklHWnY0aWVUTUtpODRWRnR4bm43QXhLMWlrNXF1eldtdWJFbVQ2SkcwRw?oc=5"
-    },
-    {
-      "title": "Why Tesla\u2019s upcoming 48-stall V4 charging hub in Tampa is off limits to the public",
-      "source": "Teslarati",
-      "date": "2026-12-22T07:45:48Z",
-      "link": "https://www.teslarati.com/tesla-robotaxi-hub-tampa-permit/"
-    },
-    {
-      "title": "\ud83d\udea8 The first Tesla Cybercab Police Car? The Maverick County Sheriff's Office in T \u2014 Tesla Telemetry",
-      "source": "Howl.link",
-      "date": "2026-12-22T02:54:36Z",
-      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9MREFmWUZ0ZGZjX2tLRzk4WkdETWo2SWRBWGNZZFRuZHcyV1dQOXVGODA0SkowQ2tJS00w?oc=5"
-    },
-    {
-      "title": "Tesla Robotaxi: 16.77M Miles Logged, 17M Unconfirmed",
-      "source": "shattered.io",
-      "date": "2026-12-22T02:48:25Z",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTEN1Z0h4dGZPdkY2UzYwaExPeWMxWUVWOWVMOGNULWNzc1A0WjNUV3NJOVZrczdPaDRCLTNJcV9EZUJlOE4tWE1tMFJKOGZPZkJzNlhNbHF3QnNId2IwR0dsY0otLVZlSFE1RkllWjBQYndZOHM4cUFnYjNfREZKUmNsVkQwWUQxZFdKc1pPRUs3UXZSYllNVW9R?oc=5"
-    },
-    {
-      "title": "Tesla\u2019s Robotaxi Counter Passes 17 Million Estimated Miles",
-      "source": "Tesla North",
-      "date": "2026-12-22T02:25:32Z",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUTg0MDN3ZFBVLWJLa2JreXJFbjBmNkRkR2VxMmZSLUd0cjhMTWNZNVpUTXF0Q2FaYUdHRVRFRjNQd21hb3NobnNtMlV1ODl4T1BYWUFfRVI3R3c4MXFxaGFDVXM5SUo0ZXhnQTVmU1Y3X0V0TG5kbm1hSEpCVkpGQkhUOXRLR1lEU21IWg?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab Crash: 0 Injuries, Texas Review Unconfirmed",
-      "source": "shattered.io",
-      "date": "2026-12-22T01:43:25Z",
-      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMmRQNWk4VEUyNHRYcnU5M19URE9haG5JNzlVN3h6Qmtybzhsd19PdWdLa3BSYmNJVFJOaHFfLU11dGExMW4zVHNzSHRPenJVbjltT0otakx0TjgwSDdmejJ4RHFwMldIUXRYUlNaYWpvblE0Q0pfMHdTeEFld0tZYW54enZpMk5oRTh2LWFQWi04OWhEMmlvWVYySE8wcnps?oc=5"
-    },
-    {
-      "title": "A Driverless Tesla Cybercab Rolled Onto Miami Beach's Crowded Beachwalk\u2014Until a Cyclist Blocked Its Way",
-      "source": "MotorBiscuit",
-      "date": "2026-12-21T21:56:28Z",
-      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPV1l0b1JRSExVcktDc2RNcGFZWFhRUUtiZnllTHdzbjBwdE1CemFkSkdsYWZkbnJ5NXZFSFY4SS1OczhKUjBCUTloV0NEYzZoXzdubmFsZXFvRklFT3VKYVlEX2Q1TGxKSWw1b0xhTjVoS01qS21yM29tTjdaSnBJYW9POXpzMm05ajBFRG1WeUdCS0Zsdl9mS1RCcXdidGF4MGxGNHVURjh0ck1zbVdMa3pOV2w4RGxqWjZmSDNwcGl4cUZJeXY0T2VjZW0?oc=5"
-    },
-    {
-      "title": "Will Tesla Cybercabs \u201cCircle Nearby\u201d While You Shop? Not Likely",
-      "source": "Forbes",
-      "date": "2026-12-21T21:08:14Z",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1ZCM09RRHNCNXNCcElnLWxJeTNOMmN2YWN3QUJ1Y0dCa3Myc3A2RndvMjZLZkhLWkZyNE55aUkwY2xBSDRWZF8xM1lEckxmUmdTQkRuQ2tTQTVJdmFXd1hNVWw3QmFsNTlwUTlLNk1PX0IwMFRDNDdEdHFkcUh1cGhPR1k0QjBBOUVQYTMxWjhYdXp3djBoU3loZXF5eWREQnY3M2tHajBrWkw0ckpnQVhjS0w2VmM?oc=5"
-    },
-    {
-      "title": "Tesla (TSLA) Is Under Texas Safety Review After Cybercab Crash",
-      "source": "Yahoo Finance",
-      "date": "2026-12-21T20:05:48Z",
-      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRmlCVkFsQ09HejNtMkQ3SE5tTEF2cjdsbExnMWcxMW5NOTlxS3JBSFRsS1JDazktYkFXNmNoTUxPc0tQb3M1ZmVpaHdpU0VmZHRRaDlkMWs3X0hpWHJLaUI5Y1lTMW56YlNyLXk1WDlwRU84SFJfRWhSUllzSWtvdEY0R1NwZ284dDRnRXB2SFBiZGQxSlh1bzlB?oc=5"
-    },
-    {
-      "title": "Tesla Expected to Deliver First Cybercab in Next 48 Hours",
-      "source": "Not a Tesla App",
-      "date": "2026-12-21T19:12:00Z",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNSGpKdW4tT2xNdVZsSFhzYk9tdXZIQXlvRG1ac3R6U0tZR0tHNngycWJDYmNJODBJQy0xaUluQzZ2RHNralRMRlUxUmY0VzNERjNneVpDQUhvaWRyTHlTOENSNlJPUFZocTF0OTU5eXp5cm1UN0RiV0NlRjgzekt0SS00aEV4QnFReXRta0lOdnZPSXppVEN6X1U4bnM?oc=5"
-    },
-    {
-      "title": "Tesla Launches FSD in Switzerland Ahead of EU-Wide Rollout",
-      "source": "Not a Tesla App",
-      "date": "2026-12-21T17:17:00Z",
-      "link": "https://www.notateslaapp.com/news/5226/tesla-launches-fsd-in-switzerland-ahead-of-eu-wide-rollout"
-    },
-    {
-      "title": "Tesla\u2019s Cybercab deal is so bad, even a Tesla club president hesitated",
-      "source": "Electrek",
-      "date": "2026-12-21T15:10:38Z",
-      "link": "https://electrek.co/2026/12/21/tesla-first-cybercab-buyer-commercial-use-ban/"
     }
   ]
 }
