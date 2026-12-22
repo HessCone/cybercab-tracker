@@ -3,6 +3,50 @@
   "updated": "2026-12-21",
   "sightings": [
     {
+      "id": "x-2135171986578194568",
+      "date": "2026-12-21",
+      "city": "Pasadena",
+      "state": "CA",
+      "lat": 34.148,
+      "lng": -118.144,
+      "source_url": "https://x.com/AnthonyJCook2/status/2135171986578194568",
+      "author": "@AnthonyJCook2",
+      "note": "Saw a Cybercab carrying a passenger in Pasadena"
+    },
+    {
+      "id": "x-2135141957530009708",
+      "date": "2026-12-21",
+      "city": "Round Rock",
+      "state": "TX",
+      "lat": 30.509,
+      "lng": -97.679,
+      "source_url": "https://x.com/nocontextmode25/status/2135141957530009708",
+      "author": "@nocontextmode25",
+      "note": "Filmed a Cybercab with a safety driver in Round Rock"
+    },
+    {
+      "id": "x-2135126504493535343",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/SonsOfLib1776/status/2135126504493535343",
+      "author": "@SonsOfLib1776",
+      "note": "Spotted a Cybercab test vehicle in Brooklyn"
+    },
+    {
+      "id": "x-2135125807009857841",
+      "date": "2026-12-21",
+      "city": "New York",
+      "state": "NY",
+      "lat": 40.714,
+      "lng": -74.006,
+      "source_url": "https://x.com/TeslaXplored/status/2135125807009857841",
+      "author": "@TeslaXplored",
+      "note": "Spotted a Cybercab in New York City"
+    },
+    {
       "id": "x-2135118595491307690",
       "date": "2026-12-21",
       "city": "Austin",
