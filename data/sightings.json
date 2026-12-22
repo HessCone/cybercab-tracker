@@ -3,6 +3,61 @@
   "updated": "2026-12-22",
   "sightings": [
     {
+      "id": "x-2135453171329974508",
+      "date": "2026-12-22",
+      "city": "Las Vegas",
+      "state": "NV",
+      "lat": 36.17,
+      "lng": -115.14,
+      "source_url": "https://x.com/TomBrantley11/status/2135453171329974508",
+      "author": "@TomBrantley11",
+      "note": "Spotted a Cybercab in Las Vegas"
+    },
+    {
+      "id": "x-2135441443443425488",
+      "date": "2026-12-22",
+      "city": "Miami",
+      "state": "FL",
+      "lat": 25.762,
+      "lng": -80.192,
+      "source_url": "https://x.com/tricknole/status/2135441443443425488",
+      "author": "@tricknole",
+      "note": "Saw a Cybercab in Miami"
+    },
+    {
+      "id": "x-2135417238295396712",
+      "date": "2026-12-22",
+      "city": "Katy",
+      "state": "TX",
+      "lat": 29.786,
+      "lng": -95.824,
+      "source_url": "https://x.com/HanselRivera171/status/2135417238295396712",
+      "author": "@HanselRivera171",
+      "note": "Spotted a Cybercab testing near Katy"
+    },
+    {
+      "id": "x-2135416701114364413",
+      "date": "2026-12-22",
+      "city": "Phoenix",
+      "state": "AZ",
+      "lat": 33.448,
+      "lng": -112.074,
+      "source_url": "https://x.com/R1Stephanie/status/2135416701114364413",
+      "author": "@R1Stephanie",
+      "note": "Saw a Cybercab in Phoenix"
+    },
+    {
+      "id": "x-2135402821919068640",
+      "date": "2026-12-22",
+      "city": "La Habra",
+      "state": "CA",
+      "lat": 33.932,
+      "lng": -117.946,
+      "source_url": "https://x.com/scbemasti/status/2135402821919068640",
+      "author": "@scbemasti",
+      "note": "Spotted a Cybercab in La Habra"
+    },
+    {
       "id": "x-2135395294858621232",
       "date": "2026-12-22",
       "city": "Katy",
