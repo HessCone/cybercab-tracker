@@ -1,7 +1,61 @@
 {
-  "updated_at": "2026-12-22T00:36:21Z",
+  "updated_at": "2026-12-22T14:00:13Z",
   "about": "Recent headlines about Cybercab and Tesla Robotaxi. Written by fetch_news.py from public RSS feeds. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Tesla could have its first Cybercab police vehicle in Texas",
+      "source": "Teslarati",
+      "date": "2026-12-22T11:46:38Z",
+      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNR01KMTIyU3hoOG0xZ0xsdW5sVlllYWFxMkFEMWFERXExWVAwNDFEQngzZVhFdmNyOUo5eWR0RVppNGdfb3Voa242T2FfbWNCYkV5eU5lQng1bFlieEhGQ1JwMU9wWlo2eWlrUE5oQlN1Y24yRWVqcEotZGp6SGZMeTJWdE9jdw?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab hits the beach in Miami, where cyclist stops it on pedestrian-only walkway",
+      "source": "Automotive News",
+      "date": "2026-12-22T11:00:00Z",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9NTXQtU1oxLWhCcTJ2TVN5SHQtWGpQT3JnanFIXzhSS0lTZlJVelpHczdvMFVCcDJ3cDM2VzNPOGFrMVNBdEZEWDBBM2d5cjZUcUxoXzdDSUZGQnlJeUlyTEVtUU83bzhvc0JOd1VxWVd6WDZMQzdWMnFB?oc=5"
+    },
+    {
+      "title": "Starship Flight 16: Starlink V3 satellites, booster catch, ship return to Starbase is a go, latest updates and videos",
+      "source": "Tesla Oracle",
+      "date": "2026-12-22T10:19:03Z",
+      "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQOF9oZE5teVFzNDFYQXdfVFY2T1dOQXhuR0YxOTUwYkxKUE1KUUEwOE9JZ1N3RUFWOHVJRFVPa1BfVC16eEFVOW1wUGIyVF9jSEoteEtOQnV2dWNyeVZGSDVMMTliOE9uZ1VIa2ZheWZUVkRQWnRYbkROYUh5TlEwOHRiUXpNRDJISDA1MXJHQmh3b29mYWIxS0JCUzdGQUJCemtDT3dlQ292QTNFdU42MXFncWtoZjFHNmdvY2FoM21DUThJQTg4ejhKeFBlbXdhTTdhQ3YyZGY0OXdWRl9UNmNuVkZ4WHZE?oc=5"
+    },
+    {
+      "title": "Tesla Robotaxi Fleet Surpasses 17 Million Autonomous Miles",
+      "source": "BASENOR",
+      "date": "2026-12-22T08:04:17Z",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQaENDUW40NlItVzdLTVJaVk5nMC1iUWFFaDM3ZkR2Z1lFYVJPUDRkTGFHOG5TWThmdXktcFplWWtodEVEVDlwQ3ZjeUtpcGszQ0N3bEUxU2tyYmFfZFcyMWQ0cFhUV1NsT2pHR2lDQklHWnY0aWVUTUtpODRWRnR4bm43QXhLMWlrNXF1eldtdWJFbVQ2SkcwRw?oc=5"
+    },
+    {
+      "title": "Why Tesla\u2019s upcoming 48-stall V4 charging hub in Tampa is off limits to the public",
+      "source": "Teslarati",
+      "date": "2026-12-22T07:45:48Z",
+      "link": "https://www.teslarati.com/tesla-robotaxi-hub-tampa-permit/"
+    },
+    {
+      "title": "\ud83d\udea8 The first Tesla Cybercab Police Car? The Maverick County Sheriff's Office in T \u2014 Tesla Telemetry",
+      "source": "Howl.link",
+      "date": "2026-12-22T02:54:36Z",
+      "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9MREFmWUZ0ZGZjX2tLRzk4WkdETWo2SWRBWGNZZFRuZHcyV1dQOXVGODA0SkowQ2tJS00w?oc=5"
+    },
+    {
+      "title": "Tesla Robotaxi: 16.77M Miles Logged, 17M Unconfirmed",
+      "source": "shattered.io",
+      "date": "2026-12-22T02:48:25Z",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTEN1Z0h4dGZPdkY2UzYwaExPeWMxWUVWOWVMOGNULWNzc1A0WjNUV3NJOVZrczdPaDRCLTNJcV9EZUJlOE4tWE1tMFJKOGZPZkJzNlhNbHF3QnNId2IwR0dsY0otLVZlSFE1RkllWjBQYndZOHM4cUFnYjNfREZKUmNsVkQwWUQxZFdKc1pPRUs3UXZSYllNVW9R?oc=5"
+    },
+    {
+      "title": "Tesla\u2019s Robotaxi Counter Passes 17 Million Estimated Miles",
+      "source": "Tesla North",
+      "date": "2026-12-22T02:25:32Z",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUTg0MDN3ZFBVLWJLa2JreXJFbjBmNkRkR2VxMmZSLUd0cjhMTWNZNVpUTXF0Q2FaYUdHRVRFRjNQd21hb3NobnNtMlV1ODl4T1BYWUFfRVI3R3c4MXFxaGFDVXM5SUo0ZXhnQTVmU1Y3X0V0TG5kbm1hSEpCVkpGQkhUOXRLR1lEU21IWg?oc=5"
+    },
+    {
+      "title": "Tesla Cybercab Crash: 0 Injuries, Texas Review Unconfirmed",
+      "source": "shattered.io",
+      "date": "2026-12-22T01:43:25Z",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMmRQNWk4VEUyNHRYcnU5M19URE9haG5JNzlVN3h6Qmtybzhsd19PdWdLa3BSYmNJVFJOaHFfLU11dGExMW4zVHNzSHRPenJVbjltT0otakx0TjgwSDdmejJ4RHFwMldIUXRYUlNaYWpvblE0Q0pfMHdTeEFld0tZYW54enZpMk5oRTh2LWFQWi04OWhEMmlvWVYySE8wcnps?oc=5"
+    },
     {
       "title": "A Driverless Tesla Cybercab Rolled Onto Miami Beach's Crowded Beachwalk\u2014Until a Cyclist Blocked Its Way",
       "source": "MotorBiscuit",
@@ -15,10 +69,10 @@
       "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1ZCM09RRHNCNXNCcElnLWxJeTNOMmN2YWN3QUJ1Y0dCa3Myc3A2RndvMjZLZkhLWkZyNE55aUkwY2xBSDRWZF8xM1lEckxmUmdTQkRuQ2tTQTVJdmFXd1hNVWw3QmFsNTlwUTlLNk1PX0IwMFRDNDdEdHFkcUh1cGhPR1k0QjBBOUVQYTMxWjhYdXp3djBoU3loZXF5eWREQnY3M2tHajBrWkw0ckpnQVhjS0w2VmM?oc=5"
     },
     {
-      "title": "Tesla could have its first Cybercab police vehicle in Texas",
-      "source": "Teslarati",
-      "date": "2026-12-21T19:31:22Z",
-      "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNR01KMTIyU3hoOG0xZ0xsdW5sVlllYWFxMkFEMWFERXExWVAwNDFEQngzZVhFdmNyOUo5eWR0RVppNGdfb3Voa242T2FfbWNCYkV5eU5lQng1bFlieEhGQ1JwMU9wWlo2eWlrUE5oQlN1Y24yRWVqcEotZGp6SGZMeTJWdE9jdw?oc=5"
+      "title": "Tesla (TSLA) Is Under Texas Safety Review After Cybercab Crash",
+      "source": "Yahoo Finance",
+      "date": "2026-12-21T20:05:48Z",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRmlCVkFsQ09HejNtMkQ3SE5tTEF2cjdsbExnMWcxMW5NOTlxS3JBSFRsS1JDazktYkFXNmNoTUxPc0tQb3M1ZmVpaHdpU0VmZHRRaDlkMWs3X0hpWHJLaUI5Y1lTMW56YlNyLXk1WDlwRU84SFJfRWhSUllzSWtvdEY0R1NwZ284dDRnRXB2SFBiZGQxSlh1bzlB?oc=5"
     },
     {
       "title": "Tesla Expected to Deliver First Cybercab in Next 48 Hours",
@@ -37,60 +91,6 @@
       "source": "Electrek",
       "date": "2026-12-21T15:10:38Z",
       "link": "https://electrek.co/2026/12/21/tesla-first-cybercab-buyer-commercial-use-ban/"
-    },
-    {
-      "title": "Tesla Plans to Add Thousands of Workers at Giga Berlin for Cybercab Production as Plant Manager Details EUR3 Billion Expansion",
-      "source": "Auto Spies",
-      "date": "2026-12-21T15:06:59Z",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5hdTNHWWFTTUF0N0ZKYTlxS19rS0VILW9NOFFlWjV6TldyRGgxaG94Rm4wclFMR3lHWVhYM0N5cnpKb05RZzhEaERkU0tvTlJlcE9Md28zdnU4c0JsY0lLcHplTUdJYlFuaFNpQ0JB?oc=5"
-    },
-    {
-      "title": "2027 Tesla Cars: What\u2019s New, What\u2019s Next, What\u2019s Gone",
-      "source": "MotorTrend",
-      "date": "2026-12-21T15:01:57Z",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBqd0R4TTJ5NkdBZlc3aUhYb2ZZa0NTcE5udFhuaGMxYVpOb2FKUkNuc3BIcXlnbzdxTGdBdEdRRVZ6X296RnpTTnV6YlJCczJENjhQeVRsLXZ5am9DZFRhOWhQdWVUWkFPeVFMMkNFS182TTYzZW9pbm96dmNDQQ?oc=5"
-    },
-    {
-      "title": "Meet the First Buyer of Tesla\u2019s Cybercab | The Wall Street Journal - newspaper",
-      "source": "Magzter",
-      "date": "2026-12-21T11:35:58Z",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQVTd5eGc3c0Nsc0dJSHlvS0JOamtja1FXSFByTWFFTnc4YnpPMkpCc1ozanMwS3FMbnJSQ0R1NFhTYTZYRzZ5VURBTVBDaWlVMUVxSkhtYjNWVTZkWXBWeTl2am90aFF5ZTBwNVQ5MlFJY2ZUTHo2cnZOUjdWZ0hIRUIzZEtCLVVoZ3FvMUdxT0F4d1QzbVc4bmRoakpqdmFxTFFqYlpvaEQ?oc=5"
-    },
-    {
-      "title": "Inside the $29,990 Tesla Cybercab as the first U.S. customers await delivery",
-      "source": "TopElectricSUV",
-      "date": "2026-12-21T11:35:35Z",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1DOG1xeG9TLXNmdG5qbVJkUkdiNzFDZ2ZoNktQR0xCaFRQZVl4QVBIWm1LczhqM0czWHVvUlc5a1RpNTRUVFFkdG93NUhuc0VNWE9nUjM1MG9WSXNGQVBJcmVtSEJPUHRnYUlrdk14UE41dw?oc=5"
-    },
-    {
-      "title": "Tesla Cybercab Parking: 4 Options, 1 Empty-Miles Catch",
-      "source": "shattered.io",
-      "date": "2026-12-21T10:46:53Z",
-      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeXBXbkx5RndGUHI1akNRa19JbVZsM2QtX19TdV9GQTRmVUZ2cEhSelpjQXVhNFAzYWEzdldBSDM3SzlOY0xDbmNYNWJSdks5YVd4UG1wR3U5NEpVZnRTZGVfWm1vaDdnRC1FMTVaMDRfSGdJalllaVFqX0J4cU9zYU9DNG95WExvOFJ4Ukc3bFpfMnc5MHFacHpUdW0?oc=5"
-    },
-    {
-      "title": "Tesla\u2019s Cybercab Has A Clever Parking Trick With An Obvious Downside",
-      "source": "InsideEVs",
-      "date": "2026-12-21T10:27:00Z",
-      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5QN0JwaDFreGF1MGJFWlJOSm45cDdkcmFTT1l0N0poQVJ3YTJTcmlnTXptcGt0QzZOZjdILVZORnQ5eVVWT1JzdjZENHhMWHBZSlpzR1Q0R0xoTGF6eFRZYnpKSm4xWnZjRm9ibUpqN2hDNWlOejFvT05aT0cwdw?oc=5"
-    },
-    {
-      "title": "Tesla to Expand Berlin Plant for Cybercab, Plans Thousands of New Hires and \u20ac3 Billion Investment",
-      "source": "BigGo Finance",
-      "date": "2026-12-21T08:56:00Z",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE0yTV9UVVRtOURRdWRwanZrdGpWSW4tNFZLM1lRS0tDQ0RXU3ZVTEJfUmRMZVdqSndaZDJKZ3JOUWh2Z0pWRURBWG13RF8yQTNHbHFTRFVWY0d2cTB6UndHTDVySXRwaHBmSF9nVHpRbGhoa3diU0E?oc=5"
-    },
-    {
-      "title": "Giga Berlin Cybercab Hall: \u20ac3B for 1M Units a Year",
-      "source": "shattered.io",
-      "date": "2026-12-21T08:48:23Z",
-      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNaEJScGVwN3dQckFZai1Vd2NER0todUVxRGJIcFh4X21sYmpCdUxMb0NGdDdnT2UtRHE3Q0R2RE5uZ1RpdHhveUdBRF9RMXFLT2xVV0huRk0zMWRjWUp0N2MtcUg4dDU4b0ttaGp6d196WEliNTdVdUFqZUpfV01aaGJxc2JjTkZEeDRCT3Axa2RFdDFyUGE5QmNBeS1vT2J2NElTZlBHMnA?oc=5"
-    },
-    {
-      "title": "Key facts: Tesla's system gets EU backing; plans about \u20ac3B Cybercab hall; Seaport lifts target to $483",
-      "source": "TradingView",
-      "date": "2026-12-21T08:00:00Z",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNN1Exc2gtLTRFaWZBMHFkOEFmbFJPNzdYUXU2MlUtcmphUHpfYXBBeHR3TE1rSGNBMjIxeUo5TDhUc2pmNlZyUVJkczZpVFFqOTB0SGQ2S256amdsbjZNZUFaN3dVOXJLUFA5QlB2eGVPYXpPeGZoQ2RrZUpxcmVCeGR3Y3dDNkxUR0ROT1NlQTBpM0NzTUcySkh1Zk9Gamh2VlhnX1ctU3NsQ2N0MFdvY0dmdmdmeWhnY2EwYjQwYno3NTZmRkJzWU4yM01VUTU5eW15Q0VJMkp6SllSQjBKQkMzak1IN1dERGg1ZWhOWHA?oc=5"
     }
   ]
 }
