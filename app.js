@@ -147,7 +147,81 @@
     yearsAndBatches(latest);
     timeline(hist);
     explorer(latest);
+    renderRecordDay(rows, latest);
+    renderTexasMilestone(c.cybercab, hist);
     refreshTracked();
+  }
+
+  function nextMultiple(n, step) {
+    return (Math.floor(n / step) + 1) * step;
+  }
+  function renderTexasMilestone(count, hist) {
+    const title = $("tx-mile-title");
+    const line = $("tx-mile-line");
+    const paceEl = $("tx-mile-pace");
+    const bar = $("tx-mile-bar");
+    if (!title || typeof count !== "number") return;
+    const next = nextMultiple(count, 500);
+    const remain = next - count;
+    const pct = Math.max(0, Math.min(100, (count / next) * 100));
+    title.textContent = fmt(count) + " → " + fmt(next);
+    line.textContent = fmt(remain) + " more to " + fmt(next) + " · " + pct.toFixed(1) + "% of the way there";
+    if (bar) bar.style.width = pct + "%";
+    if (!paceEl) return;
+    const end = hist && hist.length ? hist[hist.length - 1] : null;
+    if (!end) { paceEl.textContent = ""; return; }
+    const cutoff = Date.parse(end.t) - 7 * 86400e3;
+    const start = [...hist].reverse().find(h => Date.parse(h.t) <= cutoff);
+    if (!start) { paceEl.textContent = "Not enough history yet for a 7-day pace."; return; }
+    const days = (Date.parse(end.t) - Date.parse(start.t)) / 86400e3;
+    const pace = days > 0 ? (end.cybercab - start.cybercab) / days : 0;
+    if (!(pace > 0)) {
+      paceEl.textContent = "Waiting for next DMV batch";
+      return;
+    }
+    const eta = new Date(Date.parse(end.t) + (remain / pace) * 86400e3);
+    const when = eta.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: TZ });
+    paceEl.textContent = "7-day pace: " + pace.toFixed(1) + " Cybercabs a day. At that pace, " + fmt(next) + " lands around " + when + " CT.";
+  }
+  function renderUsaMilestone(total) {
+    const title = $("us-mile-title");
+    const line = $("us-mile-line");
+    const bar = $("us-mile-bar");
+    if (!title || typeof total !== "number") return;
+    const next = nextMultiple(total, 1000);
+    const remain = next - total;
+    const pct = Math.max(0, Math.min(100, (total / next) * 100));
+    title.textContent = fmt(total) + " → " + fmt(next);
+    line.textContent = fmt(remain) + " more to " + fmt(next) + " · " + pct.toFixed(1) + "% of the way there";
+    if (bar) bar.style.width = pct + "%";
+  }
+  function renderRecordDay(rows, latest) {
+    const el = $("record-day");
+    if (!el) return;
+    if (!rows || !rows.length) { el.hidden = true; return; }
+    let best = rows[0];
+    rows.forEach(r => { if (r.cc > best.cc) best = r; });
+    const last = rows[rows.length - 1];
+    const bits = [];
+    const dayLabel = iso => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: TZ });
+    if (best && best.cc > 0) {
+      bits.push(`<p class="record-pill">Biggest day <span>+${fmt(best.cc)}</span> Cybercabs · ${esc(dayLabel(best.t))}</p>`);
+    }
+    if (last && last.cc > 0) {
+      bits.push(`<p class="record-pill">Latest day <span>+${fmt(last.cc)}</span> Cybercabs · ${esc(dayLabel(last.t))}</p>`);
+    }
+    el.innerHTML = bits.join("");
+    el.hidden = !bits.length;
+  }
+  function updateFleetShare() {
+    const btn = $("share-fleet");
+    if (!btn || !state || !state.latest) return;
+    const rows = currentRows();
+    if (!rows) return;
+    const usa = usTracked(rows).total;
+    const tx = state.latest.counts.cybercab;
+    const text = "Texas Cybercabs: " + fmt(tx) + ". USA total tracked: " + fmt(usa) + ". @robotaxi https://hesscone.github.io/cybercab-tracker/";
+    btn.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
   }
 
   // ---------- charts ----------
@@ -677,6 +751,8 @@
       return;
     }
     paintUsTotal(rows);
+    renderUsaMilestone(usTracked(rows).total);
+    updateFleetShare();
     if (zonesData) paintStates();
     if (zoneMap) drawStateLabels();
   }
@@ -1154,6 +1230,7 @@
       groups.get(key).push(s);
     });
     if (countEl) countEl.textContent = sightingSummary(sorted.length, groups.size);
+    renderLeaderboard(groups);
     const map = ensureSightingsMap();
     if (map) {
       Object.values(sightLayers).forEach(layer => map.removeLayer(layer));
@@ -1202,16 +1279,112 @@
         const layer = sightLayers[btn.dataset.city];
         if (!layer || !sightingsMap) return;
         const ll = layer.getLatLng();
-        sightingsMap.setView(ll, Math.max(sightingsMap.getZoom(), 6), { animate: !reduceMotion });
-        layer.openPopup();
+        focusSightingCity(btn.dataset.city);
       });
     });
   }
+  let boardShowAll = false;
+  function cityKey(city, state) {
+    return String(city).trim().toLowerCase() + "|" + String(state).trim().toLowerCase();
+  }
+  function focusSightingCity(key) {
+    const layer = sightLayers[key];
+    if (!layer || !sightingsMap) return;
+    sightingsHoldFrame = false;
+    const ll = layer.getLatLng();
+    sightingsMap.setView(ll, Math.max(sightingsMap.getZoom(), 6), { animate: !reduceMotion });
+    layer.openPopup();
+  }
+  function renderLeaderboard(groups) {
+    const el = $("sight-board");
+    if (!el) return;
+    const ranked = [...groups.entries()].map(([key, items]) => ({
+      key,
+      city: String(items[0].city).trim(),
+      state: String(items[0].state).trim(),
+      n: items.length,
+    })).sort((a, b) => b.n - a.n || a.city.localeCompare(b.city));
+    if (!ranked.length) {
+      el.innerHTML = "<h3>Top cities</h3><p class=\"note\">No cities to rank yet.</p>";
+      return;
+    }
+    const shown = boardShowAll ? ranked : ranked.slice(0, 10);
+    el.innerHTML = "<h3>Top cities</h3><ol class=\"board-list\">" + shown.map((row, i) =>
+      `<li><button type="button" class="board-row" data-city="${esc(row.key)}"><span class="board-rank">${i + 1}</span><span class="board-city">${esc(row.city)}, ${esc(row.state)}</span><span class="board-n">${fmt(row.n)}</span></button></li>`
+    ).join("") + "</ol>" + (ranked.length > 10 ? `<button type="button" class="btn btn-ghost board-more" id="board-more">${boardShowAll ? "Show top 10" : "Show all " + ranked.length}</button>` : "");
+    el.querySelectorAll(".board-row").forEach(btn => btn.addEventListener("click", () => focusSightingCity(btn.dataset.city)));
+    const more = $("board-more");
+    if (more) more.onclick = () => { boardShowAll = !boardShowAll; renderLeaderboard(groups); };
+  }
+
+  let dropMode = false, dropMarker = null, dropBusy = false;
+  function tweetUrl(text) {
+    return "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
+  }
+  function setDropMode(on) {
+    dropMode = on;
+    const btn = $("drop-pin");
+    const note = $("drop-note");
+    const mapEl = $("sightings-map");
+    if (btn) { btn.setAttribute("aria-pressed", on ? "true" : "false"); btn.textContent = on ? "Drop a pin: on" : "Drop a pin"; }
+    if (note) note.hidden = !on;
+    if (mapEl) mapEl.classList.toggle("dropping", on);
+  }
+  function showDropCard(html) {
+    const card = $("drop-card");
+    if (!card) return;
+    card.hidden = false;
+    card.innerHTML = html;
+  }
+  async function lookupCity(lat, lng) {
+    const url = "https://nominatim.openstreetmap.org/reverse?format=json&lat=" + encodeURIComponent(lat) + "&lon=" + encodeURIComponent(lng) + "&zoom=10";
+    const r = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!r.ok) throw new Error("nominatim " + r.status);
+    const data = await r.json();
+    const a = (data && data.address) || {};
+    const city = a.city || a.town || a.village || a.municipality || a.hamlet || "";
+    const state = a.state || "";
+    if (!city) return null;
+    return { city: String(city), state: String(state) };
+  }
+  function bindDropPin() {
+    const btn = $("drop-pin");
+    if (btn) btn.onclick = () => setDropMode(!dropMode);
+    const map = ensureSightingsMap();
+    if (!map || map._dropBound) return;
+    map._dropBound = true;
+    map.on("click", async e => {
+      if (!dropMode || dropBusy) return;
+      dropBusy = true;
+      const lat = e.latlng.lat, lng = e.latlng.lng;
+      if (dropMarker) sightingsMap.removeLayer(dropMarker);
+      dropMarker = L.marker([lat, lng], {
+        icon: L.divIcon({ className: "drop-pin-wrap", html: '<span class="drop-pin"></span>', iconSize: [18, 18], iconAnchor: [9, 18] }),
+        keyboard: false,
+      }).addTo(sightingsMap);
+      showDropCard("<p>Looking up the city…</p>");
+      try {
+        const found = await lookupCity(lat, lng);
+        if (!found) {
+          showDropCard("<p>Could not name a city for that spot. Try a nearby city center, or post on X and type the city yourself.</p>");
+        } else {
+          const label = found.state ? found.city + ", " + found.state : found.city;
+          const text = "Spotted a Cybercab! 🚕📍 City: " + label + " @HessCone";
+          showDropCard(`<p>City-level match: <b>${esc(label)}</b></p><a class="btn btn-primary" href="${esc(tweetUrl(text))}" target="_blank" rel="noopener">Post on X</a>`);
+        }
+      } catch (err) {
+        showDropCard("<p>City lookup is unavailable right now. You can still post on X and type the city.</p>");
+      }
+      dropBusy = false;
+    });
+  }
+
   async function loadSightings() {
     try {
       const data = await getJSON("sightings.json");
       const rows = Array.isArray(data && data.sightings) ? data.sightings.filter(validSighting) : [];
       renderSightings(rows);
+      bindDropPin();
     } catch (err) {
       console.error(err);
       const countEl = $("sight-count");

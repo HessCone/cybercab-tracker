@@ -484,3 +484,41 @@ details.fold .table-wrap{margin-top:0}
   .sight-count{white-space:normal}
   #sightings-map{height:300px;min-height:260px;border-radius:14px}
 }
+
+.milestones{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:stretch;margin:0 0 18px}
+.mile-card{border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(180deg, rgba(255,236,190,.065), rgba(16,13,10,.82));box-shadow:var(--shadow)}
+[data-theme="light"] .mile-card{background:linear-gradient(180deg, rgba(255,252,246,.92), rgba(255,248,236,.96))}
+.mile-card h2{font-size:22px;margin:4px 0 10px}
+.mile-bar{height:10px;border-radius:999px;background:var(--track);overflow:hidden}
+.mile-bar span{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#f8e7b0,#e0b04a)}
+.mile-line,.mile-pace{margin-top:8px;font-size:13.5px;color:var(--muted);line-height:1.4}
+.mile-pace{color:var(--faint)}
+.mile-share{align-self:center;white-space:nowrap}
+.record-day{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.record-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(224,176,74,.45);background:rgba(224,176,74,.1);color:var(--text);font-size:13.5px;font-weight:650}
+.record-pill span{color:var(--c2);font-variant-numeric:tabular-nums}
+.sight-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.sight-privacy{margin:0;font-size:13px;color:var(--warn)}
+.drop-card{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(224,176,74,.08)}
+.drop-card p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.drop-card b{color:var(--text)}
+.sight-layout{grid-template-columns:minmax(0,1.35fr) minmax(200px,.62fr) minmax(220px,.7fr)}
+.sight-board{min-width:0;border:1px solid var(--line);border-radius:16px;padding:12px;background:rgba(0,0,0,.14)}
+[data-theme="light"] .sight-board{background:var(--card2)}
+.sight-board h3{font-size:14px;margin:0 0 8px}
+.board-list{list-style:none;display:flex;flex-direction:column;gap:4px;margin:0;max-height:360px;overflow:auto}
+.board-row{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;width:100%;padding:7px 8px;border:0;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.board-row:hover,.board-row:focus-visible{background:rgba(232,197,107,.1);outline:none}
+.board-rank{color:var(--c2);font-weight:750;font-variant-numeric:tabular-nums}
+.board-city{font-size:13.5px;font-weight:650}
+.board-n{color:var(--muted);font-variant-numeric:tabular-nums;font-size:13px}
+.board-more{margin-top:8px}
+.drop-pin-wrap{background:transparent;border:none}
+.drop-pin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#f6d98a;border:2px solid #1a1206;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+#sightings-map.dropping{cursor:crosshair}
+@media (max-width:900px){
+  .milestones{grid-template-columns:1fr}
+  .mile-share{justify-self:start}
+  .sight-layout{grid-template-columns:1fr}
+  .board-list{max-height:none}
+}

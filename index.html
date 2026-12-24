@@ -28,7 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <script>try{var t=localStorage.getItem("cc-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin>
-<link rel="stylesheet" href="style.css?v=sightings">
+<link rel="stylesheet" href="style.css?v=upgrades">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23110e0a'/><circle cx='16' cy='16' r='10' fill='none' stroke='%23e0b04a' stroke-width='1.6'/><circle cx='16' cy='16' r='5.5' fill='none' stroke='%23f6d98a' stroke-width='1.6'/><circle cx='16' cy='16' r='1.7' fill='%23f6d98a'/><path d='M16 16 L16 6 A10 10 0 0 1 24.6 10.6 Z' fill='%23e0b04a'/></svg>">
 </head>
 <body>
@@ -84,6 +84,22 @@
       <ul class="us-breakdown" id="us-breakdown"></ul>
       <p class="note" id="us-total-note"></p>
     </aside>
+    <section class="milestones" id="milestones" aria-label="Fleet milestones">
+      <div class="mile-card">
+        <p class="eyebrow"><span class="dash"></span>Texas Cybercabs</p>
+        <h2 id="tx-mile-title">Next milestone</h2>
+        <div class="mile-bar" aria-hidden="true"><span id="tx-mile-bar"></span></div>
+        <p class="mile-line" id="tx-mile-line">Loading the Texas roster…</p>
+        <p class="mile-pace" id="tx-mile-pace"></p>
+      </div>
+      <div class="mile-card">
+        <p class="eyebrow"><span class="dash"></span>USA total tracked</p>
+        <h2 id="us-mile-title">Next milestone</h2>
+        <div class="mile-bar" aria-hidden="true"><span id="us-mile-bar"></span></div>
+        <p class="mile-line" id="us-mile-line">Loading the US total…</p>
+      </div>
+      <a class="btn btn-primary mile-share" id="share-fleet" target="_blank" rel="noopener">Share on X</a>
+    </section>
     <section class="miles" id="miles" aria-label="Autonomous miles">
       <p class="eyebrow"><span class="dash"></span>Tesla · Robotaxi fleet</p>
       <h2>Autonomous miles</h2>
@@ -188,10 +204,16 @@
       </div>
       <p class="sight-count" id="sight-count">0 sightings in 0 cities</p>
     </div>
+    <div class="sight-toolbar">
+      <button type="button" class="btn btn-ghost" id="drop-pin" aria-pressed="false">Drop a pin</button>
+      <p class="sight-privacy" id="drop-note" hidden>City-level only — please don't drop a pin on a home address</p>
+    </div>
+    <div class="drop-card" id="drop-card" hidden></div>
     <div class="sight-layout">
       <div class="sight-map-wrap">
         <div id="sightings-map" role="img" aria-label="Map of cities where people on X reported a Cybercab"></div>
       </div>
+      <div class="sight-board" id="sight-board"><p class="note">Loading cities…</p></div>
       <div class="sight-side">
         <div id="sight-list"><p class="sight-empty">No sightings logged yet. Be the first!</p></div>
         <div class="sight-cta">
@@ -247,6 +269,8 @@
       <div class="split-foot"><span>Cybercab share of the Texas roster</span><b id="share">—</b></div>
     </aside>
   </section>
+
+  <div class="record-day" id="record-day" hidden></div>
 
   <section class="stats" aria-label="Texas DMV roster numbers">
     <article class="stat">
@@ -459,6 +483,6 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin></script>
-<script src="app.js?v=sightings"></script>
+<script src="app.js?v=upgrades"></script>
 </body>
 </html>
