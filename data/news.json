@@ -1,12 +1,24 @@
 {
-  "updated_at": "2026-12-25T13:55:25Z",
+  "updated_at": "2026-12-25T19:53:45Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
     {
-      "title": "Report: Tesla delivers first Cybercabs to Austin buyers with autonomous self-driving handover",
+      "title": "Report: Tesla's Robotaxi fleet has grown from 15% to ~50% of Waymo's size in 90 days, pacing to surpass Waymo in H1 2027",
+      "source": "@SawyerMerritt",
+      "date": "2026-12-25T19:37:51Z",
+      "link": "https://x.com/SawyerMerritt/status/2136546987633725620"
+    },
+    {
+      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
       "source": "X News",
-      "date": "2026-12-25T13:50:16Z",
+      "date": "2026-12-25T17:39:14Z",
       "link": "https://x.com/i/trending/2135577910983467499"
+    },
+    {
+      "title": "Report: First Cybercab buyer says Tesla offered to charge his vehicle for him at Superchargers",
+      "source": "@InsideEVs",
+      "date": "2026-12-25T15:29:26Z",
+      "link": "https://x.com/InsideEVs/status/2136484470937067865"
     },
     {
       "title": "Report: 777 Cybercab sightings logged in Austin on Dec. 24, including 23 test vehicles",
@@ -79,18 +91,6 @@
       "source": "@niccruzpatane",
       "date": "2026-12-24T16:21:38Z",
       "link": "https://x.com/niccruzpatane/status/2136135221536038974"
-    },
-    {
-      "title": "Report: Tesla App update 4.64 adds Cybercab support alongside visualization zoom and swipe improvements",
-      "source": "@NotATeslaApp",
-      "date": "2026-12-24T15:43:00Z",
-      "link": "https://x.com/NotATeslaApp/status/2136125496740168049"
-    },
-    {
-      "title": "Report: Tesla Cybercab window sticker highlights Canada's role in Robotaxi production",
-      "source": "@DriveTeslaca",
-      "date": "2026-12-24T15:14:00Z",
-      "link": "https://x.com/DriveTeslaca/status/2136118199817248875"
     }
   ]
 }
