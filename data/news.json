@@ -1,7 +1,31 @@
 {
-  "updated_at": "2026-12-25T01:48:04Z",
+  "updated_at": "2026-12-25T13:55:25Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: Tesla delivers first Cybercabs to Austin buyers with autonomous self-driving handover",
+      "source": "X News",
+      "date": "2026-12-25T13:50:16Z",
+      "link": "https://x.com/i/trending/2135577910983467499"
+    },
+    {
+      "title": "Report: 777 Cybercab sightings logged in Austin on Dec. 24, including 23 test vehicles",
+      "source": "@CybercabSpotter",
+      "date": "2026-12-25T11:30:01Z",
+      "link": "https://x.com/CybercabSpotter/status/2136424219487416567"
+    },
+    {
+      "title": "Report: Tesla Robotaxi passes 18 million autonomous miles, pacing 2.72 million miles per week",
+      "source": "@Rustavi",
+      "date": "2026-12-25T11:19:59Z",
+      "link": "https://x.com/Rustavi/status/2136421696554824167"
+    },
+    {
+      "title": "Report: Tesla Robotaxi spotted driving in Miami with detached left rear tire; circumstances unconfirmed",
+      "source": "@TeslaZoa",
+      "date": "2026-12-25T11:19:14Z",
+      "link": "https://x.com/TeslaZoa/status/2136421504711885026"
+    },
     {
       "title": "Report: Tesla adds Day and Afternoon Robotaxi Fleet Support shifts in Saint Petersburg, Florida",
       "source": "@teslayoda",
@@ -67,30 +91,6 @@
       "source": "@DriveTeslaca",
       "date": "2026-12-24T15:14:00Z",
       "link": "https://x.com/DriveTeslaca/status/2136118199817248875"
-    },
-    {
-      "title": "Report: Tesla confirms point-to-drive feature is coming to Cybercab",
-      "source": "@DriveTeslaca",
-      "date": "2026-12-24T14:13:00Z",
-      "link": "https://x.com/DriveTeslaca/status/2136102848316498356"
-    },
-    {
-      "title": "Report: First look at FSD v15 and Reality View running in a Tesla Cybercab",
-      "source": "@DriveTeslaca",
-      "date": "2026-12-24T00:18:59Z",
-      "link": "https://x.com/DriveTeslaca/status/2135892960722235792"
-    },
-    {
-      "title": "Tesla AI head Ashok Elluswamy highlights the second privately-owned Cybercab",
-      "source": "@aelluswamy",
-      "date": "2026-12-24T00:02:30Z",
-      "link": "https://x.com/aelluswamy/status/2135888810974298267"
-    },
-    {
-      "title": "Report: Delivered Cybercab runs FSD 15.1.6 on software build 2026.44.25.12",
-      "source": "@DirtyTesLa",
-      "date": "2026-12-23T23:11:04Z",
-      "link": "https://x.com/DirtyTesLa/status/2135875867951993027"
     }
   ]
 }
