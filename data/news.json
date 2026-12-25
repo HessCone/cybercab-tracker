@@ -1,7 +1,37 @@
 {
-  "updated_at": "2026-12-24T19:54:12Z",
+  "updated_at": "2026-12-25T01:48:04Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: Tesla adds Day and Afternoon Robotaxi Fleet Support shifts in Saint Petersburg, Florida",
+      "source": "@teslayoda",
+      "date": "2026-12-24T23:38:06Z",
+      "link": "https://x.com/teslayoda/status/2136245059289010324"
+    },
+    {
+      "title": "Report: Cybercab's on-screen manual joystick controls allow small moves at up to 2 mph",
+      "source": "@NotATeslaApp",
+      "date": "2026-12-24T21:28:19Z",
+      "link": "https://x.com/NotATeslaApp/status/2136212398260519001"
+    },
+    {
+      "title": "Report: Dozens of badged Robotaxis, including ~46 Cybercabs and 20+ Model Ys, spotted at Plano, TX service center",
+      "source": "@TeslaNewswire",
+      "date": "2026-12-24T20:43:23Z",
+      "link": "https://x.com/TeslaNewswire/status/2136201090848972872"
+    },
+    {
+      "title": "Report: Tesla Cybercab earns 176 MPGe combined rating, topping U.S. EV efficiency",
+      "source": "X News",
+      "date": "2026-12-24T20:40:55Z",
+      "link": "https://x.com/i/trending/2136198687261139060"
+    },
+    {
+      "title": "Report: Tesla Cybercab Rider Guide confirms factory-integrated Starlink hardware is standard on units built since November 2026",
+      "source": "@Teslarati",
+      "date": "2026-12-24T20:06:31Z",
+      "link": "https://x.com/Teslarati/status/2136191815007043749"
+    },
     {
       "title": "Report: First Cybercab owner @MattHolm3 says insurance is $120/month, about a third of his other cars",
       "source": "@teslaownersSV",
@@ -61,36 +91,6 @@
       "source": "@DirtyTesLa",
       "date": "2026-12-23T23:11:04Z",
       "link": "https://x.com/DirtyTesLa/status/2135875867951993027"
-    },
-    {
-      "title": "Report: First look at Cybercab ownership controls in the Tesla app, including parking and staffed Superchargers",
-      "source": "@NotATeslaApp",
-      "date": "2026-12-23T21:55:11Z",
-      "link": "https://x.com/NotATeslaApp/status/2135856772250562746"
-    },
-    {
-      "title": "Report: Tesla registers a record 416 Cybercabs to the Texas Robotaxi registry",
-      "source": "@DriveTeslaca",
-      "date": "2026-12-23T21:02:10Z",
-      "link": "https://x.com/DriveTeslaca/status/2135843432287650015"
-    },
-    {
-      "title": "Report: Tesla eyes 2027 Robotaxi launch in Hamburg as Assisted Driving rolls out in Germany",
-      "source": "X News",
-      "date": "2026-12-23T19:22:32Z",
-      "link": "https://x.com/i/trending/2135766960684081308"
-    },
-    {
-      "title": "Tesla says Cybercab manual controls were developed with Austin first responders to be intuitive and easy to use",
-      "source": "@robotaxi",
-      "date": "2026-12-23T18:43:17Z",
-      "link": "https://x.com/robotaxi/status/2135808480124731705"
-    },
-    {
-      "title": "Elon Musk confirms Tesla's first Cybercab delivery to an external customer",
-      "source": "@elonmusk",
-      "date": "2026-12-23T17:07:07Z",
-      "link": "https://x.com/elonmusk/status/2135784277367533998"
     }
   ]
 }
