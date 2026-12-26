@@ -1,7 +1,37 @@
 {
-  "updated_at": "2026-12-26T01:50:02Z",
+  "updated_at": "2026-12-26T13:48:45Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: Tesla Cybercab service now covers 690 square miles in Austin, more than 4.5x Waymo's 151 square miles",
+      "source": "X News",
+      "date": "2026-12-26T12:48:53Z",
+      "link": "https://x.com/i/trending/2136649608130712014"
+    },
+    {
+      "title": "Report: 639 Cybercab sightings logged in Austin on Dec. 25, including 26 test vehicle sightings",
+      "source": "@CybercabSpotter",
+      "date": "2026-12-26T11:30:01Z",
+      "link": "https://x.com/CybercabSpotter/status/2136786608649122158"
+    },
+    {
+      "title": "Report: About 46 badged Cybercabs spotted at Tesla's Plano, TX Service Center north of the Dallas Robotaxi geofence",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T05:10:23Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136691068670460015"
+    },
+    {
+      "title": "Report: Japan's transport ministry (MLIT) updates rules effective Dec. 27 so driverless vehicles without a driver's seat no longer need a steering wheel, pedals, or mirrors",
+      "source": "@TeslaHype",
+      "date": "2026-12-26T04:35:19Z",
+      "link": "https://x.com/TeslaHype/status/2136682245905654136"
+    },
+    {
+      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
+      "source": "X News",
+      "date": "2026-12-26T01:58:57Z",
+      "link": "https://x.com/i/trending/2135577910983467499"
+    },
     {
       "title": "Report: Cybercab spotted testing in Newark, New Jersey, adding to recent December sightings in Fort Lee, Englewood, and Springfield",
       "source": "@RobotaxiRadar",
@@ -25,12 +55,6 @@
       "source": "@RobotaxiRadar",
       "date": "2026-12-26T01:13:49Z",
       "link": "https://x.com/RobotaxiRadar/status/2136631534081708165"
-    },
-    {
-      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
-      "source": "X News",
-      "date": "2026-12-26T00:57:07Z",
-      "link": "https://x.com/i/trending/2135577910983467499"
     },
     {
       "title": "Report: Tesla is now hiring around-the-clock Robotaxi Fleet Support shifts (day, afternoon, night) in St. Petersburg, FL, with 5 private Supercharger sites planned around Tampa",
@@ -67,30 +91,6 @@
       "source": "@InsideEVs",
       "date": "2026-12-25T15:29:26Z",
       "link": "https://x.com/InsideEVs/status/2136484470937067865"
-    },
-    {
-      "title": "Report: 777 Cybercab sightings logged in Austin on Dec. 24, including 23 test vehicles",
-      "source": "@CybercabSpotter",
-      "date": "2026-12-25T11:30:01Z",
-      "link": "https://x.com/CybercabSpotter/status/2136424219487416567"
-    },
-    {
-      "title": "Report: Tesla Robotaxi passes 18 million autonomous miles, pacing 2.72 million miles per week",
-      "source": "@Rustavi",
-      "date": "2026-12-25T11:19:59Z",
-      "link": "https://x.com/Rustavi/status/2136421696554824167"
-    },
-    {
-      "title": "Report: Tesla Robotaxi spotted driving in Miami with detached left rear tire; circumstances unconfirmed",
-      "source": "@TeslaZoa",
-      "date": "2026-12-25T11:19:14Z",
-      "link": "https://x.com/TeslaZoa/status/2136421504711885026"
-    },
-    {
-      "title": "Report: Cybercab's on-screen manual joystick controls allow small moves at up to 2 mph",
-      "source": "@NotATeslaApp",
-      "date": "2026-12-24T21:28:19Z",
-      "link": "https://x.com/NotATeslaApp/status/2136212398260519001"
     }
   ]
 }
