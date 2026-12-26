@@ -483,6 +483,7 @@ details.fold .table-wrap{margin-top:0}
   .photo-credit{padding:9px 12px 11px}
   .sight-count{white-space:normal}
   #sightings-map{height:300px;min-height:260px;border-radius:14px}
+  .sight-filters .search,.sight-filters select{flex:1 1 100%}
 }
 
 .milestones{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:stretch;margin:0 0 18px}
@@ -498,6 +499,14 @@ details.fold .table-wrap{margin-top:0}
 .record-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid rgba(224,176,74,.45);background:rgba(224,176,74,.1);color:var(--text);font-size:13.5px;font-weight:650}
 .record-pill span{color:var(--c2);font-variant-numeric:tabular-nums}
 .sight-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.sight-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sight-filters .search{flex:1 1 180px;width:auto}
+.sight-filters select{background:var(--card2);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;font:inherit;font-size:13.5px;min-height:42px}
+.sight-filters .btn{min-height:42px}
+.sight-match{margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.board-share{margin-top:8px}
+.hot-pin-wrap{background:transparent;border:none}
+.hot-pin{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(246,217,138,.95),rgba(224,176,74,.35) 62%,rgba(224,176,74,0) 74%);color:#1a1206;font-weight:750;font-size:11px;box-shadow:0 0 18px rgba(224,176,74,.55)}
 .sight-privacy{margin:0;font-size:13px;color:var(--warn)}
 .drop-card{margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(224,176,74,.08)}
 .drop-card p{margin:0 0 8px;font-size:14px;color:var(--muted)}

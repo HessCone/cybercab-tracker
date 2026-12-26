@@ -210,6 +210,10 @@
     if (last && last.cc > 0) {
       bits.push(`<p class="record-pill">Latest day <span>+${fmt(last.cc)}</span> Cybercabs · ${esc(dayLabel(last.t))}</p>`);
     }
+    if (best && best.cc > 0) {
+      const text = "Biggest Texas Cybercab day: +" + fmt(best.cc) + " on " + dayLabel(best.t) + ". @robotaxi https://hesscone.github.io/cybercab-tracker/";
+      bits.push(`<a class="btn btn-ghost" id="share-record" target="_blank" rel="noopener" href="${esc(tweetUrl(text))}">Share on X</a>`);
+    }
     el.innerHTML = bits.join("");
     el.hidden = !bits.length;
   }
@@ -233,6 +237,7 @@
     $("ro-y").textContent = fmt(pt.modely);
     $("ro-cp").textContent = pt.total ? (pt.cybercab / pt.total * 100).toFixed(0) + "%" : "";
     $("ro-yp").textContent = pt.total ? (pt.modely / pt.total * 100).toFixed(0) + "%" : "";
+    $("ro-ratio").textContent = pt.modely ? (pt.cybercab / pt.modely).toFixed(1) + "×" : "—";
   };
   const resetReadout = () => {
     const { latest } = state;
@@ -269,22 +274,59 @@
     const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
     const xMin = rangeDays ? Date.parse(state.latest.checked_at) - rangeDays * 86400e3 : undefined;
 
+    const lastByDay = new Map();
+    hist.forEach(h => lastByDay.set(dayKey(h.t), h));
+    const bigJumps = rows.filter(r => r.cc >= 200).sort((a, b) => b.cc - a.cc);
+    const jumpPoints = bigJumps.map(r => {
+      const h = lastByDay.get(r.k);
+      if (!h) return null;
+      return { x: Date.parse(h.t), y: h.cybercab + h.modely, p: h, jump: r.cc };
+    }).filter(Boolean);
+    const jumpNote = $("growth-jump");
+    if (jumpNote) {
+      const ratio = state.latest.counts.modely ? (state.latest.counts.cybercab / state.latest.counts.modely).toFixed(1) : "—";
+      const jumpBits = bigJumps.slice(0, 3).map(r => "+" + fmt(r.cc) + " on " + fmtCT(r.t, { month: "short", day: "numeric", year: "numeric" }));
+      jumpNote.textContent = jumpBits.length
+        ? "Cybercabs are " + ratio + "× the Model Y count on the Texas roster. Gold markers flag the big Cybercab days: " + jumpBits.join(", ") + "."
+        : "Cybercabs are " + ratio + "× the Model Y count on the Texas roster.";
+    }
     charts.growth = new Chart($("chart").getContext("2d"), {
       type: "line",
       data: { datasets: [
         { label: "Model Y", data: mk("modely"), borderColor: cY, backgroundColor: rgba(cY, .28), fill: "origin", borderWidth: 2, tension: 0, ...styleFor(cY) },
         { label: "Cybercab", data: mk("cybercab"), borderColor: cC, backgroundColor: rgba(cC, .38), fill: "-1", borderWidth: 2, tension: 0, ...styleFor(cC) },
+        { label: "Big jump", data: jumpPoints, borderColor: "#f6d98a", backgroundColor: "#f6d98a", pointRadius: 7, pointHoverRadius: 9, showLine: false, fill: false, stack: "jump" },
       ]},
       options: {
         maintainAspectRatio: false, animation: { duration: 500 },
         interaction: { mode: "index", intersect: false },
         onHover: (e, els) => {
           if (els && els.length) {
-            const p = els[0].element.$context.raw.p;
+            const raw = els[0].element.$context.raw;
+            const p = raw.p;
+            if (!p) return;
             readout(p, fmtCT(p.t, { month: "short", day: "numeric", year: "numeric" }) + (p.backfilled ? " · from an @fsd_database post" : ""));
           }
         },
-        plugins: { legend: { display: false }, tooltip: { enabled: false } },
+        plugins: { legend: { display: false }, tooltip: {
+          enabled: true,
+          backgroundColor: css("--tip"), titleColor: css("--text"), bodyColor: css("--muted"), borderColor: css("--line"), borderWidth: 1, padding: 10,
+          callbacks: {
+            title: items => {
+              const p = items[0] && items[0].raw && items[0].raw.p;
+              return p ? fmtCT(p.t, { month: "short", day: "numeric", year: "numeric" }) : "";
+            },
+            label: item => {
+              const p = item.raw && item.raw.p;
+              if (!p) return "";
+              if (item.dataset.label === "Big jump") return " Cybercab jump: +" + fmt(item.raw.jump);
+              const ratio = p.modely ? (p.cybercab / p.modely).toFixed(1) + "×" : "—";
+              if (item.dataset.label === "Cybercab") return " Cybercab: " + fmt(p.cybercab) + " · ratio " + ratio;
+              if (item.dataset.label === "Model Y") return " Model Y: " + fmt(p.modely);
+              return " " + item.dataset.label + ": " + fmt(item.parsed.y);
+            },
+          },
+        } },
         scales: {
           x: { type: "time", min: xMin, time: { tooltipFormat: "PP" }, grid: { display: false }, border: { color: grid }, ticks: { maxRotation: 0, autoSkipPadding: 24 } },
           y: { stacked: true, beginAtZero: true, grid: { color: grid }, border: { display: false }, ticks: { callback: v => fmt(v), maxTicksLimit: 6 } },
@@ -1219,9 +1261,67 @@
     else map.fitBounds(L.latLngBounds(bounds).pad(0.12), { padding: [28, 28], animate: false });
     sightingsFraming = false;
   }
+  let sightingsAll = [];
+  let sightQuery = "";
+  let sightState = "";
+  let hotspotMode = false;
+  function filteredSightings() {
+    const q = sightQuery.trim().toLowerCase();
+    return sightingsAll.filter(s => {
+      if (sightState && String(s.state).trim() !== sightState) return false;
+      if (!q) return true;
+      return String(s.city).toLowerCase().includes(q) || String(s.state).toLowerCase().includes(q);
+    });
+  }
+  function fillStateFilter() {
+    const sel = $("sight-state");
+    if (!sel) return;
+    const states = [...new Set(sightingsAll.map(s => String(s.state).trim()).filter(Boolean))].sort();
+    const current = sightState;
+    sel.innerHTML = '<option value="">All states</option>' + states.map(st => `<option value="${esc(st)}">${esc(st)}</option>`).join("");
+    sel.value = states.includes(current) ? current : "";
+    sightState = sel.value;
+  }
+  function applySightingFilters() {
+    renderSightings(filteredSightings());
+  }
+  function bindSightingFilters() {
+    const search = $("sight-search");
+    const sel = $("sight-state");
+    const clear = $("sight-clear");
+    const hot = $("hotspot-toggle");
+    if (search && !search._bound) {
+      search._bound = true;
+      search.addEventListener("input", () => { sightQuery = search.value; applySightingFilters(); });
+    }
+    if (sel && !sel._bound) {
+      sel._bound = true;
+      sel.addEventListener("change", () => { sightState = sel.value; applySightingFilters(); });
+    }
+    if (clear && !clear._bound) {
+      clear._bound = true;
+      clear.onclick = () => {
+        sightQuery = "";
+        sightState = "";
+        if (search) search.value = "";
+        if (sel) sel.value = "";
+        applySightingFilters();
+      };
+    }
+    if (hot && !hot._bound) {
+      hot._bound = true;
+      hot.onclick = () => {
+        hotspotMode = !hotspotMode;
+        hot.setAttribute("aria-pressed", hotspotMode ? "true" : "false");
+        hot.textContent = hotspotMode ? "Sighting pins" : "Next City hotspots";
+        applySightingFilters();
+      };
+    }
+  }
   function renderSightings(rows) {
     const listEl = $("sight-list");
     const countEl = $("sight-count");
+    const matchEl = $("sight-match");
     const sorted = rows.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
     const groups = new Map();
     sorted.forEach(s => {
@@ -1229,7 +1329,11 @@
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(s);
     });
-    if (countEl) countEl.textContent = sightingSummary(sorted.length, groups.size);
+    if (countEl) countEl.textContent = sightingSummary(sightingsAll.length, new Set(sightingsAll.map(s => String(s.city).trim().toLowerCase() + "|" + String(s.state).trim().toLowerCase())).size);
+    if (matchEl) {
+      const filtering = !!(sightQuery.trim() || sightState);
+      matchEl.textContent = filtering ? sightingSummary(sorted.length, groups.size) + " match" : sightingSummary(sorted.length, groups.size);
+    }
     renderLeaderboard(groups);
     const map = ensureSightingsMap();
     if (map) {
@@ -1240,19 +1344,30 @@
         const pin = items[0];
         const lat = Number(pin.lat), lng = Number(pin.lng);
         const n = items.length;
-        const icon = L.divIcon({
-          className: "sight-pin-wrap",
-          html: `<span class="sight-pin${n > 1 ? " many" : ""}">${n > 1 ? esc(String(n)) : ""}</span>`,
-          iconSize: n > 1 ? [30, 30] : [16, 16],
-          iconAnchor: n > 1 ? [15, 15] : [8, 8],
-          popupAnchor: [0, n > 1 ? -16 : -10],
-        });
+        const rank = [...groups.values()].filter(other => other.length > n).length + 1;
+        const hotSize = Math.max(28, Math.min(64, 22 + n * 6));
+        const icon = hotspotMode
+          ? L.divIcon({
+              className: "hot-pin-wrap",
+              html: `<span class="hot-pin" style="width:${hotSize}px;height:${hotSize}px">${esc(String(n))}</span>`,
+              iconSize: [hotSize, hotSize],
+              iconAnchor: [hotSize / 2, hotSize / 2],
+              popupAnchor: [0, -hotSize / 2],
+            })
+          : L.divIcon({
+              className: "sight-pin-wrap",
+              html: `<span class="sight-pin${n > 1 ? " many" : ""}">${n > 1 ? esc(String(n)) : ""}</span>`,
+              iconSize: n > 1 ? [30, 30] : [16, 16],
+              iconAnchor: n > 1 ? [15, 15] : [8, 8],
+              popupAnchor: [0, n > 1 ? -16 : -10],
+            });
         const lines = items.map(s => {
           const note = String(s.note || "").trim();
           return `<li><b>${esc(prettyDay(s.date))}</b><span>@${esc(xHandle(s.author))}</span>${note ? `<span class="sight-note">${esc(note)}</span>` : ""}<a href="${esc(xPostUrl(s.source_url))}" target="_blank" rel="noopener">View post</a></li>`;
         }).join("");
         const marker = L.marker([lat, lng], { icon, keyboard: true, title: pin.city + ", " + pin.state })
-          .bindPopup(`<div class="sight-pop"><b>${esc(String(pin.city).trim())}, ${esc(String(pin.state).trim())}</b><ul>${lines}</ul></div>`, { maxWidth: 280 });
+          .bindPopup(`<div class="sight-pop"><b>${esc(String(pin.city).trim())}, ${esc(String(pin.state).trim())}</b>${hotspotMode ? `<p>Rank ${rank} · ${fmt(n)} sighting${n === 1 ? "" : "s"}</p>` : ""}<ul>${lines}</ul></div>`, { maxWidth: 280 });
+        if (hotspotMode) marker.bindTooltip(esc(String(pin.city).trim()) + ", " + esc(String(pin.state).trim()) + " · " + fmt(n) + " sighting" + (n === 1 ? "" : "s") + " · rank " + rank);
         marker.addTo(map);
         sightLayers[key] = marker;
         bounds.push([lat, lng]);
@@ -1264,7 +1379,9 @@
     }
     if (!listEl) return;
     if (!sorted.length) {
-      listEl.innerHTML = '<p class="sight-empty">No sightings logged yet. Be the first!</p>';
+      listEl.innerHTML = sightingsAll.length
+        ? '<p class="sight-empty">No sightings match that search.</p>'
+        : '<p class="sight-empty">No sightings logged yet. Be the first!</p>';
       return;
     }
     const shown = sorted.slice(0, 8);
@@ -1309,9 +1426,12 @@
       return;
     }
     const shown = boardShowAll ? ranked : ranked.slice(0, 10);
+    const top = ranked[0];
+    const shareText = "Top sighting city: " + top.city + ", " + top.state + " with " + fmt(top.n) + " sightings. @robotaxi https://hesscone.github.io/cybercab-tracker/";
     el.innerHTML = "<h3>Top cities</h3><ol class=\"board-list\">" + shown.map((row, i) =>
       `<li><button type="button" class="board-row" data-city="${esc(row.key)}"><span class="board-rank">${i + 1}</span><span class="board-city">${esc(row.city)}, ${esc(row.state)}</span><span class="board-n">${fmt(row.n)}</span></button></li>`
-    ).join("") + "</ol>" + (ranked.length > 10 ? `<button type="button" class="btn btn-ghost board-more" id="board-more">${boardShowAll ? "Show top 10" : "Show all " + ranked.length}</button>` : "");
+    ).join("") + "</ol>" + (ranked.length > 10 ? `<button type="button" class="btn btn-ghost board-more" id="board-more">${boardShowAll ? "Show top 10" : "Show all " + ranked.length}</button>` : "")
+      + `<a class="btn btn-ghost board-share" target="_blank" rel="noopener" href="${esc(tweetUrl(shareText))}">Share on X</a>`;
     el.querySelectorAll(".board-row").forEach(btn => btn.addEventListener("click", () => focusSightingCity(btn.dataset.city)));
     const more = $("board-more");
     if (more) more.onclick = () => { boardShowAll = !boardShowAll; renderLeaderboard(groups); };
@@ -1382,8 +1502,10 @@
   async function loadSightings() {
     try {
       const data = await getJSON("sightings.json");
-      const rows = Array.isArray(data && data.sightings) ? data.sightings.filter(validSighting) : [];
-      renderSightings(rows);
+      sightingsAll = Array.isArray(data && data.sightings) ? data.sightings.filter(validSighting) : [];
+      fillStateFilter();
+      bindSightingFilters();
+      renderSightings(filteredSightings());
       bindDropPin();
     } catch (err) {
       console.error(err);
