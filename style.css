@@ -357,6 +357,8 @@ details.fold .table-wrap{margin-top:0}
 .miles-fsd{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:62em;line-height:1.5;padding-top:12px;border-top:1px solid var(--line2)}
 .miles-fsd b{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
 
+.news-filters{flex-wrap:wrap;max-width:100%;border-radius:18px}
+.btn[hidden],.timelapse-controls[hidden],.sight-timelapse [hidden]{display:none!important}
 .news-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .news-card{display:flex;flex-direction:column;gap:8px;padding:16px 16px 14px;border-radius:16px;border-left:3px solid var(--gold);color:inherit;text-decoration:none;min-height:132px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
 .news-card:hover{text-decoration:none;transform:translateY(-3px);border-color:rgba(246,217,138,.7);box-shadow:0 16px 36px rgba(224,176,74,.14)}
@@ -436,7 +438,8 @@ details.fold .table-wrap{margin-top:0}
 .shot{display:flex;flex-direction:column;grid-column:span 2;border-radius:16px;transition:transform .2s ease,border-color .2s ease}
 .shot-wide{grid-column:span 3}
 .shot:hover{transform:translateY(-2px);border-color:rgba(246,217,138,.45)}
-.shot img{aspect-ratio:3/2}
+.shot img{aspect-ratio:3/2;cursor:pointer}
+.shot img:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .shot .photo-credit{margin-top:auto}
 
 .sight-count{margin:0;font-size:14px;font-weight:700;color:var(--c2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -530,4 +533,41 @@ details.fold .table-wrap{margin-top:0}
   .mile-share{justify-self:start}
   .sight-layout{grid-template-columns:1fr}
   .board-list{max-height:none}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sight-timelapse{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.timelapse-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 280px}
+.timelapse-slider-wrap{flex:1 1 160px;min-width:140px}
+.timelapse-slider-wrap input[type="range"]{width:100%;accent-color:var(--gold)}
+.timelapse-date{margin:0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.year-card{border:1px solid var(--line);border-radius:16px;padding:14px;background:rgba(0,0,0,.12)}
+[data-theme="light"] .year-card{background:var(--card2)}
+.year-card h3{margin:0 0 8px;font-size:14px}
+.year-stat{font-size:28px;font-weight:720;letter-spacing:-.03em;color:var(--c2);font-variant-numeric:tabular-nums;line-height:1.1}
+.year-card p,.year-card li{font-size:13.5px;color:var(--muted);line-height:1.45}
+.year-card ol,.year-card ul{margin:8px 0 0;padding-left:18px}
+.year-card li{margin:0 0 6px}
+.year-card b{color:var(--text);font-weight:650}
+.photo-viewer{position:fixed;inset:0;z-index:80;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:56px 12px 28px;background:rgba(8,6,4,.92)}
+.photo-viewer[hidden]{display:none}
+.photo-viewer-stage{margin:0;max-height:calc(100vh - 96px);display:flex;flex-direction:column;min-width:0}
+.photo-viewer-stage img{display:block;width:100%;max-height:calc(100vh - 180px);object-fit:contain;background:#0c0a08;border-radius:12px}
+.photo-viewer .photo-credit{padding:10px 4px 0}
+.photo-viewer-close{position:absolute;top:12px;right:12px}
+.photo-viewer-nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);font-size:28px;line-height:1;cursor:pointer}
+.photo-viewer-count{position:absolute;left:16px;bottom:12px;margin:0;font-size:13px;color:var(--muted)}
+body.viewer-open{overflow:hidden}
+@media (max-width:900px){
+  .year-grid{grid-template-columns:1fr}
+  .news-filters{width:100%;justify-content:flex-start}
+}
+@media (max-width:560px){
+  .timelapse-controls{flex:1 1 100%}
+  .photo-viewer{grid-template-columns:1fr;padding:56px 12px 48px}
+  .photo-viewer-nav{position:absolute;bottom:12px}
+  #photo-viewer-prev{left:12px}
+  #photo-viewer-next{right:12px}
+  .photo-viewer-count{left:50%;transform:translateX(-50%)}
 }

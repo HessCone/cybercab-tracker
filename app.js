@@ -150,6 +150,7 @@
     renderRecordDay(rows, latest);
     renderTexasMilestone(c.cybercab, hist);
     refreshTracked();
+    renderYearReview();
   }
 
   function nextMultiple(n, step) {
@@ -1149,19 +1150,30 @@
       fsdEl.innerHTML = `FSD (Supervised), counted separately: <b>${fmt(fsd.value)}</b> miles${fsd.as_of ? " as of " + esc(prettyDay(fsd.as_of)) : ""}${fhtml ? " · " + fhtml : ""}. ${esc(fsd.note || "")}`;
     }
   }
-  async function loadNews() {
+  let newsItems = [];
+  let newsFilter = "all";
+  function newsHay(it) {
+    return (String(it.title || "") + " " + String(it.source || "")).toLowerCase();
+  }
+  function newsMatches(it, filter) {
+    if (filter === "all") return true;
+    if (filter === "hess") return String(it.source || "").replace(/^@/, "").trim().toLowerCase() === "hesscone";
+    const hay = newsHay(it);
+    if (filter === "cybercab") return hay.includes("cybercab");
+    if (filter === "robotaxi") return hay.includes("robotaxi");
+    if (filter === "fsd") return /\bfsd\b/.test(hay) || hay.includes("full self-driving");
+    return true;
+  }
+  function renderNews() {
     const grid = $("news-grid");
     if (!grid) return;
-    let news;
-    try { news = await getJSON("news.json"); }
-    catch (err) {
-      console.error(err);
-      grid.innerHTML = '<p class="note">News could not be loaded.</p>';
+    const items = newsItems.filter(it => newsMatches(it, newsFilter));
+    if (!newsItems.length) {
+      grid.innerHTML = '<p class="note">No headlines yet.</p>';
       return;
     }
-    const items = (news.items || []).filter(it => it && it.title && safeHttp(it.link)).slice(0, 15);
     if (!items.length) {
-      grid.innerHTML = '<p class="note">No headlines yet.</p>';
+      grid.innerHTML = '<p class="note">No headlines match that filter.</p>';
       return;
     }
     const when = iso => {
@@ -1173,8 +1185,116 @@
       const href = safeHttp(it.link);
       return `<a class="news-card" href="${esc(href)}" target="_blank" rel="noopener"><span class="news-kicker">${esc(it.source || "News")}</span><span class="news-title">${esc(it.title)}</span><time datetime="${esc(it.date || "")}">${esc(when(it.date))}</time></a>`;
     }).join("");
+  }
+  function bindNewsFilters() {
+    const bar = $("news-filters");
+    if (!bar || bar._bound) return;
+    bar._bound = true;
+    bar.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        newsFilter = btn.dataset.filter || "all";
+        bar.querySelectorAll("button").forEach(other => {
+          const on = other === btn;
+          other.classList.toggle("on", on);
+          other.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        renderNews();
+      });
+    });
+  }
+  async function loadNews() {
+    const grid = $("news-grid");
+    if (!grid) return;
+    let news;
+    try { news = await getJSON("news.json"); }
+    catch (err) {
+      console.error(err);
+      grid.innerHTML = '<p class="note">News could not be loaded.</p>';
+      return;
+    }
+    newsItems = (news.items || []).filter(it => it && it.title && safeHttp(it.link)).slice(0, 15);
+    bindNewsFilters();
+    renderNews();
     if (news.updated_at && $("news-sub")) {
       $("news-sub").textContent = "Recent Cybercab and Tesla Robotaxi headlines, from public RSS feeds. Updated " + checkedStr(news.updated_at) + ".";
+    }
+  }
+
+  function ctDayISO(iso) {
+    const d = new Date(String(iso).length === 10 ? iso + "T12:00:00Z" : iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  }
+  function addDaysISO(isoDay, n) {
+    const [y, m, d] = isoDay.split("-").map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d + n));
+    return dt.toISOString().slice(0, 10);
+  }
+  function renderYearReview() {
+    const grid = $("year-grid");
+    const rangeEl = $("year-range");
+    const gapsEl = $("year-gaps");
+    if (!grid) return;
+    if (!state || !state.latest || !state.hist || !state.hist.length) {
+      grid.innerHTML = '<p class="note">Texas history is not loaded yet.</p>';
+      return;
+    }
+    const hist = state.hist;
+    const latest = state.latest;
+    const rows = state.rows || [];
+    const first = hist[0];
+    const last = hist[hist.length - 1];
+    const firstDay = ctDayISO(first.t);
+    const lastDay = ctDayISO(latest.checked_at || last.t);
+    const snapDays = new Set(hist.map(h => ctDayISO(h.t)).filter(Boolean));
+    let span = 0, missing = 0;
+    if (firstDay && lastDay) {
+      for (let d = firstDay; d <= lastDay; d = addDaysISO(d, 1)) {
+        span += 1;
+        if (!snapDays.has(d)) missing += 1;
+      }
+    }
+    const startCc = first.cybercab;
+    const endCc = latest.counts.cybercab;
+    const startTotal = first.total;
+    const endTotal = latest.counts.total;
+    const net = endCc - startCc;
+    const best = rows.filter(r => r.cc > 0).slice().sort((a, b) => b.cc - a.cc || String(b.t).localeCompare(String(a.t))).slice(0, 5);
+    const gapRows = rows.filter(r => r.since && r.cc > 0);
+    const cities = new Map();
+    sightingsAll.forEach(s => {
+      const key = cityKey(s.city, s.state);
+      if (!cities.has(key)) cities.set(key, { city: String(s.city).trim(), state: String(s.state).trim(), n: 0 });
+      cities.get(key).n += 1;
+    });
+    const topCities = [...cities.values()].sort((a, b) => b.n - a.n || a.city.localeCompare(b.city)).slice(0, 5);
+    const sightDates = sightingsAll.map(s => String(s.date)).filter(Boolean).sort();
+    const sightStart = sightDates[0] || "";
+    const sightEnd = sightDates[sightDates.length - 1] || "";
+    if (rangeEl) {
+      rangeEl.textContent = "Texas DMV history on this site runs from " + prettyDay(firstDay) + " to " + prettyDay(lastDay) + ". Sightings on this site run from " + (sightStart ? prettyDay(sightStart) : "no dated posts") + (sightEnd ? " to " + prettyDay(sightEnd) : "") + ". This is not a full January–December log.";
+    }
+    const bestHtml = best.length
+      ? "<ol>" + best.map(r => {
+          const gap = r.since ? " · counted since " + fmtCT(r.since, { month: "short", day: "numeric" }) : "";
+          return "<li><b>+" + fmt(r.cc) + "</b> Cybercabs · " + esc(fmtCT(r.t, { month: "short", day: "numeric", year: "numeric" })) + esc(gap) + "</li>";
+        }).join("") + "</ol>"
+      : "<p>No new Cybercabs were logged in this history.</p>";
+    const cityHtml = topCities.length
+      ? "<ol>" + topCities.map(c => "<li><b>" + esc(c.city) + ", " + esc(c.state) + "</b> · " + fmt(c.n) + " sighting" + (c.n === 1 ? "" : "s") + "</li>").join("") + "</ol>"
+      : "<p>" + (sightingsAll.length ? "No cities to rank." : "Sightings are still loading.") + "</p>";
+    grid.innerHTML =
+      '<article class="year-card"><h3>Texas fleet growth</h3><div class="year-stat">' + fmt(startCc) + " → " + fmt(endCc) + '</div><p>Cybercabs on the Texas roster, from the first stored snapshot to the latest check. Net change <b>' + (net > 0 ? "+" : "") + fmt(net) + "</b>. Roster total " + fmt(startTotal) + " → " + fmt(endTotal) + ".</p></article>" +
+      '<article class="year-card"><h3>Biggest Cybercab days</h3>' + bestHtml + "</article>" +
+      '<article class="year-card"><h3>Top sighting cities</h3>' + cityHtml + "<p>City-level posts logged on this site. Live service cities are already left out of that file.</p></article>";
+    if (gapsEl) {
+      const gapNote = missing
+        ? "The daily log has gaps: " + fmt(snapDays.size) + " Central days have a Texas snapshot, and " + fmt(missing) + " calendar days in that range do not. A jump after a gap can include more than one day."
+        : "Every calendar day in the Texas history range has a stored snapshot.";
+      const folded = gapRows.length
+        ? " " + fmt(gapRows.length) + " logged day" + (gapRows.length === 1 ? "" : "s") + " follow a gap of more than a day and a half."
+        : "";
+      gapsEl.textContent = gapNote + folded + " Numbers come only from this site's history, latest roster, and sightings files.";
     }
   }
 
@@ -1265,13 +1385,107 @@
   let sightQuery = "";
   let sightState = "";
   let hotspotMode = false;
+  let timelapseOn = false;
+  let timelapseDate = "";
+  let timelapseDays = [];
+  let timelapsePlaying = false;
+  let timelapseTimer = null;
   function filteredSightings() {
     const q = sightQuery.trim().toLowerCase();
     return sightingsAll.filter(s => {
+      if (timelapseOn && timelapseDate && String(s.date) > timelapseDate) return false;
       if (sightState && String(s.state).trim() !== sightState) return false;
       if (!q) return true;
       return String(s.city).toLowerCase().includes(q) || String(s.state).toLowerCase().includes(q);
     });
+  }
+  function sightingDateSpan() {
+    const dates = sightingsAll.map(s => String(s.date)).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+    if (!dates.length) return [];
+    const days = [];
+    for (let d = dates[0]; d <= dates[dates.length - 1]; d = addDaysISO(d, 1)) days.push(d);
+    return days;
+  }
+  function stopTimelapsePlay() {
+    timelapsePlaying = false;
+    if (timelapseTimer) { clearTimeout(timelapseTimer); timelapseTimer = null; }
+    const play = $("timelapse-play");
+    if (play) { play.textContent = "Play"; play.setAttribute("aria-pressed", "false"); }
+  }
+  function setTimelapseDate(iso) {
+    timelapseDate = iso;
+    const slider = $("timelapse-slider");
+    const label = $("timelapse-date");
+    const idx = Math.max(0, timelapseDays.indexOf(iso));
+    if (slider) {
+      slider.max = String(Math.max(0, timelapseDays.length - 1));
+      slider.value = String(idx);
+      slider.setAttribute("aria-valuetext", prettyDay(iso));
+    }
+    if (label) label.textContent = prettyDay(iso);
+    applySightingFilters();
+  }
+  function stepTimelapse() {
+    if (!timelapsePlaying || !timelapseDays.length) return;
+    const idx = timelapseDays.indexOf(timelapseDate);
+    if (idx < 0 || idx >= timelapseDays.length - 1) {
+      stopTimelapsePlay();
+      return;
+    }
+    setTimelapseDate(timelapseDays[idx + 1]);
+    timelapseTimer = setTimeout(stepTimelapse, reduceMotion ? 1100 : 700);
+  }
+  function setTimelapseMode(on) {
+    timelapseOn = on;
+    const toggle = $("timelapse-toggle");
+    const controls = $("timelapse-controls");
+    if (toggle) {
+      toggle.hidden = on;
+      toggle.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    if (controls) controls.hidden = !on;
+    stopTimelapsePlay();
+    if (on) {
+      timelapseDays = sightingDateSpan();
+      setTimelapseDate(timelapseDays[0] || "");
+    } else {
+      timelapseDate = "";
+      applySightingFilters();
+    }
+  }
+  function bindTimelapse() {
+    const toggle = $("timelapse-toggle");
+    const play = $("timelapse-play");
+    const slider = $("timelapse-slider");
+    const exit = $("timelapse-exit");
+    if (toggle && !toggle._bound) {
+      toggle._bound = true;
+      toggle.onclick = () => setTimelapseMode(true);
+    }
+    if (play && !play._bound) {
+      play._bound = true;
+      play.onclick = () => {
+        if (timelapsePlaying) { stopTimelapsePlay(); return; }
+        if (!timelapseDays.length) return;
+        if (timelapseDays.indexOf(timelapseDate) >= timelapseDays.length - 1) setTimelapseDate(timelapseDays[0]);
+        timelapsePlaying = true;
+        play.textContent = "Pause";
+        play.setAttribute("aria-pressed", "true");
+        timelapseTimer = setTimeout(stepTimelapse, reduceMotion ? 1100 : 700);
+      };
+    }
+    if (slider && !slider._bound) {
+      slider._bound = true;
+      slider.addEventListener("input", () => {
+        stopTimelapsePlay();
+        const iso = timelapseDays[Number(slider.value)] || timelapseDays[0];
+        if (iso) setTimelapseDate(iso);
+      });
+    }
+    if (exit && !exit._bound) {
+      exit._bound = true;
+      exit.onclick = () => setTimelapseMode(false);
+    }
   }
   function fillStateFilter() {
     const sel = $("sight-state");
@@ -1331,7 +1545,7 @@
     });
     if (countEl) countEl.textContent = sightingSummary(sightingsAll.length, new Set(sightingsAll.map(s => String(s.city).trim().toLowerCase() + "|" + String(s.state).trim().toLowerCase())).size);
     if (matchEl) {
-      const filtering = !!(sightQuery.trim() || sightState);
+      const filtering = !!(sightQuery.trim() || sightState || timelapseOn);
       matchEl.textContent = filtering ? sightingSummary(sorted.length, groups.size) + " match" : sightingSummary(sorted.length, groups.size);
     }
     renderLeaderboard(groups);
@@ -1380,7 +1594,7 @@
     if (!listEl) return;
     if (!sorted.length) {
       listEl.innerHTML = sightingsAll.length
-        ? '<p class="sight-empty">No sightings match that search.</p>'
+        ? '<p class="sight-empty">' + (timelapseOn ? "No sightings logged by this date for the current filters." : "No sightings match that search.") + "</p>"
         : '<p class="sight-empty">No sightings logged yet. Be the first!</p>';
       return;
     }
@@ -1505,8 +1719,10 @@
       sightingsAll = Array.isArray(data && data.sightings) ? data.sightings.filter(validSighting) : [];
       fillStateFilter();
       bindSightingFilters();
+      bindTimelapse();
       renderSightings(filteredSightings());
       bindDropPin();
+      renderYearReview();
     } catch (err) {
       console.error(err);
       const countEl = $("sight-count");
@@ -1523,8 +1739,75 @@
   loadStates();
   loadZones();
   loadMiles();
+  function bindPhotoViewer() {
+    const viewer = $("photo-viewer");
+    const img = $("photo-viewer-img");
+    const title = $("photo-viewer-title");
+    const meta = $("photo-viewer-meta");
+    const count = $("photo-viewer-count");
+    const shots = [...document.querySelectorAll("#photos .shot")];
+    if (!viewer || !img || !shots.length) return;
+    let index = 0;
+    let lastFocus = null;
+    let touchX = null;
+    function show(i) {
+      index = (i + shots.length) % shots.length;
+      const fig = shots[index];
+      const photo = fig.querySelector("img");
+      const cap = fig.querySelector(".photo-credit");
+      img.src = photo.getAttribute("src");
+      img.alt = photo.getAttribute("alt") || "";
+      const heading = cap && cap.querySelector("b");
+      const detail = cap && cap.querySelector("span");
+      if (title) title.textContent = heading ? heading.textContent : "";
+      if (meta) meta.innerHTML = detail ? detail.innerHTML : "";
+      if (count) count.textContent = (index + 1) + " / " + shots.length;
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      viewer.hidden = false;
+      document.body.classList.add("viewer-open");
+      $("photo-viewer-close").focus();
+    }
+    function close() {
+      viewer.hidden = true;
+      document.body.classList.remove("viewer-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    shots.forEach((fig, i) => {
+      const photo = fig.querySelector("img");
+      if (!photo) return;
+      photo.addEventListener("click", () => open(i));
+      photo.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); }
+      });
+    });
+    $("photo-viewer-close").onclick = close;
+    $("photo-viewer-prev").onclick = () => show(index - 1);
+    $("photo-viewer-next").onclick = () => show(index + 1);
+    viewer.addEventListener("click", e => { if (e.target === viewer) close(); });
+    viewer.addEventListener("touchstart", e => {
+      touchX = e.changedTouches[0] ? e.changedTouches[0].clientX : null;
+    }, { passive: true });
+    viewer.addEventListener("touchend", e => {
+      if (touchX == null || !e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) < 40) return;
+      show(dx < 0 ? index + 1 : index - 1);
+    }, { passive: true });
+    document.addEventListener("keydown", e => {
+      if (viewer.hidden) return;
+      if (e.key === "Escape") { e.preventDefault(); close(); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+    });
+  }
+
   loadNews();
   loadSightings();
+  bindPhotoViewer();
   // refresh every 10 minutes if the tab stays open
   setTimeout(() => location.reload(), 10 * 60e3);
 })();
