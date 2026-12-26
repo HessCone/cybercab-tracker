@@ -1,18 +1,66 @@
 {
-  "updated_at": "2026-12-25T19:53:45Z",
+  "updated_at": "2026-12-26T01:50:02Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: Cybercab spotted testing in Newark, New Jersey, adding to recent December sightings in Fort Lee, Englewood, and Springfield",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T01:40:50Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136638333207912825"
+    },
+    {
+      "title": "Report: First private Cybercab owner shares video watching Netflix while his Cybercab drives him, his wife, and his dog autonomously",
+      "source": "@niccruzpatane",
+      "date": "2026-12-26T01:39:12Z",
+      "link": "https://x.com/niccruzpatane/status/2136637925672796284"
+    },
+    {
+      "title": "Report: Miami's $5 Cybercab promo continues 15 days in, with a rider counting 10 Cybercabs in 2 minutes amid 40-minute waits",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T01:17:36Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136632487199535116"
+    },
+    {
+      "title": "Report: Tesla updated its official Cybercab Rider Guide (Nov. 24, 2026) detailing V1.5 changes including Starlink hardware on Nov. 2026+ builds",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T01:13:49Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136631534081708165"
+    },
+    {
+      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
+      "source": "X News",
+      "date": "2026-12-26T00:57:07Z",
+      "link": "https://x.com/i/trending/2135577910983467499"
+    },
+    {
+      "title": "Report: Tesla is now hiring around-the-clock Robotaxi Fleet Support shifts (day, afternoon, night) in St. Petersburg, FL, with 5 private Supercharger sites planned around Tampa",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T00:49:10Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136625333289849055"
+    },
+    {
+      "title": "Report: On Christmas Day in Austin, Cybercab rides priced at $5.46 (11-min wait) beat Model Y Robotaxis at $5.81 (28-min wait)",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-25T21:07:12Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136569473180049775"
+    },
+    {
+      "title": "Report: Tesla added a single-day record 416 Cybercabs to Texas's robotaxi registry on Dec. 23, bringing EVXL's Dec. 25 VIN decode to 2,128 Cybercabs and 2,862 total Tesla robotaxis",
+      "source": "@Rustavi",
+      "date": "2026-12-25T20:33:33Z",
+      "link": "https://x.com/Rustavi/status/2136561003676709189"
+    },
+    {
+      "title": "Report: Business Insider cites JPMorgan noting Tesla already has a larger driverless fleet and broader population coverage than Waymo in Dallas",
+      "source": "@teslaownersSV",
+      "date": "2026-12-25T20:03:21Z",
+      "link": "https://x.com/teslaownersSV/status/2136553406059741608"
+    },
     {
       "title": "Report: Tesla's Robotaxi fleet has grown from 15% to ~50% of Waymo's size in 90 days, pacing to surpass Waymo in H1 2027",
       "source": "@SawyerMerritt",
       "date": "2026-12-25T19:37:51Z",
       "link": "https://x.com/SawyerMerritt/status/2136546987633725620"
-    },
-    {
-      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
-      "source": "X News",
-      "date": "2026-12-25T17:39:14Z",
-      "link": "https://x.com/i/trending/2135577910983467499"
     },
     {
       "title": "Report: First Cybercab buyer says Tesla offered to charge his vehicle for him at Superchargers",
@@ -39,58 +87,10 @@
       "link": "https://x.com/TeslaZoa/status/2136421504711885026"
     },
     {
-      "title": "Report: Tesla adds Day and Afternoon Robotaxi Fleet Support shifts in Saint Petersburg, Florida",
-      "source": "@teslayoda",
-      "date": "2026-12-24T23:38:06Z",
-      "link": "https://x.com/teslayoda/status/2136245059289010324"
-    },
-    {
       "title": "Report: Cybercab's on-screen manual joystick controls allow small moves at up to 2 mph",
       "source": "@NotATeslaApp",
       "date": "2026-12-24T21:28:19Z",
       "link": "https://x.com/NotATeslaApp/status/2136212398260519001"
-    },
-    {
-      "title": "Report: Dozens of badged Robotaxis, including ~46 Cybercabs and 20+ Model Ys, spotted at Plano, TX service center",
-      "source": "@TeslaNewswire",
-      "date": "2026-12-24T20:43:23Z",
-      "link": "https://x.com/TeslaNewswire/status/2136201090848972872"
-    },
-    {
-      "title": "Report: Tesla Cybercab earns 176 MPGe combined rating, topping U.S. EV efficiency",
-      "source": "X News",
-      "date": "2026-12-24T20:40:55Z",
-      "link": "https://x.com/i/trending/2136198687261139060"
-    },
-    {
-      "title": "Report: Tesla Cybercab Rider Guide confirms factory-integrated Starlink hardware is standard on units built since November 2026",
-      "source": "@Teslarati",
-      "date": "2026-12-24T20:06:31Z",
-      "link": "https://x.com/Teslarati/status/2136191815007043749"
-    },
-    {
-      "title": "Report: First Cybercab owner @MattHolm3 says insurance is $120/month, about a third of his other cars",
-      "source": "@teslaownersSV",
-      "date": "2026-12-24T19:45:36Z",
-      "link": "https://x.com/teslaownersSV/status/2136186547716182491"
-    },
-    {
-      "title": "Elon Musk says 200 miles per gallon equivalent (MPGe) might be possible for Cybercab",
-      "source": "@elonmusk",
-      "date": "2026-12-24T16:32:59Z",
-      "link": "https://x.com/elonmusk/status/2136138076024140104"
-    },
-    {
-      "title": "Report: Cybercab owners cannot plug in at home; Drive Tesla details how Tesla charges it instead",
-      "source": "@DriveTeslaca",
-      "date": "2026-12-24T16:22:50Z",
-      "link": "https://x.com/DriveTeslaca/status/2136135523710435776"
-    },
-    {
-      "title": "Report: Tesla Cybercab cited as roughly 27% more efficient than Model 3 and Model Y in EPA rating",
-      "source": "@niccruzpatane",
-      "date": "2026-12-24T16:21:38Z",
-      "link": "https://x.com/niccruzpatane/status/2136135221536038974"
     }
   ]
 }
