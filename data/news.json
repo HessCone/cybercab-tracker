@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T13:48:45Z",
+  "updated_at": "2026-12-26T16:36:45Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
     {
@@ -25,6 +25,12 @@
       "source": "@TeslaHype",
       "date": "2026-12-26T04:35:19Z",
       "link": "https://x.com/TeslaHype/status/2136682245905654136"
+    },
+    {
+      "title": "Unsupervised FSD outlook: 18M+ Robotaxi miles (~400K/day), first private Cybercab in Austin, and shared AI4 hardware",
+      "source": "@HessCone",
+      "date": "2026-12-26T03:46:11Z",
+      "link": "https://x.com/HessCone/status/2136669879839183055"
     },
     {
       "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
@@ -81,16 +87,10 @@
       "link": "https://x.com/teslaownersSV/status/2136553406059741608"
     },
     {
-      "title": "Report: Tesla's Robotaxi fleet has grown from 15% to ~50% of Waymo's size in 90 days, pacing to surpass Waymo in H1 2027",
-      "source": "@SawyerMerritt",
-      "date": "2026-12-25T19:37:51Z",
-      "link": "https://x.com/SawyerMerritt/status/2136546987633725620"
-    },
-    {
-      "title": "Report: First Cybercab buyer says Tesla offered to charge his vehicle for him at Superchargers",
-      "source": "@InsideEVs",
-      "date": "2026-12-25T15:29:26Z",
-      "link": "https://x.com/InsideEVs/status/2136484470937067865"
+      "title": "Report: Tesla previews FSD v15.2 Tap-to-Park in Reality View, rolling out soon to AI4 and Cybercab",
+      "source": "@HessCone",
+      "date": "2026-12-25T15:34:40Z",
+      "link": "https://x.com/HessCone/status/2136485786891538789"
     }
   ]
 }
