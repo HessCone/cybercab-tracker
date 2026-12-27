@@ -1,7 +1,49 @@
 {
-  "updated_at": "2026-12-26T19:55:29Z",
+  "updated_at": "2026-12-27T01:46:24Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: First privately owned Cybercab makes a Trader Joe's run with its owner's 87-year-old mother",
+      "source": "@CybercabTrackr",
+      "date": "2026-12-27T01:30:01Z",
+      "link": "https://x.com/CybercabTrackr/status/2136997998932771184"
+    },
+    {
+      "title": "Detroit News hails Tesla Cybercab/Robotaxi and Waymo rides across Texas, previewing autonomous services coming to Detroit in 2027",
+      "source": "@HenryEPayne",
+      "date": "2026-12-26T23:45:03Z",
+      "link": "https://x.com/HenryEPayne/status/2136971583398789489"
+    },
+    {
+      "title": "Tesla's self-driving system must log at least 5,600 km to pass Taiwan's road test, with testing starting Dec. 28 on 4 routes in Taipei and Kaohsiung",
+      "source": "@HessCone",
+      "date": "2026-12-26T21:14:55Z",
+      "link": "https://x.com/HessCone/status/2136933803486535761"
+    },
+    {
+      "title": "Report: Cybercab spotted testing in Kansas City, MO, following earlier sightings in Overland Park and Lenexa, KS; no Robotaxi service in Missouri yet",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T21:14:26Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136933679293153718"
+    },
+    {
+      "title": "Customers are starting to take delivery of fully autonomous Cybercabs with no steering wheel or pedals as Tesla scales its Robotaxi fleet",
+      "source": "@SawyerMerritt",
+      "date": "2026-12-26T21:09:34Z",
+      "link": "https://x.com/SawyerMerritt/status/2136932457563738126"
+    },
+    {
+      "title": "Report: Robotaxi riders say 45+ mph road restrictions are causing longer, less efficient routes",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-26T20:58:14Z",
+      "link": "https://x.com/RobotaxiRadar/status/2136929602895520245"
+    },
+    {
+      "title": "Second private Cybercab owner Sat (@sa_futurist) recalls doing a double take when the Cybercab purchase offer arrived by email",
+      "source": "@teslaownersSV",
+      "date": "2026-12-26T20:33:06Z",
+      "link": "https://x.com/teslaownersSV/status/2136923279017300419"
+    },
     {
       "title": "Report: Marked unsupervised Model Y Robotaxi spotted in west Plano outside the Dallas geofence, two days after ~46 Cybercabs were seen at Plano Service Center",
       "source": "@RobotaxiRadar",
@@ -49,48 +91,6 @@
       "source": "@RobotaxiRadar",
       "date": "2026-12-26T05:10:23Z",
       "link": "https://x.com/RobotaxiRadar/status/2136691068670460015"
-    },
-    {
-      "title": "Report: Japan's transport ministry (MLIT) updates rules effective Dec. 27 so driverless vehicles without a driver's seat no longer need a steering wheel, pedals, or mirrors",
-      "source": "@TeslaHype",
-      "date": "2026-12-26T04:35:19Z",
-      "link": "https://x.com/TeslaHype/status/2136682245905654136"
-    },
-    {
-      "title": "Unsupervised FSD outlook: 18M+ Robotaxi miles (~400K/day), first private Cybercab in Austin, and shared AI4 hardware",
-      "source": "@HessCone",
-      "date": "2026-12-26T03:46:11Z",
-      "link": "https://x.com/HessCone/status/2136669879839183055"
-    },
-    {
-      "title": "Report: Tesla delivers first personal Cybercab to Austin owner with autonomous self-driving handover",
-      "source": "X News",
-      "date": "2026-12-26T01:58:57Z",
-      "link": "https://x.com/i/trending/2135577910983467499"
-    },
-    {
-      "title": "Report: Cybercab spotted testing in Newark, New Jersey, adding to recent December sightings in Fort Lee, Englewood, and Springfield",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T01:40:50Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136638333207912825"
-    },
-    {
-      "title": "Report: First private Cybercab owner shares video watching Netflix while his Cybercab drives him, his wife, and his dog autonomously",
-      "source": "@niccruzpatane",
-      "date": "2026-12-26T01:39:12Z",
-      "link": "https://x.com/niccruzpatane/status/2136637925672796284"
-    },
-    {
-      "title": "Report: Tesla updated its official Cybercab Rider Guide (Nov. 24, 2026) detailing V1.5 changes including Starlink hardware on Nov. 2026+ builds",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T01:13:49Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136631534081708165"
-    },
-    {
-      "title": "Report: Tesla is now hiring around-the-clock Robotaxi Fleet Support shifts (day, afternoon, night) in St. Petersburg, FL, with 5 private Supercharger sites planned around Tampa",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T00:49:10Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136625333289849055"
     }
   ]
 }
