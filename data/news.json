@@ -1,7 +1,49 @@
 {
-  "updated_at": "2026-12-27T13:48:13Z",
+  "updated_at": "2026-12-27T19:53:53Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: Tesla Robotaxi tops 19M estimated autonomous miles; in 11 of the 15 most recently reported Robotaxi collisions, another vehicle hit the Tesla",
+      "source": "@XFreeze",
+      "date": "2026-12-27T19:46:03Z",
+      "link": "https://x.com/XFreeze/status/2137273825629032875"
+    },
+    {
+      "title": "California PUC staff proposed letting teens 14+ ride Robotaxis alone with parent consent; 13 days later, regulators proposed fining Waymo $2.5M over minors riding",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-27T19:30:59Z",
+      "link": "https://x.com/RobotaxiRadar/status/2137270035735322684"
+    },
+    {
+      "title": "Multiple TSLA bears have changed their view in the last month after a first Cybercab ride, Sawyer Merritt says",
+      "source": "@SawyerMerritt",
+      "date": "2026-12-27T17:36:21Z",
+      "link": "https://x.com/SawyerMerritt/status/2137241184263077952"
+    },
+    {
+      "title": "Tesla reaches 19 million fully autonomous miles less than 3 days after 18 million, with roughly 12.4M Robotaxi miles added in December",
+      "source": "@niccruzpatane",
+      "date": "2026-12-27T17:26:44Z",
+      "link": "https://x.com/niccruzpatane/status/2137238764879528217"
+    },
+    {
+      "title": "Report: Cybercab spotted 2 days in a row on I-4 near Tesla's future Orlando Robotaxi hub",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-27T16:50:28Z",
+      "link": "https://x.com/RobotaxiRadar/status/2137229641387475373"
+    },
+    {
+      "title": "Report: Cybercab spotted testing at night in Queens, NY",
+      "source": "@HessCone",
+      "date": "2026-12-27T16:09:13Z",
+      "link": "https://x.com/HessCone/status/2137219257205227987"
+    },
+    {
+      "title": "Another personally owned Cybercab is sent off to charge itself autonomously",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-27T14:51:21Z",
+      "link": "https://x.com/RobotaxiRadar/status/2137199664005067152"
+    },
     {
       "title": "Report: 1,012 Cybercab sightings logged in Austin on Dec. 26, including 27 test vehicle sightings",
       "source": "@CybercabSpotter",
@@ -49,48 +91,6 @@
       "source": "@niccruzpatane",
       "date": "2026-12-26T23:28:40Z",
       "link": "https://x.com/niccruzpatane/status/2136967461471732106"
-    },
-    {
-      "title": "Cybercab owner Sat (@sa_futurist) says a late-night robotaxi ride cost half the price of UberX",
-      "source": "@teslaownersSV",
-      "date": "2026-12-26T23:00:19Z",
-      "link": "https://x.com/teslaownersSV/status/2136960325647732918"
-    },
-    {
-      "title": "Tesla's self-driving system must log at least 5,600 km to pass Taiwan's road test, with testing starting Dec. 28 on 4 routes in Taipei and Kaohsiung",
-      "source": "@HessCone",
-      "date": "2026-12-26T21:14:55Z",
-      "link": "https://x.com/HessCone/status/2136933803486535761"
-    },
-    {
-      "title": "Report: Cybercab spotted testing in Kansas City, MO, following earlier sightings in Overland Park and Lenexa, KS; no Robotaxi service in Missouri yet",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T21:14:26Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136933679293153718"
-    },
-    {
-      "title": "Customers are starting to take delivery of fully autonomous Cybercabs with no steering wheel or pedals as Tesla scales its Robotaxi fleet",
-      "source": "@SawyerMerritt",
-      "date": "2026-12-26T21:09:34Z",
-      "link": "https://x.com/SawyerMerritt/status/2136932457563738126"
-    },
-    {
-      "title": "Report: Robotaxi riders say 45+ mph road restrictions are causing longer, less efficient routes",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T20:58:14Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136929602895520245"
-    },
-    {
-      "title": "Second private Cybercab owner Sat (@sa_futurist) recalls doing a double take when the Cybercab purchase offer arrived by email",
-      "source": "@teslaownersSV",
-      "date": "2026-12-26T20:33:06Z",
-      "link": "https://x.com/teslaownersSV/status/2136923279017300419"
-    },
-    {
-      "title": "Report: Marked unsupervised Model Y Robotaxi spotted in west Plano outside the Dallas geofence, two days after ~46 Cybercabs were seen at Plano Service Center",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T18:40:47Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136895013653024969"
     }
   ]
 }
