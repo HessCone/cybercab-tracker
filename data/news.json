@@ -1,7 +1,31 @@
 {
-  "updated_at": "2026-12-27T01:46:24Z",
+  "updated_at": "2026-12-27T13:48:13Z",
   "about": "Recent Cybercab and Tesla Robotaxi news from X. The Texas DMV updater does not touch this file.",
   "items": [
+    {
+      "title": "Report: 1,012 Cybercab sightings logged in Austin on Dec. 26, including 27 test vehicle sightings",
+      "source": "@CybercabSpotter",
+      "date": "2026-12-27T11:30:01Z",
+      "link": "https://x.com/CybercabSpotter/status/2137148995055054933"
+    },
+    {
+      "title": "Report: 4+ Cybercabs spotted in Austin with Rider Guides on the dashboard, hinting at more customer deliveries soon",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-27T05:00:54Z",
+      "link": "https://x.com/RobotaxiRadar/status/2137051069226389876"
+    },
+    {
+      "title": "Report: More badged Cybercabs found at the Plano, TX lot as signs point to a Robotaxi expansion there",
+      "source": "@RobotaxiRadar",
+      "date": "2026-12-27T03:50:47Z",
+      "link": "https://x.com/RobotaxiRadar/status/2137033424019824708"
+    },
+    {
+      "title": "Cybercab Dec. 26 recap: rides in Austin, Dallas and Miami, with Miami fares topping $5 for the first time since launch per rider screenshots",
+      "source": "@CybercabTrackr",
+      "date": "2026-12-27T02:17:03Z",
+      "link": "https://x.com/CybercabTrackr/status/2137009835938070982"
+    },
     {
       "title": "Report: First privately owned Cybercab makes a Trader Joe's run with its owner's 87-year-old mother",
       "source": "@CybercabTrackr",
@@ -9,10 +33,28 @@
       "link": "https://x.com/CybercabTrackr/status/2136997998932771184"
     },
     {
+      "title": "Texas Cybercab count reaches 2,128, with 3,550 tracked across the USA",
+      "source": "@HessCone",
+      "date": "2026-12-27T00:10:10Z",
+      "link": "https://x.com/HessCone/status/2136977903917371437"
+    },
+    {
       "title": "Detroit News hails Tesla Cybercab/Robotaxi and Waymo rides across Texas, previewing autonomous services coming to Detroit in 2027",
       "source": "@HenryEPayne",
       "date": "2026-12-26T23:45:03Z",
       "link": "https://x.com/HenryEPayne/status/2136971583398789489"
+    },
+    {
+      "title": "Report: Japan drops its steering wheel and pedal requirement for driverless vehicles as of Dec. 27, potentially opening a path for Cybercab",
+      "source": "@niccruzpatane",
+      "date": "2026-12-26T23:28:40Z",
+      "link": "https://x.com/niccruzpatane/status/2136967461471732106"
+    },
+    {
+      "title": "Cybercab owner Sat (@sa_futurist) says a late-night robotaxi ride cost half the price of UberX",
+      "source": "@teslaownersSV",
+      "date": "2026-12-26T23:00:19Z",
+      "link": "https://x.com/teslaownersSV/status/2136960325647732918"
     },
     {
       "title": "Tesla's self-driving system must log at least 5,600 km to pass Taiwan's road test, with testing starting Dec. 28 on 4 routes in Taipei and Kaohsiung",
@@ -49,48 +91,6 @@
       "source": "@RobotaxiRadar",
       "date": "2026-12-26T18:40:47Z",
       "link": "https://x.com/RobotaxiRadar/status/2136895013653024969"
-    },
-    {
-      "title": "FSD v15.2 rolls out Grok voice-controlled driving and Reality View Tap-to-Park to early-access HW4 cars as Germany and Switzerland receive v14.3.13",
-      "source": "@HessCone",
-      "date": "2026-12-26T18:09:44Z",
-      "link": "https://x.com/HessCone/status/2136887201011044375"
-    },
-    {
-      "title": "Report: In a ~3.7-mile Dallas mid-morning fare check, Cybercab ($7.84) undercuts UberX ($13.95) and Waymo ($8.18) for a fourth straight price win",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T17:56:11Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136883788231647608"
-    },
-    {
-      "title": "Report: First private Cybercab owner runs family trips around Austin using \"Hey Grok\" voice commands on FSD v15.2 as Tesla's Austin Robotaxi zone reaches 690 sq mi",
-      "source": "X News",
-      "date": "2026-12-26T17:43:28Z",
-      "link": "https://x.com/i/trending/2136649608130712014"
-    },
-    {
-      "title": "Report: Tesla Robotaxi weekly autonomous mileage nearly 5x in two months, rising from ~558K to 2.72M miles/week across 8 driverless service areas",
-      "source": "@AsFoundX",
-      "date": "2026-12-26T17:00:01Z",
-      "link": "https://x.com/AsFoundX/status/2136869655163601058"
-    },
-    {
-      "title": "Report: Tesla ends its $5 per ride Cybercab promotional launch pricing in Miami",
-      "source": "@SawyerMerritt",
-      "date": "2026-12-26T16:23:21Z",
-      "link": "https://x.com/SawyerMerritt/status/2136860428152311922"
-    },
-    {
-      "title": "Report: 639 Cybercab sightings logged in Austin on Dec. 25, including 26 test vehicle sightings",
-      "source": "@CybercabSpotter",
-      "date": "2026-12-26T11:30:01Z",
-      "link": "https://x.com/CybercabSpotter/status/2136786608649122158"
-    },
-    {
-      "title": "Report: About 46 badged Cybercabs spotted at Tesla's Plano, TX Service Center north of the Dallas Robotaxi geofence",
-      "source": "@RobotaxiRadar",
-      "date": "2026-12-26T05:10:23Z",
-      "link": "https://x.com/RobotaxiRadar/status/2136691068670460015"
     }
   ]
 }
